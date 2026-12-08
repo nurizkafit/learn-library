@@ -1,0 +1,7 @@
+# Sumber materi. Wajib minimal satu. Tampil di akhir halaman terakhir.
+items:
+  - title: "TODO: judul sumber"
+    author: "TODO: penulis"
+    # year: 2024
+    # url: https://...
+    type: other        # book | article | video | tool | guideline | other

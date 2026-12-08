@@ -1,0 +1,11 @@
+---
+/**
+ * Satu slide. Markup ini netral terhadap engine:
+ * Reveal.js membaca <section>, dan engine native nanti juga membaca <section data-slide>.
+ */
+interface Props { layout?: 'default' | 'title' | 'section' | 'two-col'; background?: string }
+const { layout = 'default', background } = Astro.props;
+---
+<section data-slide data-layout={layout} data-background-color={background}>
+  <slot />
+</section>

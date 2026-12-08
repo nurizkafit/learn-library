@@ -1,0 +1,11 @@
+/* Samakan tampilan Reveal.js dengan design tokens situs. */
+@import '../../../../styles/tokens.css';
+
+.reveal {
+  --r-main-font: var(--font-sans);
+  --r-heading-font: var(--font-sans);
+  --r-code-font: var(--font-mono);
+  --r-link-color: var(--color-accent);
+  --r-heading-text-transform: none;
+}
+.reveal section[data-layout='title'] h1 { font-size: 2.4em; }

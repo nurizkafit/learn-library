@@ -1,0 +1,37 @@
+/* Design tokens bersama. Dipakai halaman materi dan (nanti) slide native. */
+:root {
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-bg: #ffffff;
+  --color-surface: #f6f7f9;
+  --color-text: #15171a;
+  --color-muted: #5b6470;
+  --color-border: #e3e6ea;
+  --color-accent: #3b5bdb;
+  --color-accent-contrast: #ffffff;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+
+  --radius: 10px;
+  --content-width: 72ch;
+  --sidebar-width: 280px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #111317;
+    --color-surface: #1a1d23;
+    --color-text: #eceef1;
+    --color-muted: #9aa3ae;
+    --color-border: #2a2f37;
+    --color-accent: #7c94f5;
+    --color-accent-contrast: #0b0d10;
+  }
+}

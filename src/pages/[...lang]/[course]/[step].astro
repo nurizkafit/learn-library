@@ -1,0 +1,36 @@
+---
+import { render } from 'astro:content';
+import LessonLayout from '@/layouts/LessonLayout.astro';
+import { getCourses, getCourseLocales, getLessons, getSources, langParam } from '@/lib/courses';
+import { pick } from '@/i18n/ui';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const c of await getCourses()) {
+    const sources = await getSources(c.id);
+    for (const locale of await getCourseLocales(c.id)) {
+      const lessons = await getLessons(c.id, locale);
+      lessons.forEach((_, i) =>
+        paths.push({
+          params: { lang: langParam(locale), course: c.id, step: String(i + 1) },
+          props: { locale, course: c, lessons, step: i + 1, sources },
+        }),
+      );
+    }
+  }
+  return paths;
+}
+
+const { locale, course, lessons, step, sources } = Astro.props;
+const { Content } = await render(lessons[step - 1]);
+---
+<LessonLayout
+  locale={locale}
+  courseSlug={course.id}
+  courseTitle={pick(course.data.title, locale)}
+  lessons={lessons}
+  step={step}
+  sources={sources}
+>
+  <Content />
+</LessonLayout>

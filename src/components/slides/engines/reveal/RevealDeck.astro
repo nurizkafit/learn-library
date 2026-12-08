@@ -1,0 +1,30 @@
+---
+import 'reveal.js/reveal.css';
+import 'reveal.js/theme/white.css';
+import './reveal-overrides.css';
+
+interface Props { title: string; locale: string }
+const { title, locale } = Astro.props;
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <slot />
+      </div>
+    </div>
+    <script>
+      import Reveal from 'reveal.js';
+      import Notes from 'reveal.js/plugin/notes';
+
+      const deck = new Reveal({ hash: true, slideNumber: 'c/t', plugins: [Notes] });
+      deck.initialize();
+    </script>
+  </body>
+</html>

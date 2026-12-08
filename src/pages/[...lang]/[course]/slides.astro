@@ -1,0 +1,21 @@
+---
+import { render } from 'astro:content';
+import Deck from '@/components/slides/Deck.astro';
+import { getCourses, getCourseLocales, getSlides, langParam } from '@/lib/courses';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const c of await getCourses())
+    for (const locale of await getCourseLocales(c.id)) {
+      const deck = await getSlides(c.id, locale);
+      if (deck) paths.push({ params: { lang: langParam(locale), course: c.id }, props: { deck, locale } });
+    }
+  return paths;
+}
+
+const { deck, locale } = Astro.props;
+const { Content } = await render(deck);
+---
+<Deck title={deck.data.title} locale={locale}>
+  <Content />
+</Deck>

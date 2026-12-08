@@ -1,0 +1,10 @@
+# Metadata materi. Slug = nama folder (dipakai di URL).
+title:
+  id: Information Architecture
+  en: Information Architecture
+description:
+  id: TODO ringkasan materi Information Architecture.
+order: 1              # urutan di katalog
+status: draft         # draft = hanya tampil di `npm run dev`; published = tampil di situs
+tags: []
+duration: 90 menit

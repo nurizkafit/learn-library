@@ -1,0 +1,16 @@
+---
+title: Pengantar
+order: 1
+summary: TODO ringkasan bab ini.
+---
+import Callout from '@/components/ui/Callout.astro';
+import StepFlow from '@/components/lesson/StepFlow';
+
+TODO: isi bab pertama.
+
+<Callout type="tip">Contoh callout.</Callout>
+
+<StepFlow client:visible steps={[
+  { title: 'Langkah 1', body: 'Contoh komponen interaktif.' },
+  { title: 'Langkah 2', body: 'Klik langkah lain untuk melihat isinya.' },
+]} />

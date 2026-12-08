@@ -1,0 +1,11 @@
+---
+interface Props { type?: 'info' | 'tip' | 'warning' }
+const { type = 'info' } = Astro.props;
+---
+<aside class:list={['callout', type]}><slot /></aside>
+<style>
+  .callout { padding: var(--space-4); border-radius: var(--radius); border: 1px solid var(--color-border); background: var(--color-surface); margin: var(--space-6) 0; }
+  .tip { border-left: 4px solid #2f9e44; }
+  .info { border-left: 4px solid var(--color-accent); }
+  .warning { border-left: 4px solid #e8590c; }
+</style>
