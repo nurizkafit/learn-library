@@ -12,3 +12,13 @@ import StepFlow from '@/components/lesson/StepFlow';
 
 <StepFlow client:visible steps={[{ title: 'Langkah 1', body: '...' }]} />
 ```
+
+## Komponen yang tersedia
+
+| Komponen | Untuk | Library |
+| --- | --- | --- |
+| `StepFlow.tsx` | alur bertahap yang bisa diklik dan dinavigasi keyboard | base-ui (Tabs), motion |
+| `FlowDiagram.tsx` | sitemap, hierarki, user flow yang bisa di-zoom dan digeser | React Flow (`@xyflow/react`) |
+| `Mermaid.astro` | diagram dari teks (flowchart, sequence) | mermaid, dimuat hanya saat diagram terlihat |
+
+Library UI yang dipakai mengikuti `.agent/skills/pick-ui-library`: base-ui untuk primitive aksesibel, motion untuk animasi, clsx untuk class kondisional.

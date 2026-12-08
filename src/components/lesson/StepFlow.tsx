@@ -1,38 +1,44 @@
+import { Tabs } from '@base-ui/react/tabs';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useState } from 'react';
+import clsx from 'clsx';
+import './StepFlow.css';
 
 /**
- * Contoh komponen interaktif (island). Menampilkan alur bertahap yang bisa diklik.
+ * Alur bertahap yang bisa diklik atau dinavigasi dengan keyboard (panah kiri/kanan).
+ * base-ui: aksesibilitas tab. motion: transisi isi panel.
+ *
  * Pakai di MDX: <StepFlow client:visible steps={[{ title: '...', body: '...' }]} />
  */
 type Step = { title: string; body: string };
 
 export default function StepFlow({ steps }: { steps: Step[] }) {
   const [active, setActive] = useState(0);
+  const reduce = useReducedMotion();
+
   return (
-    <div className="stepflow">
-      <ol className="stepflow-track">
+    <Tabs.Root className="stepflow" value={active} onValueChange={(v) => setActive(Number(v))}>
+      <Tabs.List className="stepflow-track" aria-label="Langkah">
         {steps.map((s, i) => (
-          <li key={s.title}>
-            <button
-              type="button"
-              aria-current={i === active ? 'step' : undefined}
-              onClick={() => setActive(i)}
-            >
-              {i + 1}. {s.title}
-            </button>
-          </li>
+          <Tabs.Tab key={s.title} value={i} className={clsx('stepflow-tab', i < active && 'is-done')}>
+            <span className="stepflow-num">{i + 1}</span> {s.title}
+          </Tabs.Tab>
         ))}
-      </ol>
-      <div className="stepflow-panel" aria-live="polite">
-        <strong>{steps[active].title}</strong>
-        <p>{steps[active].body}</p>
-      </div>
-      <style>{`
-        .stepflow { border: 1px solid var(--color-border); border-radius: var(--radius); padding: var(--space-4); margin: var(--space-6) 0; }
-        .stepflow-track { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; padding: 0; margin: 0 0 var(--space-4); }
-        .stepflow-track button { font: inherit; padding: var(--space-2) var(--space-3); border-radius: var(--radius); border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text); cursor: pointer; }
-        .stepflow-track button[aria-current] { background: var(--color-accent); color: var(--color-accent-contrast); border-color: var(--color-accent); }
-      `}</style>
-    </div>
+      </Tabs.List>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={active}
+          initial={reduce ? { opacity: 0 } : { opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={reduce ? { opacity: 0 } : { opacity: 0, y: -6 }}
+          transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
+        >
+          <Tabs.Panel value={active} className="stepflow-panel" keepMounted>
+            <strong>{steps[active].title}</strong>
+            <p>{steps[active].body}</p>
+          </Tabs.Panel>
+        </motion.div>
+      </AnimatePresence>
+    </Tabs.Root>
   );
 }
