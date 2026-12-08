@@ -9,23 +9,27 @@ const t = useT(locale);
 ---
 <nav class="lesson-nav">
   <a class="course-link" href={localePath(locale, `/${courseSlug}`)}>{courseTitle}</a>
+  <p class="label">{t('course.chapters')}</p>
   <ol>
     {lessons.map((l, i) => (
       <li class={i + 1 === current ? 'active' : ''}>
-        <a href={localePath(locale, `/${courseSlug}/${i + 1}`)}>{l.data.title}</a>
+        <a href={localePath(locale, `/${courseSlug}/${i + 1}`)}>
+          <span class="num">{String(i + 1).padStart(2, '0')}</span>{l.data.title}
+        </a>
       </li>
     ))}
   </ol>
-  <a class="slides-link" href={localePath(locale, `/${courseSlug}/slides`)}>{t('course.slides')}</a>
+  <a class="btn slides-link" href={localePath(locale, `/${courseSlug}/slides`)}>{t('course.slides')} ↗</a>
 </nav>
 
 <style>
-  .lesson-nav { position: sticky; top: 0; height: 100vh; overflow: auto; padding: var(--space-6); background: var(--color-surface); border-right: 1px solid var(--color-border); }
-  .course-link { font-weight: 600; color: var(--color-text); text-decoration: none; }
-  ol { padding-left: var(--space-6); }
-  li { margin: var(--space-2) 0; }
-  li a { color: var(--color-muted); text-decoration: none; }
-  li.active a { color: var(--color-accent); font-weight: 600; }
-  .slides-link { display: inline-block; margin-top: var(--space-4); font-size: 0.9rem; }
+  .lesson-nav { position: sticky; top: 0; height: 100vh; overflow: auto; padding: var(--space-lg); background: rgb(18 20 26 / 0.72); backdrop-filter: blur(8px); border-right: 1px solid var(--color-border); }
+  .course-link { display: block; font-family: var(--font-heading); font-weight: 600; font-size: 1.05rem; letter-spacing: -0.01em; color: var(--color-text); text-decoration: none; margin-bottom: var(--space-lg); }
+  ol { list-style: none; padding: 0; margin: var(--space-sm) 0 var(--space-lg); }
+  li a { display: flex; gap: var(--space-sm); padding: 6px var(--space-sm); margin: 0 calc(-1 * var(--space-sm)); border-radius: var(--radius-sm); color: var(--color-muted); text-decoration: none; transition: background-color var(--duration-quick) var(--ease-out), color var(--duration-quick) var(--ease-out); }
+  li a:hover { background: var(--color-surface-overlay); color: var(--color-text); }
+  .num { font-family: var(--font-label-md); font-size: var(--text-label-md); padding-top: 2px; opacity: 0.7; }
+  li.active a { color: var(--color-text); background: var(--color-surface-overlay); box-shadow: inset 2px 0 0 var(--color-primary); }
+  li.active .num { color: var(--color-primary); opacity: 1; }
   @media (max-width: 860px) { .lesson-nav { position: static; height: auto; } }
 </style>

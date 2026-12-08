@@ -19,21 +19,39 @@ const title = pick(course.data.title, locale);
 ---
 <BaseLayout title={title} locale={locale} description={pick(course.data.description, locale)}>
   <main class="container">
-    <h1>{title}</h1>
-    <p class="muted">{pick(course.data.description, locale)}</p>
-    <p class="actions">
-      <a href={localePath(locale, `/${course.id}/1`)}>{t('course.start')} →</a>
-      <a href={localePath(locale, `/${course.id}/slides`)}>{t('course.slides')}</a>
-      <a href={localePath(locale, `/${course.id}/slides.pdf`)}>{t('course.pdf')}</a>
-    </p>
-    <h2>{t('course.chapters')}</h2>
-    <ol>
+    <header class="hero glow">
+      <p class="label">{course.data.duration ?? ''}{course.data.duration && ' · '}{lessons.length} {t('course.chapterUnit')}</p>
+      <h1 class="display chroma">{title}</h1>
+      <p class="lead">{pick(course.data.description, locale)}</p>
+      <p class="actions">
+        <a class="btn btn-primary" href={localePath(locale, `/${course.id}/1`)}>{t('course.start')} →</a>
+        <a class="btn" href={localePath(locale, `/${course.id}/slides`)}>{t('course.slides')} ↗</a>
+        <a class="btn" href={localePath(locale, `/${course.id}/slides.pdf`)}>{t('course.pdf')}</a>
+      </p>
+    </header>
+    <hr class="rule-gradient" />
+    <p class="label">{t('course.chapters')}</p>
+    <ol class="chapters">
       {lessons.map((l, i) => (
-        <li><a href={localePath(locale, `/${course.id}/${i + 1}`)}>{l.data.title}</a></li>
+        <li>
+          <a href={localePath(locale, `/${course.id}/${i + 1}`)}>
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <span><strong>{l.data.title}</strong>{l.data.summary && <span class="muted"> · {l.data.summary}</span>}</span>
+          </a>
+        </li>
       ))}
     </ol>
   </main>
 </BaseLayout>
 <style>
-  .actions { display: flex; gap: var(--space-4); flex-wrap: wrap; }
+  .hero { padding: var(--space-3xl) 0 var(--space-xl); }
+  .hero h1 { margin: var(--space-sm) 0 var(--space-md); }
+  .lead { font-size: var(--text-body-lg); line-height: var(--leading-body-lg); color: var(--color-muted); max-width: var(--content-width); }
+  .actions { display: flex; gap: var(--space-sm); flex-wrap: wrap; margin-top: var(--space-lg); }
+  .rule-gradient { margin: 0 0 var(--space-xl); opacity: 0.6; }
+  .chapters { list-style: none; padding: 0; display: grid; gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; }
+  .chapters a { display: flex; gap: var(--space-md); padding: var(--space-md) var(--space-lg); background: var(--color-surface-raised); color: var(--color-text); text-decoration: none; transition: background-color var(--duration-quick) var(--ease-out); }
+  .chapters a:hover { background: var(--color-surface-overlay); }
+  .chapters .num { font-family: var(--font-label-md); color: var(--color-primary); }
+  .chapters strong { font-family: var(--font-heading); font-weight: 600; }
 </style>

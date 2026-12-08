@@ -6,7 +6,7 @@ interface Props {
 const { title, items } = Astro.props;
 ---
 <section class="sources">
-  <h2>{title}</h2>
+  <p class="label">{title}</p>
   <ol>
     {items.map((s) => (
       <li>

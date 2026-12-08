@@ -4,8 +4,8 @@ const { type = 'info' } = Astro.props;
 ---
 <aside class:list={['callout', type]}><slot /></aside>
 <style>
-  .callout { padding: var(--space-4); border-radius: var(--radius); border: 1px solid var(--color-border); background: var(--color-surface); margin: var(--space-6) 0; }
-  .tip { border-left: 4px solid #2f9e44; }
-  .info { border-left: 4px solid var(--color-accent); }
-  .warning { border-left: 4px solid #e8590c; }
+  .callout { padding: var(--space-md) var(--space-md) var(--space-md) calc(var(--space-md) + 3px); border-radius: var(--radius-md); border: 1px solid var(--color-border); background: var(--color-surface-raised); margin: var(--space-lg) 0; box-shadow: inset 3px 0 0 var(--callout-color); }
+  .info { --callout-color: var(--color-primary); }
+  .tip { --callout-color: var(--color-success); }
+  .warning { --callout-color: var(--color-warning); }
 </style>

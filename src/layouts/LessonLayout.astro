@@ -19,18 +19,20 @@ const t = useT(locale);
 const lesson = lessons[step - 1];
 const href = (n: number) => localePath(locale, `/${courseSlug}/${n}`);
 const isLast = step === lessons.length;
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <BaseLayout title={`${lesson.data.title} · ${courseTitle}`} locale={locale} description={lesson.data.summary}>
   <div class="lesson-shell">
     <LessonNav locale={locale} courseSlug={courseSlug} courseTitle={courseTitle} lessons={lessons} current={step} />
     <main class="lesson-body">
-      <p class="muted">{step} / {lessons.length}</p>
-      <h1>{lesson.data.title}</h1>
+      <p class="label">{pad(step)} / {pad(lessons.length)}</p>
+      <h1 class="chroma">{lesson.data.title}</h1>
+      {lesson.data.summary && <p class="lead">{lesson.data.summary}</p>}
       <slot />
       {isLast && <Sources title={t('sources.title')} items={sources} />}
       <footer class="pager no-print">
-        {step > 1 ? <a href={href(step - 1)}>← {t('lesson.prev')}</a> : <span />}
-        {!isLast && <a href={href(step + 1)}>{t('lesson.next')} →</a>}
+        {step > 1 ? <a class="btn" href={href(step - 1)}>← {t('lesson.prev')}</a> : <span />}
+        {!isLast && <a class="btn btn-primary" href={href(step + 1)}>{t('lesson.next')} →</a>}
       </footer>
     </main>
   </div>
@@ -38,7 +40,9 @@ const isLast = step === lessons.length;
 
 <style>
   .lesson-shell { display: grid; grid-template-columns: var(--sidebar-width) 1fr; min-height: 100vh; }
-  .lesson-body { max-width: var(--content-width); padding: var(--space-8) var(--space-8) var(--space-12); }
+  .lesson-body { max-width: calc(var(--content-width) + 2 * var(--space-2xl)); width: 100%; padding: var(--space-2xl); }
+  .lead { font-size: var(--text-body-lg); line-height: var(--leading-body-lg); color: var(--color-muted); margin-top: 0; }
+  h1 { margin: var(--space-sm) 0 var(--space-md); }
   .pager { display: flex; justify-content: space-between; margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--color-border); }
   @media (max-width: 860px) { .lesson-shell { grid-template-columns: 1fr; } }
 </style>

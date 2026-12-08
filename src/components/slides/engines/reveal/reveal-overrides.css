@@ -1,11 +1,64 @@
-/* Samakan tampilan Reveal.js dengan design tokens situs. */
-@import '../../../../styles/tokens.css';
-
+/* Samakan Reveal.js dengan design system (DESIGN.md). Gelap di layar, terang saat print-pdf. */
+.reveal-viewport,
 .reveal {
-  --r-main-font: var(--font-sans);
-  --r-heading-font: var(--font-sans);
-  --r-code-font: var(--font-mono);
-  --r-link-color: var(--color-accent);
+  --r-background-color: transparent;
+  --r-main-font: var(--font-body-md);
+  --r-main-font-size: 34px;
+  --r-main-color: var(--color-text);
+  --r-heading-font: var(--font-heading);
+  --r-heading-color: var(--color-text);
+  --r-heading-font-weight: 600;
+  --r-heading-letter-spacing: -0.025em;
   --r-heading-text-transform: none;
+  --r-heading-line-height: 1.1;
+  --r-code-font: var(--font-code);
+  --r-link-color: var(--color-accent);
+  --r-link-color-hover: var(--color-primary-hover);
+  --r-selection-background-color: rgb(139 124 255 / 0.35);
 }
-.reveal section[data-layout='title'] h1 { font-size: 2.4em; }
+html:has(.reveal-viewport) { background: var(--color-bg); }
+.reveal-viewport { background: transparent; }
+
+.reveal .slides { text-align: left; }
+.reveal h1, .reveal h2 { text-shadow: -1.5px 0 var(--chroma-a), 1.5px 0 var(--chroma-b); }
+.reveal ul, .reveal ol { display: block; margin-left: 1em; }
+.reveal .controls { color: var(--color-primary); }
+.reveal .progress { color: var(--color-primary); height: 3px; }
+.reveal .slide-number { font-family: var(--font-label-md); background: transparent; color: var(--color-muted); }
+
+/* Slide judul: heading besar bergradien + cahaya */
+.reveal section[data-layout='title'] h1 {
+  font-size: 2.6em;
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(-1.5px 0 var(--chroma-a)) drop-shadow(1.5px 0 var(--chroma-b));
+}
+.reveal section[data-layout='title']::before {
+  content: '';
+  position: absolute;
+  width: 900px; height: 900px; right: -420px; top: -360px;
+  background: radial-gradient(circle, rgb(139 124 255 / 0.28), rgb(34 211 238 / 0.07) 45%, transparent 70%);
+  pointer-events: none; z-index: -1;
+}
+.reveal section[data-layout='title'] p { font-family: var(--font-label-md); color: var(--color-muted); font-size: 0.6em; letter-spacing: 0.06em; text-transform: uppercase; }
+.reveal section[data-layout='section'] h2 { font-size: 2em; }
+
+/* PDF dan cetak: terang */
+html.print-pdf {
+  color-scheme: light;
+  --color-bg: var(--color-print-surface);
+  --color-text: var(--color-print-on-surface);
+  --color-muted: var(--color-print-on-surface-muted);
+  --color-accent: var(--color-print-primary);
+  --gradient-brand: linear-gradient(135deg, var(--color-print-primary), var(--color-print-primary));
+}
+html.print-pdf .reveal h1,
+html.print-pdf .reveal h2 { text-shadow: none; filter: none; }
+html.print-pdf .reveal section[data-layout='title'] h1 { filter: none; background: none; color: var(--color-print-primary); }
+html.print-pdf .reveal section[data-layout='title']::before { display: none; }
+html.print-pdf .textured::before,
+html.print-pdf .textured::after { display: none; }
+html.print-pdf .reveal .slides .pdf-page { background: var(--color-print-surface) !important; }

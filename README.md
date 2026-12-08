@@ -46,6 +46,15 @@ scripts/
 └─ export-pdf.mjs            # export deck ke PDF
 ```
 
+## Design system
+
+Sumber token dan panduan visual: [`DESIGN.md`](DESIGN.md) (format [google-labs-code/design.md](https://github.com/google-labs-code/design.md)). Gaya: cyberbougie dengan sentuhan corporate. Gelap di layar, terang saat cetak dan PDF.
+
+- Ubah warna, font, jarak, dan radius hanya di `DESIGN.md`.
+- `npm run design:lint` memeriksa `DESIGN.md`.
+- `npm run design:tokens` membuat `src/styles/tokens.generated.css` (otomatis sebelum `dev` dan `build`).
+- Tekstur (grid, noise, chromatic, glow) ada di `src/styles/textures.css`.
+
 ## Perintah
 
 | Perintah | Fungsi |

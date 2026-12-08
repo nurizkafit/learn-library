@@ -9,12 +9,19 @@
     "preview": "astro preview",
     "check": "astro check",
     "export:pdf": "node scripts/export-pdf.mjs",
-    "new:course": "node scripts/new-course.mjs"
+    "new:course": "node scripts/new-course.mjs",
+    "design:lint": "design.md lint DESIGN.md",
+    "design:tokens": "node scripts/build-tokens.mjs",
+    "predev": "npm run design:tokens",
+    "prebuild": "npm run design:tokens"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
     "@astrojs/react": "^7.1.9",
     "@base-ui/react": "^1.9.0",
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource-variable/google-sans-code": "^5.3.3",
+    "@fontsource-variable/host-grotesk": "^5.3.1",
     "@xyflow/react": "^13.0.3",
     "astro": "^7.4.14",
     "clsx": "^2.1.1",
@@ -25,8 +32,10 @@
     "reveal.js": "^6.0.2"
   },
   "devDependencies": {
+    "@google/design.md": "^0.4.0",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "playwright": "^1.63.0"
+    "playwright": "^1.63.0",
+    "yaml": "^2.9.1"
   }
 }

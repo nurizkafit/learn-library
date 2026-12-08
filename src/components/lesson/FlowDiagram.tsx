@@ -42,6 +42,7 @@ export default function FlowDiagram({
         nodes={rfNodes}
         edges={rfEdges}
         fitView
+        colorMode="dark"
         nodesDraggable={false}
         nodesConnectable={false}
         elementsSelectable={false}
@@ -51,10 +52,10 @@ export default function FlowDiagram({
         <Controls showInteractive={false} />
       </ReactFlow>
       <style>{`
-        .flow-diagram { border: 1px solid var(--color-border); border-radius: var(--radius); margin: var(--space-6) 0; overflow: hidden; }
-        .flow-diagram .flow-node { font-family: var(--font-sans); border-radius: 8px; border: 1px solid var(--color-border); }
+        .flow-diagram { --xy-background-color: var(--color-surface-raised); --xy-background-pattern-color: var(--color-outline); --xy-node-background-color: var(--color-surface-overlay); --xy-node-color: var(--color-text); --xy-node-border: 1px solid var(--color-border); --xy-edge-stroke: var(--color-muted); --xy-edge-label-background-color: var(--color-surface-raised); --xy-edge-label-color: var(--color-muted); --xy-controls-button-background-color: var(--color-surface-overlay); --xy-controls-button-background-color-hover: var(--color-outline); --xy-controls-button-color: var(--color-text); --xy-controls-button-border-color: var(--color-border); border: 1px solid var(--color-border); border-radius: var(--radius); margin: var(--space-6) 0; overflow: hidden; }
+        .flow-diagram .flow-node { font-family: var(--font-label-md); font-size: var(--text-label-md); border-radius: var(--radius-md); }
         .flow-diagram .react-flow__handle { opacity: 0; }
-        .flow-diagram .flow-node.is-highlight { border-color: var(--color-accent); box-shadow: 0 0 0 2px var(--color-accent); }
+        .flow-diagram .flow-node.is-highlight { border-color: var(--color-accent); box-shadow: 0 0 0 1px var(--color-primary), 0 0 24px rgb(139 124 255 / 0.35); }
       `}</style>
     </div>
   );
