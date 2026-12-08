@@ -1,0 +1,28 @@
+.mstage { position: relative; margin: var(--space-lg) 0; background: var(--color-surface-raised); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; outline: none; }
+.mstage:focus-visible { box-shadow: 0 0 0 2px var(--color-primary); }
+.mstage-title { margin: 0; padding: var(--space-md) var(--space-lg) 0; font-family: var(--font-label-md); font-size: var(--text-label-md); letter-spacing: var(--tracking-label-md); text-transform: uppercase; color: var(--color-muted); }
+.mstage-canvas { position: relative; background-image: radial-gradient(var(--color-outline) 1px, transparent 1px); background-size: 16px 16px; }
+.mstage-footer { display: flex; align-items: center; gap: var(--space-md); padding: var(--space-md) var(--space-lg); border-top: 1px solid var(--color-border); min-height: 64px; }
+.mstage-caption { flex: 1; }
+.mstage-caption p { margin: 0; color: var(--color-text); }
+.mstage-count { font-family: var(--font-label-md); font-size: var(--text-label-md); color: var(--color-primary); margin-right: var(--space-sm); }
+.mstage-controls { display: flex; align-items: center; gap: var(--space-sm); }
+.mstage-dots { display: flex; gap: 6px; margin-right: var(--space-sm); }
+.mstage-dots button { width: 8px; height: 8px; padding: 0; border-radius: 999px; border: 0; background: var(--color-outline); cursor: pointer; transition: background-color var(--duration-quick) var(--ease-out), width var(--duration-standard) var(--ease-out); }
+.mstage-dots button[aria-selected='true'] { width: 20px; background: var(--color-primary); }
+.mstage-btn { font-family: var(--font-label-md); width: 36px; height: 36px; border-radius: var(--radius-md); border: 1px solid var(--color-border); background: var(--color-surface-overlay); color: var(--color-text); cursor: pointer; transition: transform var(--duration-quick) var(--ease-out), background-color var(--duration-quick) var(--ease-out); }
+.mstage-btn:active:not(:disabled) { transform: scale(0.95); }
+.mstage-btn:disabled { opacity: 0.35; cursor: default; }
+.mstage-btn.is-primary:not(:disabled) { background: var(--color-primary); color: var(--color-on-primary); border-color: var(--color-primary); }
+.mstage-sticky { position: sticky; top: var(--space-lg); }
+
+/* Di dalam slide: tanpa bingkai, ikut ukuran slide */
+.reveal .mstage { background: transparent; border: 0; margin: 0; }
+.reveal .mstage-footer { border-top: 0; padding-left: 0; }
+.reveal .mstage-caption p { font-size: 0.7em; }
+
+@media print {
+  .mstage-controls { display: none; }
+  .mstage-scroll { height: auto !important; }
+  .mstage-sticky { position: static; }
+}

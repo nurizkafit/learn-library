@@ -26,6 +26,8 @@ const { title, locale } = Astro.props;
 
       const deck = new Reveal({ hash: true, slideNumber: 'c/t', width: 1280, height: 720, margin: 0.08, plugins: [Notes] });
       deck.initialize();
+      // Dipakai primitive motion untuk sinkron fragment setelah island React selesai dimuat.
+      (window as unknown as { Reveal: typeof deck }).Reveal = deck;
     </script>
   </body>
 </html>
