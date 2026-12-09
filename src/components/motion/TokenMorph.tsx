@@ -71,7 +71,7 @@ export default function TokenMorph({
         .tmorph-card { display: flex; flex-direction: column; width: 280px; border: 1px solid var(--color-border); }
         .tmorph-icon { margin-right: 8px; }
         .tmorph-btn { align-self: flex-start; border: 0; padding: 8px 14px; color: #0A0B0F; font-family: var(--font-label-md); font-size: var(--text-label-md); cursor: default; }
-        .tmorph-tokens { margin: 0; padding: var(--space-md); border-left: 1px solid var(--color-border); background: rgb(10 11 15 / 0.4); font-family: var(--font-code); font-size: 13px; overflow: auto; }
+        .tmorph-tokens { margin: 0; padding: var(--space-md); border-left: 1px solid var(--color-border); background: color-mix(in srgb, var(--color-bg) 40%, transparent); font-family: var(--font-code); font-size: 13px; overflow: auto; }
         .tmorph-tokens div { display: flex; justify-content: space-between; gap: var(--space-sm); padding: 6px 8px; border-radius: var(--radius-sm); transition: background-color 300ms; }
         .tmorph-tokens dt { color: var(--color-muted); }
         .tmorph-tokens dd { margin: 0; color: var(--color-text); text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 130px; }

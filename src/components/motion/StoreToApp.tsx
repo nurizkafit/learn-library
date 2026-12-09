@@ -108,7 +108,7 @@ export default function StoreToApp({ title, height = 420, mode }: { title?: stri
       <style>{`
         .s2a { position: absolute; inset: 0; padding: var(--space-lg); }
         .s2a-tag { position: absolute; top: 10px; left: 14px; z-index: 1; font-family: var(--font-label-md); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--color-muted); }
-        .s2a-store { position: absolute; inset: 20px 24px 20px; border: 1.5px solid var(--color-outline); border-radius: 12px; background: rgb(10 11 15 / .5); }
+        .s2a-store { position: absolute; inset: 20px 24px 20px; border: 1.5px solid var(--color-outline); border-radius: 12px; background: color-mix(in srgb, var(--color-bg) 50%, transparent); }
         .s2a-aisles { position: absolute; inset: 22% 6% 32% 6%; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4%; }
         .s2a-aisle { position: relative; border: 1.5px solid; border-radius: 6px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; padding: 6px; transition: background-color .4s, border-color .4s; }
         .s2a-shelf { height: 5px; border-radius: 2px; background: var(--color-outline); }
@@ -123,7 +123,7 @@ export default function StoreToApp({ title, height = 420, mode }: { title?: stri
         .s2a-q { position: absolute; left: 50%; top: 5%; translate: -50% 0; font-family: var(--font-headline-md); font-size: 20px; color: var(--color-text); }
         .s2a-shopper { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 999px; background: var(--color-secondary); box-shadow: 0 0 0 4px rgb(34 211 238 / .25), 0 0 16px rgb(34 211 238 / .6); }
         .s2a-app { position: absolute; inset: 8px 0; display: flex; align-items: center; justify-content: center; gap: 40px; }
-        .s2a-phone { width: 250px; height: calc(100% - 16px); border: 1.5px solid var(--color-outline); border-radius: 26px; padding: 18px 14px 0; background: rgb(10 11 15 / .6); display: flex; flex-direction: column; gap: 6px; overflow: hidden; }
+        .s2a-phone { width: 250px; height: calc(100% - 16px); border: 1.5px solid var(--color-outline); border-radius: 26px; padding: 18px 14px 0; background: color-mix(in srgb, var(--color-bg) 60%, transparent); display: flex; flex-direction: column; gap: 6px; overflow: hidden; }
         .s2a-search { padding: 8px 12px; border-radius: 999px; border: 1px solid var(--color-primary); font-size: 12.5px; color: var(--color-muted); background: var(--color-surface-overlay); }
         .s2a-h { margin: 6px 2px 0; font-family: var(--font-label-md); font-size: 11px; color: var(--color-muted); text-transform: uppercase; letter-spacing: .08em; }
         .s2a-row { display: flex; flex-direction: column; padding: 4px 10px; border-left: 3px solid; border-radius: 6px; background: var(--color-surface-overlay); }

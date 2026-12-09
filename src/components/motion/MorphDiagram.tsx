@@ -166,7 +166,7 @@ export default function MorphDiagram({
       </motion.svg>
       <style>{`
         .morph { display: block; padding: var(--space-md); padding-top: 52px; }
-        .morph-tabs { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgb(10 11 15 / 0.7); border: 1px solid var(--color-border); z-index: 2; max-width: calc(100% - 24px); overflow-x: auto; }
+        .morph-tabs { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: color-mix(in srgb, var(--color-bg) 70%, transparent); border: 1px solid var(--color-border); z-index: 2; max-width: calc(100% - 24px); overflow-x: auto; }
         .morph-tabs button { position: relative; border: 0; background: none; padding: 5px 12px; border-radius: 999px; cursor: pointer; font-family: var(--font-label-md); font-size: 12px; color: var(--color-muted); white-space: nowrap; }
         .morph-tabs button[aria-selected='true'] { color: var(--color-on-primary); }
         .morph-tab-bg { position: absolute; inset: 0; border-radius: 999px; background: var(--color-primary); }

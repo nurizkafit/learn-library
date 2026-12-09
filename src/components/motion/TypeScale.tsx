@@ -86,7 +86,7 @@ export default function TypeScale({ title = 'Type scale playground' }: { title?:
         .tsc-controls b { color: var(--color-text); font-weight: 500; }
         .tsc-controls select, .tsc-controls input { accent-color: var(--color-primary); }
         .tsc-controls select { background: var(--color-surface-overlay); color: var(--color-text); border: 1px solid var(--color-border); border-radius: 6px; padding: 5px 8px; font: inherit; }
-        .tsc-body { display: grid; grid-template-columns: 1fr 300px; gap: var(--space-lg); padding: var(--space-lg); align-items: center; background-image: radial-gradient(var(--color-outline) 1px, transparent 1px); background-size: 16px 16px; }
+        .tsc-body { display: grid; grid-template-columns: 1fr 300px; gap: var(--space-lg); padding: var(--space-lg); align-items: center; }
         .tsc-scale { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
         .tsc-scale li { display: grid; grid-template-columns: 90px 1fr 56px 86px; align-items: center; gap: 10px; font-family: var(--font-label-md); font-size: 12px; }
         .tsc-role { color: var(--color-muted); }

@@ -1,7 +1,7 @@
 .mstage { position: relative; margin: var(--space-lg) 0; background: var(--color-surface-raised); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; outline: none; }
 .mstage:focus-visible { box-shadow: 0 0 0 2px var(--color-primary); }
 .mstage-title { margin: 0; padding: var(--space-md) var(--space-lg) 0; font-family: var(--font-label-md); font-size: var(--text-label-md); letter-spacing: var(--tracking-label-md); text-transform: uppercase; color: var(--color-muted); }
-.mstage-canvas { position: relative; background-image: radial-gradient(var(--color-outline) 1px, transparent 1px); background-size: 16px 16px; }
+.mstage-canvas { position: relative; }
 .mstage-footer { display: flex; align-items: center; gap: var(--space-md); padding: var(--space-md) var(--space-lg); border-top: 1px solid var(--color-border); min-height: 64px; }
 .mstage-caption { flex: 1; }
 .mstage-caption p { margin: 0; color: var(--color-text); }
@@ -19,12 +19,12 @@
 .mstage:fullscreen .mstage-canvas { flex: 1; height: auto !important; }
 
 /* Di dalam slide: tanpa bingkai, ikut ukuran slide */
-.reveal .mstage { background: transparent; border: 0; margin: 0; font-size: 16px; line-height: 1.45; }
+.reveal .mstage { background: var(--color-surface-raised); border: 1px solid var(--color-border); border-radius: 16px; margin: 0; font-size: 16px; line-height: 1.45; }
 .reveal .mstage ul, .reveal .mstage ol { list-style: none; margin: 0; padding: 0; }
 .reveal .mstage li { margin: 0; }
 .reveal .mstage p { line-height: 1.4; }
-.reveal .mstage-footer { border-top: 0; padding-left: 0; }
-.reveal .mstage-caption p { font-size: 17px; }
+.reveal .mstage-footer { border-top: 1px solid var(--color-border); padding: 14px 24px; }
+.reveal .mstage-caption p { font-size: 19px; }
 
 html.print-pdf .mstage-controls { display: none; }
 /* Sebelum hydrate, island di slide masih berupa markup hybrid. Jangan biarkan tinggi scroll ikut terukur. */

@@ -83,7 +83,7 @@ export default function ContrastLab({ title = 'Contrast checker: tombol “Pesan
         <div className="mstage-caption"><p>Coba tombol oranye muda dengan teks putih, lalu ganti teks menjadi gelap. Warna dari moodboard sering perlu digeser agar lolos.</p></div>
       </div>
       <style>{`
-        .cl-body { display: grid; grid-template-columns: 220px 1fr 220px; gap: var(--space-lg); padding: var(--space-lg); align-items: center; background-image: radial-gradient(var(--color-outline) 1px, transparent 1px); background-size: 16px 16px; }
+        .cl-body { display: grid; grid-template-columns: 220px 1fr 220px; gap: var(--space-lg); padding: var(--space-lg); align-items: center; }
         .cl-controls { display: grid; gap: 14px; }
         .cl-sw { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
         .cl-sw > span { width: 100%; font-family: var(--font-label-md); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--color-muted); }

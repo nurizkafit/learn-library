@@ -130,8 +130,8 @@ export default function CardSort({
         </div>
       </div>
       <style>{`
-        .cs-body { display: grid; grid-template-columns: 220px 1fr; gap: var(--space-md); padding: var(--space-lg); background-image: radial-gradient(var(--color-outline) 1px, transparent 1px); background-size: 16px 16px; }
-        .cs-pool, .cs-group { border: 1px dashed var(--color-outline); border-radius: var(--radius-md); padding: var(--space-sm); background: rgb(10 11 15 / .45); min-height: 160px; transition: border-color .2s, background-color .2s; }
+        .cs-body { display: grid; grid-template-columns: 220px 1fr; gap: var(--space-md); padding: var(--space-lg); }
+        .cs-pool, .cs-group { border: 1px dashed var(--color-outline); border-radius: var(--radius-md); padding: var(--space-sm); background: color-mix(in srgb, var(--color-bg) 45%, transparent); min-height: 160px; transition: border-color .2s, background-color .2s; }
         .cs-group.is-target { border-color: var(--color-primary); cursor: pointer; }
         .cs-group.is-target:hover { background: rgb(139 124 255 / .08); }
         .cs-label { margin: 0 0 8px; font-family: var(--font-label-md); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--color-muted); }
@@ -151,6 +151,8 @@ export default function CardSort({
         .cs-btn:disabled { opacity: .4; cursor: default; }
         @media (max-width: 860px) { .cs-body { grid-template-columns: 1fr; } .cs-groups { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
         .reveal .cs .mstage-footer { flex-wrap: wrap; }
+        .reveal .cs-body { grid-template-columns: 220px 1fr !important; padding: 16px; }
+        .reveal .cs-pool, .reveal .cs-group { min-height: 120px; }
       `}</style>
     </div>
   );

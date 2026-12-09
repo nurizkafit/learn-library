@@ -20,11 +20,18 @@ html:has(.reveal-viewport) { background: var(--color-bg); }
 .reveal-viewport { background: transparent; }
 
 .reveal .slides { text-align: left; }
-.reveal h1, .reveal h2 { text-shadow: -1.5px 0 var(--chroma-a), 1.5px 0 var(--chroma-b); }
+.reveal h1, .reveal h2 { text-shadow: none; }
+.reveal h2 { font-size: 1.6em; margin-bottom: 0.5em; }
+.reveal h3 { font-size: 0.95em; font-weight: 500; color: var(--color-muted); line-height: 1.35; }
+.reveal h3 strong { color: var(--color-text); }
+
+/* Slides: tanpa grid dan noise, agar layar proyektor bersih */
+.reveal-viewport.textured::before, .reveal-viewport.textured::after,
+html:has(.reveal-viewport) .textured::before, html:has(.reveal-viewport) .textured::after { display: none; }
 .reveal ul, .reveal ol { display: block; margin-left: 1em; }
 .reveal .controls { color: var(--color-primary); }
 .reveal .progress { color: var(--color-primary); height: 3px; }
-.reveal .slide-number { font-family: var(--font-label-md); background: transparent; color: var(--color-muted); }
+.reveal .slide-number { font-family: var(--font-label-md); background: transparent; color: var(--color-muted); left: 24px; right: auto; bottom: 18px; font-size: 13px; }
 
 /* Slide judul: heading besar bergradien + cahaya */
 .reveal section[data-layout='title'] h1 {
@@ -34,8 +41,11 @@ html:has(.reveal-viewport) { background: var(--color-bg); }
   background-clip: text;
   color: transparent;
   text-shadow: none;
-  filter: drop-shadow(-1.5px 0 var(--chroma-a)) drop-shadow(1.5px 0 var(--chroma-b));
+  line-height: 1.02;
+  margin: 0 0 0.35em;
 }
+.reveal section[data-layout='title'] { height: 100%; display: flex !important; flex-direction: column; justify-content: center; }
+.reveal section[data-layout='title'] h1::after { content: ''; display: block; width: 120px; height: 4px; margin-top: 0.3em; border-radius: 2px; background: var(--gradient-brand); }
 .reveal section[data-layout='title']::before {
   content: '';
   position: absolute;
@@ -43,8 +53,11 @@ html:has(.reveal-viewport) { background: var(--color-bg); }
   background: radial-gradient(circle, rgb(139 124 255 / 0.28), rgb(34 211 238 / 0.07) 45%, transparent 70%);
   pointer-events: none; z-index: -1;
 }
-.reveal section[data-layout='title'] p { font-family: var(--font-label-md); color: var(--color-muted); font-size: 0.6em; letter-spacing: 0.06em; text-transform: uppercase; }
-.reveal section[data-layout='section'] h2 { font-size: 2em; }
+.reveal section[data-layout='title'] p { font-family: var(--font-label-md); color: var(--color-muted); font-size: 0.62em; letter-spacing: 0.06em; text-transform: uppercase; }
+.reveal section[data-layout='section'] { height: 100%; display: flex !important; flex-direction: column; justify-content: center; }
+.reveal section[data-layout='section'] h2::before { content: ''; display: block; width: 64px; height: 4px; margin-bottom: 0.4em; border-radius: 2px; background: var(--gradient-brand); }
+.reveal section[data-layout='section'] h2 { font-size: 2.4em; margin: 0; }
+.reveal section[data-layout='section'] p { color: var(--color-muted); font-size: 0.9em; margin-top: 0.6em; }
 
 /* PDF dan cetak: terang */
 html.print-pdf {

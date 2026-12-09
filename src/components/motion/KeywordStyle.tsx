@@ -116,7 +116,7 @@ export default function KeywordStyle({ initial = ['cepat', 'ramah', 'murah'], ti
         .kws-chip-bg { position: absolute; inset: 0; border-radius: 999px; }
         .kws-chip-txt { position: relative; display: inline-flex; gap: 6px; align-items: center; }
         .kws-chip-txt b { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 999px; background: #111; color: #fff; font-size: 10px; }
-        .kws-body { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--space-lg); padding: var(--space-lg); background-image: radial-gradient(var(--color-outline) 1px, transparent 1px); background-size: 16px 16px; }
+        .kws-body { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--space-lg); padding: var(--space-lg); }
         .kws-h { margin: 0 0 8px; font-family: var(--font-label-md); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--color-muted); }
         .kws-board { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 74px; gap: 8px; }
         .kws-tile { position: relative; overflow: hidden; display: grid; place-items: center; }
