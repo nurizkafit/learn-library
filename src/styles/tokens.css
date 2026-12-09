@@ -1,0 +1,65 @@
+/*
+ * Lapisan token semantik di atas tokens.generated.css (sumber: DESIGN.md).
+ * Komponen memakai variabel di file ini. Nilai warna/ukuran diubah di DESIGN.md, bukan di sini.
+ */
+@import './tokens.generated.css';
+
+:root {
+  color-scheme: dark;
+
+  /* Alias yang dipakai komponen */
+  --color-bg: var(--color-surface);
+  --color-text: var(--color-on-surface);
+  --color-muted: var(--color-on-surface-muted);
+  --color-border: var(--color-outline);
+  --color-accent: var(--color-primary);
+  --color-accent-contrast: var(--color-on-primary);
+  --gradient-brand: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+
+  --font-sans: var(--font-body-md);
+  --font-heading: var(--font-headline-lg);
+  --font-mono: var(--font-code);
+
+  --radius: var(--radius-md);
+  --content-width: var(--space-content-width);
+  --sidebar-width: var(--space-sidebar-width);
+
+  /* Skala angka lama (dipakai komponen awal) */
+  --space-1: var(--space-xs);
+  --space-2: var(--space-sm);
+  --space-3: 12px;
+  --space-4: var(--space-md);
+  --space-6: var(--space-lg);
+  --space-8: var(--space-xl);
+  --space-12: var(--space-2xl);
+
+  /* Motion (lihat bagian Motion di DESIGN.md) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --duration-quick: 120ms;
+  --duration-standard: 200ms;
+
+  /* Tekstur (lihat bagian Elevation & Depth di DESIGN.md) */
+  --texture-grid-color: rgb(139 124 255 / 0.07);
+  --texture-grid-size: 32px;
+  --texture-noise-opacity: 0.06;
+  --chroma-a: rgb(255 92 122 / 0.55);
+  --chroma-b: rgb(34 211 238 / 0.55);
+}
+
+/* Mode terang untuk cetak dan PDF: semua alias ditukar ke token print-* */
+@media print {
+  :root {
+    color-scheme: light;
+    --color-bg: var(--color-print-surface);
+    --color-text: var(--color-print-on-surface);
+    --color-muted: var(--color-print-on-surface-muted);
+    --color-border: var(--color-print-outline);
+    --color-accent: var(--color-print-primary);
+    --color-primary: var(--color-print-primary);
+    --color-on-primary: #FFFFFF;
+    --color-secondary: var(--color-print-primary);
+    --color-surface-raised: var(--color-print-surface-raised);
+    --color-surface-overlay: var(--color-print-surface-raised);
+    --gradient-brand: linear-gradient(135deg, var(--color-print-primary), var(--color-print-primary));
+  }
+}

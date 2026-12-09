@@ -1,0 +1,15 @@
+---
+/**
+ * Titik masuk mode presentasi. Memilih engine dari site.slidesEngine.
+ * Isi slide (MDX) hanya memakai Slide dan Notes, jadi engine bisa diganti tanpa menulis ulang materi.
+ */
+import { site } from '@/config/site';
+import RevealDeck from './engines/reveal/RevealDeck.astro';
+import NativeDeck from './engines/native/NativeDeck.astro';
+
+interface Props { title: string; locale: string }
+const props = Astro.props;
+---
+{site.slidesEngine === 'native'
+  ? <NativeDeck {...props}><slot /></NativeDeck>
+  : <RevealDeck {...props}><slot /></RevealDeck>}

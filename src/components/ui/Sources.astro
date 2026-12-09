@@ -1,0 +1,23 @@
+---
+interface Props {
+  title: string;
+  items: { title: string; author?: string; year?: string | number; url?: string; note?: string }[];
+}
+const { title, items } = Astro.props;
+---
+<section class="sources">
+  <p class="label">{title}</p>
+  <ol>
+    {items.map((s) => (
+      <li>
+        {s.url ? <a href={s.url} target="_blank" rel="noopener">{s.title}</a> : s.title}
+        {(s.author || s.year) && <span class="muted"> · {[s.author, s.year].filter(Boolean).join(', ')}</span>}
+        {s.note && <div class="muted">{s.note}</div>}
+      </li>
+    ))}
+  </ol>
+</section>
+<style>
+  .sources { margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--color-border); }
+  li { margin-bottom: var(--space-2); }
+</style>

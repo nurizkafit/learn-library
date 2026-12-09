@@ -1,0 +1,22 @@
+---
+import '@/styles/global.css';
+import '@/styles/print.css';
+import { site, type Locale } from '@/config/site';
+
+interface Props { title: string; description?: string; locale: Locale }
+const { title, description, locale } = Astro.props;
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0A0B0F" />
+    <title>{title === site.name ? title : `${title} · ${site.name}`}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="textured">
+    <slot />
+  </body>
+</html>

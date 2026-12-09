@@ -1,0 +1,8 @@
+/* Cetak halaman materi (bukan slide). Slide dicetak lewat Reveal.js ?print-pdf. */
+@media print {
+  .no-print, nav, aside { display: none !important; }
+  .lesson-shell { display: block !important; }
+  .lesson-body { max-width: none !important; padding: 0 !important; }
+  .stepflow-track { display: none; }
+  a { color: inherit; text-decoration: none; }
+}

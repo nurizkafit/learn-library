@@ -1,0 +1,10 @@
+# Metadata materi. Slug = nama folder (dipakai di URL).
+title:
+  id: Visual Design & Design System
+  en: Visual Design & Design System
+description:
+  id: TODO ringkasan materi Visual Design & Design System.
+order: 2              # urutan di katalog
+status: draft         # draft = hanya tampil di `npm run dev`; published = tampil di situs
+tags: []
+duration: 90 menit

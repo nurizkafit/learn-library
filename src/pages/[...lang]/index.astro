@@ -1,0 +1,44 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { site, locales } from '@/config/site';
+import { getCourses, getCourseLocales, langParam, localeFromParam } from '@/lib/courses';
+import { useT, pick, localePath } from '@/i18n/ui';
+
+export async function getStaticPaths() {
+  return locales.map((l) => ({ params: { lang: langParam(l) } }));
+}
+
+const locale = localeFromParam(Astro.params.lang);
+const t = useT(locale);
+const all = await getCourses();
+const courses = [];
+for (const c of all) if ((await getCourseLocales(c.id)).includes(locale)) courses.push(c);
+---
+<BaseLayout title={site.name} locale={locale}>
+  <main class="container">
+    <header class="hero glow">
+      <p class="label">learn.nurizka.com</p>
+      <h1 class="display chroma"><span class="text-gradient">{t('catalog.title')}</span></h1>
+    </header>
+    <ul class="grid">
+      {courses.map((c) => (
+        <li class="card">
+          <a href={localePath(locale, `/${c.id}`)}>
+            <span class="label">{String(c.data.order).padStart(2, '0')}{c.data.duration && ` · ${c.data.duration}`}</span>
+            <h2>{pick(c.data.title, locale)}</h2>
+            <p class="muted">{pick(c.data.description, locale)}</p>
+            {c.data.status === 'draft' && <span class="badge">{t('draft')}</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </main>
+</BaseLayout>
+<style>
+  .hero { padding: var(--space-3xl) 0 var(--space-2xl); }
+  .hero h1 { margin: var(--space-sm) 0 0; }
+  .grid { list-style: none; padding: 0; display: grid; gap: var(--space-md); grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+  .card a { display: block; height: 100%; padding: var(--space-lg); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface-raised); color: inherit; text-decoration: none; transition: border-color var(--duration-standard) var(--ease-out), transform var(--duration-standard) var(--ease-out); }
+  .card a:hover { border-color: var(--color-primary); transform: translateY(-2px); }
+  .card h2 { margin: var(--space-sm) 0; }
+</style>

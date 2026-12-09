@@ -1,0 +1,29 @@
+---
+title: Bab berikutnya
+order: 2
+---
+import FlowDiagram from '@/components/lesson/FlowDiagram';
+import Mermaid from '@/components/lesson/Mermaid.astro';
+
+TODO: isi bab kedua. Contoh dua cara menggambar alur:
+
+**React Flow**: interaktif (zoom, geser), cocok untuk sitemap yang bisa dijelajahi.
+
+<FlowDiagram client:visible
+  nodes={[
+    { id: 'home', label: 'Beranda', x: 150, y: 0, highlight: true },
+    { id: 'a', label: 'Halaman A', x: 0, y: 120 },
+    { id: 'b', label: 'Halaman B', x: 300, y: 120 },
+  ]}
+  edges={[
+    { from: 'home', to: 'a' },
+    { from: 'home', to: 'b' },
+  ]}
+/>
+
+**Mermaid**: ditulis sebagai teks, cocok untuk flowchart dan user flow yang sering diubah.
+
+<Mermaid caption="Contoh user flow" code={`flowchart LR
+  A[Masuk] --> B{Sudah login?}
+  B -- Ya --> C[Dashboard]
+  B -- Tidak --> D[Halaman login] --> C`} />

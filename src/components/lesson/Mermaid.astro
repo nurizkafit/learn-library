@@ -1,0 +1,56 @@
+---
+/**
+ * Diagram Mermaid dari teks. Library mermaid hanya dimuat di halaman yang memakai komponen ini,
+ * saat diagram masuk layar.
+ *
+ * Pakai di MDX:
+ *   <Mermaid code={`flowchart LR
+ *     A[Beranda] --> B[Produk]`} />
+ */
+interface Props { code: string; caption?: string }
+const { code, caption } = Astro.props;
+---
+<figure class="mermaid-figure">
+  <pre class="mermaid" data-mermaid>{code}</pre>
+  {caption && <figcaption class="muted">{caption}</figcaption>}
+</figure>
+
+<script>
+  const els = document.querySelectorAll<HTMLElement>('[data-mermaid]');
+  if (els.length) {
+    const io = new IntersectionObserver(async (entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      const { default: mermaid } = await import('mermaid');
+      const css = getComputedStyle(document.documentElement);
+      const v = (name: string) => css.getPropertyValue(name).trim();
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        fontFamily: v('--font-label-md'),
+        themeVariables: {
+          darkMode: true,
+          background: 'transparent',
+          primaryColor: v('--color-surface-overlay'),
+          primaryTextColor: v('--color-text'),
+          primaryBorderColor: v('--color-primary'),
+          secondaryColor: v('--color-surface-raised'),
+          tertiaryColor: v('--color-surface-raised'),
+          lineColor: v('--color-muted'),
+          textColor: v('--color-text'),
+          edgeLabelBackground: v('--color-surface-raised'),
+          fontSize: '14px',
+        },
+      });
+      await mermaid.run({ nodes: [...els] });
+    }, { rootMargin: '200px' });
+    els.forEach((el) => io.observe(el));
+  }
+</script>
+
+<style>
+  .mermaid-figure { background: var(--color-surface-raised); margin: var(--space-6) 0; padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius); overflow-x: auto; }
+  .mermaid { background: none; border: 0; padding: 0; margin: 0; text-align: center; }
+  .mermaid:not([data-processed]) { color: transparent; min-height: 120px; }
+  figcaption { margin-top: var(--space-2); font-size: 0.9rem; text-align: center; }
+</style>

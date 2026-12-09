@@ -1,0 +1,16 @@
+---
+/**
+ * Satu slide. Markup ini netral terhadap engine:
+ * Reveal.js membaca <section>, dan engine native nanti juga membaca <section data-slide>.
+ */
+interface Props {
+  layout?: 'default' | 'title' | 'section' | 'two-col';
+  background?: string;
+  /** Animasi otomatis antar slide berurutan yang sama-sama memakai autoAnimate (Reveal auto-animate). */
+  autoAnimate?: boolean;
+}
+const { layout = 'default', background, autoAnimate } = Astro.props;
+---
+<section data-slide data-layout={layout} data-background-color={background} data-auto-animate={autoAnimate ? '' : undefined}>
+  <slot />
+</section>

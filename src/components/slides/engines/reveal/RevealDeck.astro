@@ -1,0 +1,33 @@
+---
+import 'reveal.js/reveal.css';
+import 'reveal.js/theme/black.css';
+import '@/styles/global.css';
+import './reveal-overrides.css';
+
+interface Props { title: string; locale: string }
+const { title, locale } = Astro.props;
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+  </head>
+  <body class="textured">
+    <div class="reveal">
+      <div class="slides">
+        <slot />
+      </div>
+    </div>
+    <script>
+      import Reveal from 'reveal.js';
+      import Notes from 'reveal.js/plugin/notes';
+
+      const deck = new Reveal({ hash: true, slideNumber: 'c/t', width: 1280, height: 720, margin: 0.08, plugins: [Notes] });
+      deck.initialize();
+      // Dipakai primitive motion untuk sinkron fragment setelah island React selesai dimuat.
+      (window as unknown as { Reveal: typeof deck }).Reveal = deck;
+    </script>
+  </body>
+</html>
