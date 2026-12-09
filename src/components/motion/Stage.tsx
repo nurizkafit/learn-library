@@ -21,50 +21,68 @@ export default function Stage({
   children: ReactNode;
 }) {
   const { step, total, next, prev, go, mode, rootRef, fragmentsRef, onKeyDown } = stepper;
-  const caption = captions[step];
+
+  const steps = captions.map((c, i) => splitCaption(c, i));
+  const cur = steps[step];
+  const nextStep = steps[step + 1];
+  const pad = (n: number) => String(n).padStart(2, '0');
 
   const frame = (
     <div className="mstage" tabIndex={mode === 'slides' ? -1 : 0} onKeyDown={onKeyDown} aria-roledescription="animasi bertahap">
-      {title && <p className="mstage-title">{title}</p>}
-      <div className="mstage-canvas" style={{ height }}>{children}</div>
-      <div className="mstage-footer">
-        <div className="mstage-caption" aria-live="polite">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.p
-              key={step}
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
-            >
-              <span className="mstage-count">{String(step + 1).padStart(2, '0')}/{String(total).padStart(2, '0')}</span>
-              {caption}
-            </motion.p>
-          </AnimatePresence>
-        </div>
+      <div className="mstage-head">
+        <p className="mstage-title">{title ?? 'Diagram'}</p>
+        <span className="mstage-meta">{total} langkah</span>
         {mode !== 'slides' && (
-          <div className="mstage-controls">
-            <div className="mstage-dots" role="tablist">
-              {Array.from({ length: total }, (_, i) => (
-                <button key={i} type="button" role="tab" aria-selected={i === step} aria-label={`Langkah ${i + 1}`} onClick={() => go(i)} />
-              ))}
-            </div>
-            <button
-              type="button"
-              className="mstage-btn"
-              aria-label="Layar penuh"
-              title="Layar penuh"
-              onClick={(e) => {
-                const el = (e.currentTarget as HTMLElement).closest('.mstage') as HTMLElement | null;
-                if (document.fullscreenElement) document.exitFullscreen();
-                else el?.requestFullscreen?.();
-              }}
-            >⤢</button>
-            <button type="button" className="mstage-btn" onClick={prev} disabled={step === 0} aria-label="Sebelumnya">←</button>
-            <button type="button" className="mstage-btn is-primary" onClick={next} disabled={step === total - 1} aria-label="Selanjutnya">→</button>
-          </div>
+          <button
+            type="button"
+            className="mstage-icon"
+            aria-label="Layar penuh"
+            title="Layar penuh"
+            onClick={(e) => {
+              const el = (e.currentTarget as HTMLElement).closest('.mstage') as HTMLElement | null;
+              if (document.fullscreenElement) document.exitFullscreen();
+              else el?.requestFullscreen?.();
+            }}
+          >⤢</button>
         )}
       </div>
+      <div className="mstage-main">
+        <div className="mstage-canvas" style={{ height }}>{children}</div>
+        <aside className="mstage-panel" aria-live="polite">
+          <p className="mstage-stepno">Langkah {pad(step + 1)} / {pad(total)}</p>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={step}
+              className="mstage-stepbody"
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
+            >
+              <h4 className="mstage-steptitle">{cur?.title}</h4>
+              {cur?.body && <p className="mstage-steptext">{cur.body}</p>}
+            </motion.div>
+          </AnimatePresence>
+          {mode !== 'slides' && (
+            <div className="mstage-nav">
+              <button type="button" className="mstage-btn" onClick={prev} disabled={step === 0}>← Kembali</button>
+              <button type="button" className="mstage-btn is-primary" onClick={next} disabled={step === total - 1}>
+                {nextStep ? <>Lanjut: <span>{nextStep.title}</span></> : 'Selesai'} →
+              </button>
+            </div>
+          )}
+        </aside>
+      </div>
+      <ol className="mstage-stepper" aria-label="Langkah">
+        {steps.map((s, i) => (
+          <li key={i} className={i < step ? 'is-done' : i === step ? 'is-active' : ''}>
+            <button type="button" onClick={() => go(i)} tabIndex={mode === 'slides' ? -1 : 0} aria-current={i === step ? 'step' : undefined}>
+              <span className="mstage-num">{i + 1}</span>
+              <span className="mstage-label">{s.title}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
       {mode === 'slides' && (
         <div ref={fragmentsRef} hidden>
           {Array.from({ length: total - 1 }, (_, i) => <span key={i} className="fragment" />)}
@@ -81,4 +99,13 @@ export default function Stage({
     );
   }
   return <div ref={rootRef}>{frame}</div>;
+}
+
+/** Pecah keterangan "Judul: isi" atau "Judul. isi" menjadi judul langkah dan teks. */
+function splitCaption(c: string | undefined, i: number) {
+  const text = (c ?? '').trim();
+  const m = text.match(/^([^:.]{3,52})[:.](?:\s+|$)([\s\S]*)$/);
+  const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+  if (m) return { title: m[1].trim(), body: cap(m[2].trim()) };
+  return { title: `Langkah ${i + 1}`, body: text };
 }
