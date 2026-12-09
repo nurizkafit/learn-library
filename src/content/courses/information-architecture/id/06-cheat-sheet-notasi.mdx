@@ -1,0 +1,22 @@
+---
+title: Cheat sheet notasi
+order: 6
+summary: Simbol flowchart, swimlane, dan BPMN dasar dalam satu halaman. Bisa dicetak.
+---
+import Callout from '@/components/ui/Callout.astro';
+import NotationSheet from '@/components/motion/NotationSheet';
+
+Halaman ini untuk dibuka saat workshop, atau dicetak (Ctrl/Cmd + P). Simbol adalah bahasa bersama: yang penting alurnya bisa dibaca orang lain.
+
+<NotationSheet />
+
+## Checklist flowchart
+
+- [ ] Ada **satu** titik mulai yang jelas.
+- [ ] Setiap langkah ditulis sebagai **kata kerja** atau nama layar ("Isi alamat", "Halaman produk").
+- [ ] Setiap **decision** berupa pertanyaan ya/tidak, dengan **dua jalur** keluar yang diberi label.
+- [ ] Minimal **satu edge case**, dan jalurnya berakhir jelas (kembali ke flow atau selesai dengan pesan).
+- [ ] Panah selalu menunjukkan arah. Jalur gagal boleh dibuat putus-putus.
+- [ ] Kalau ada lebih dari satu aktor, pertimbangkan **swimlane**.
+
+<Callout type="info">BPMN punya jauh lebih banyak simbol daripada yang ada di sini. Untuk sesi ini, cukup kenali event, task, gateway, dan lane. Spesifikasi lengkapnya ada di situs Object Management Group.</Callout>

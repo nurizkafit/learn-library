@@ -1,0 +1,37 @@
+---
+title: Penutup dan Figma MCP
+order: 8
+summary: Ringkasan, cara yang lebih cepat dengan Figma MCP, dan langkah berikutnya.
+---
+import Callout from '@/components/ui/Callout.astro';
+import FlowSequence from '@/components/motion/FlowSequence';
+import { mcpFlow, mcpPrompt } from '../data';
+
+## Ringkasan
+
+1. **Fundamentals**: hierarchy, contrast, alignment, proximity, consistency.
+2. **Arah visual**: 3 keyword → moodboard → style tile.
+3. **Typography**: font yang terbaca, berlisensi jelas, dan type scale dengan rasio.
+4. **Color**: palet dari moodboard, primitive vs semantic, contrast minimum.
+5. **Bahan lain**: spacing, radius, elevation, ikon, gambar, motion, voice & tone.
+6. **Token**: keputusan yang diberi nama. Primitive → semantic → komponen.
+
+## Cara yang lebih cepat: Figma MCP
+
+Di workshop, kamu mengisi stylesheet secara manual. Itu penting supaya kamu paham setiap keputusan. Setelah paham, langkah "apply ke stylesheet" bisa dipercepat dengan **Figma MCP server**: AI client (misalnya Claude) bisa membaca dan menulis isi file Figma lewat server ini.
+
+<FlowSequence client:visible title="Moodboard ke stylesheet lewat Figma MCP" height={340} nodes={mcpFlow.nodes} edges={mcpFlow.edges} steps={mcpFlow.steps} />
+
+Contoh prompt demo:
+
+<pre><code>{mcpPrompt}</code></pre>
+
+<Callout type="warning">Menulis ke canvas lewat Figma MCP memerlukan plan Figma tertentu (Professional, Education, Organization, atau Enterprise). Plan Starter dibatasi 20 tool call per bulan. Cek halaman bantuan Figma untuk aturan terbaru.</Callout>
+
+Apa pun alatnya, hasil AI tetap diperiksa dengan checklist yang sama: sesuai keyword, contrast lolos, font berlisensi jelas, jumlah warna terbatas.
+
+## Langkah berikutnya
+
+- **Auto Layout**: komponen yang menyesuaikan isi.
+- **Variables lebih dalam**: membuat collection dan mode sendiri (misalnya tema gelap).
+- **Variant dan state**: tombol normal, hover, disabled.

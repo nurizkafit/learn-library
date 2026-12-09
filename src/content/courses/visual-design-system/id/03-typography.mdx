@@ -1,0 +1,45 @@
+---
+title: Typography
+order: 3
+summary: Memilih font, menjaga readability, dan menyusun type scale dengan rasio.
+---
+import Callout from '@/components/ui/Callout.astro';
+import TypeScale from '@/components/motion/TypeScale';
+
+Sebagian besar isi app adalah teks. Typography yang baik membuat teks mudah dibaca dan sekaligus membawa karakter dari keyword.
+
+## Kriteria memilih font
+
+1. **Readability.** Coba di ukuran kecil (12–14px) dan di layar ponsel. Bedakan huruf yang mirip: l, I, 1, dan O, 0.
+2. **Dukungan bahasa.** Pastikan semua karakter yang kamu perlukan tersedia, termasuk tanda baca dan simbol mata uang.
+3. **Jumlah weight.** Minimal regular dan bold. Variable font memberi semua weight dalam satu file.
+4. **Lisensi.** Untuk produk, pakai font dengan lisensi yang jelas. Font dengan SIL Open Font License (OFL) boleh dipakai untuk karya komersial, tetapi font itu sendiri tidak boleh dijual terpisah.
+5. **Cocok dengan keyword.** Grotesk terasa modern dan tegas. Humanist/rounded terasa ramah. Serif sering terasa klasik atau premium.
+
+<Callout type="tip">Dua font sudah cukup: satu untuk heading, satu untuk body. Satu font dengan beberapa weight juga sering cukup.</Callout>
+
+## Readability dasar
+
+- **Panjang baris** yang nyaman sekitar 45–75 karakter, dengan 66 sebagai angka ideal menurut Robert Bringhurst (dikutip web.dev).
+- **Line height** untuk body text sekitar 1.5. Pakai nilai tanpa satuan (misalnya `1.5`) agar ikut ukuran font.
+- **Kontras warna teks** harus cukup. Dibahas di bagian Color.
+
+## Type scale
+
+**Type scale** adalah daftar ukuran teks yang saling berhubungan. Caranya: tentukan **base size** (ukuran body), lalu kalikan dengan sebuah **rasio** untuk setiap level. Hasilnya lebih harmonis daripada memilih ukuran secara acak.
+
+`ukuran level n = base × rasio^n`
+
+Geser base dan rasio di bawah. Perhatikan perubahan kartu menu kantin.
+
+<TypeScale client:visible />
+
+| Rasio | Nama | Kesan |
+| --- | --- | --- |
+| 1.125 | Major second | Sangat halus, cocok untuk layar kecil yang padat |
+| 1.2 | Minor third | Halus, aman untuk ponsel |
+| 1.25 | Major third | Seimbang |
+| 1.333 | Perfect fourth | Kontras jelas |
+| 1.5 | Perfect fifth | Dramatis, cocok untuk halaman marketing |
+
+Template stylesheet di workshop memakai **5 ukuran**: heading, subheading, body, label, caption.

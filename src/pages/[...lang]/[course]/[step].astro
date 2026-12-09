@@ -22,7 +22,7 @@ export async function getStaticPaths() {
 }
 
 const { locale, course, lessons, step, sources } = Astro.props;
-const { Content } = await render(lessons[step - 1]);
+const { Content, headings } = await render(lessons[step - 1]);
 ---
 <LessonLayout
   locale={locale}
@@ -31,6 +31,7 @@ const { Content } = await render(lessons[step - 1]);
   lessons={lessons}
   step={step}
   sources={sources}
+  headings={headings}
 >
   <Content />
 </LessonLayout>

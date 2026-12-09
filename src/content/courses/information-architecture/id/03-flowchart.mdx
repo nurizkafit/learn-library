@@ -1,0 +1,57 @@
+---
+title: Flowchart
+order: 3
+summary: Notasi sederhana, happy path dan edge case, lalu naik ke swimlane User vs Sistem.
+---
+import Callout from '@/components/ui/Callout.astro';
+import FlowSequence from '@/components/motion/FlowSequence';
+import MorphDiagram from '@/components/motion/MorphDiagram';
+import { notation, checkoutLabels, checkoutViews } from '../data';
+
+Dari semua diagram di bab sebelumnya, kita mulai dari yang paling sederhana dan paling sering dipakai saat merancang produk: **flowchart**.
+
+## Notasi sederhana
+
+Simbol flowchart adalah bahasa bersama, bukan aturan kaku. Yang penting, orang lain bisa membaca alurnya tanpa kamu jelaskan. Enam simbol ini sudah cukup untuk hampir semua flow produk.
+
+<FlowSequence client:visible title="Membangun flowchart, simbol demi simbol" height={340} nodes={notation.nodes} edges={notation.edges} steps={notation.steps} />
+
+| Simbol | Bentuk | Arti |
+| --- | --- | --- |
+| Terminal | Pil / oval | Mulai atau selesai |
+| Proses / screen | Persegi | Satu langkah atau satu layar |
+| Input / aksi user | Jajar genjang | Data yang masuk, misalnya user mengisi form atau menekan tombol |
+| Decision | Belah ketupat | Pertanyaan ya/tidak yang memecah alur |
+| Connector | Lingkaran kecil berhuruf | Sambungan ke bagian lain tanpa garis panjang |
+| Panah | Garis berpanah | Urutan dan arah. Garis putus-putus untuk jalur alternatif |
+
+Lihat juga [cheat sheet notasi](/information-architecture/6) untuk versi yang bisa dicetak.
+
+## Happy path dan edge case
+
+**Happy path** adalah jalur saat semua berjalan lancar. **Edge case** adalah kondisi yang membuat user keluar dari jalur itu. Flow yang hanya berisi happy path terlihat rapi, tetapi hampir selalu menyembunyikan masalah.
+
+Contoh: flow "beli lalu bayar" di app minimarket. Edge case yang perlu ada di flow:
+
+- User **belum login**.
+- **Stok habis** saat checkout.
+- **Alamat di luar jangkauan** pengiriman.
+- **Pembayaran gagal**.
+
+<MorphDiagram client:visible title="Checkout: happy path → edge case → swimlane" height={460} labels={checkoutLabels} views={checkoutViews} />
+
+<Callout type="warning">Aturan sederhana: setiap decision punya minimal dua jalur keluar, dan setiap jalur "tidak" harus berakhir jelas. Kembali ke flow, atau selesai dengan pesan yang membantu user. Jangan biarkan user buntu.</Callout>
+
+## Naik ke swimlane: User vs Sistem
+
+Flowchart checkout yang sama bisa dipecah menjadi dua lane: **User** dan **Sistem**. Swimlane = flowchart + POV aktor. Dengan cara ini:
+
+- Developer langsung melihat pengecekan mana yang menjadi tugas sistem.
+- Desainer melihat titik mana yang butuh layar atau pesan untuk user.
+- Diskusi "ini tugas siapa?" selesai lebih cepat.
+
+## Ringkasan
+
+- Enam simbol cukup: terminal, proses, input, decision, connector, panah.
+- Gambar happy path dulu, lalu tambahkan decision dan edge case.
+- Pecah per aktor (swimlane) saat flow perlu dibahas dengan developer atau tim lain.

@@ -3,8 +3,8 @@ title:
   id: Visual Design & Design System
   en: Visual Design & Design System
 description:
-  id: TODO ringkasan materi Visual Design & Design System.
+  id: Menyiapkan bahan visual (keyword, moodboard, font, warna, spacing), lalu mengisinya ke template stylesheet dan membuat satu screen.
 order: 2              # urutan di katalog
 status: draft         # draft = hanya tampil di `npm run dev`; published = tampil di situs
-tags: []
-duration: 90 menit
+tags: [visual-design, typography, color, design-token]
+duration: 60 menit

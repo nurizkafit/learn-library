@@ -49,6 +49,17 @@ export default function Stage({
                 <button key={i} type="button" role="tab" aria-selected={i === step} aria-label={`Langkah ${i + 1}`} onClick={() => go(i)} />
               ))}
             </div>
+            <button
+              type="button"
+              className="mstage-btn"
+              aria-label="Layar penuh"
+              title="Layar penuh"
+              onClick={(e) => {
+                const el = (e.currentTarget as HTMLElement).closest('.mstage') as HTMLElement | null;
+                if (document.fullscreenElement) document.exitFullscreen();
+                else el?.requestFullscreen?.();
+              }}
+            >⤢</button>
             <button type="button" className="mstage-btn" onClick={prev} disabled={step === 0} aria-label="Sebelumnya">←</button>
             <button type="button" className="mstage-btn is-primary" onClick={next} disabled={step === total - 1} aria-label="Selanjutnya">→</button>
           </div>
@@ -65,7 +76,7 @@ export default function Stage({
   if (mode === 'hybrid') {
     return (
       <div ref={rootRef} className="mstage-scroll" style={{ height: `calc(${total * 55}vh + ${height}px)` }}>
-        <div className="mstage-sticky" style={{ top: `max(16px, calc(50vh - ${(height + 140) / 2}px))` }}>{frame}</div>
+        <div className="mstage-sticky" style={{ top: `max(72px, calc(50vh + 28px - ${(height + 140) / 2}px))` }}>{frame}</div>
       </div>
     );
   }

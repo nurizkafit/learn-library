@@ -1,7 +1,77 @@
-# Sumber materi. Wajib minimal satu. Tampil di akhir halaman terakhir.
+# Sumber materi. Semua tautan sudah dibuka dan diperiksa.
 items:
-  - title: "TODO: judul sumber"
-    author: "TODO: penulis"
-    # year: 2024
-    # url: https://...
-    type: other        # book | article | video | tool | guideline | other
+  - title: "Visual Hierarchy in UX: Definition"
+    author: Kelley Gordon, Nielsen Norman Group
+    year: 2021
+    url: https://www.nngroup.com/articles/visual-hierarchy-ux-definition/
+    type: article
+    note: Warna dan kontras, skala, dan pengelompokan sebagai alat hierarchy.
+  - title: "Proximity Principle in Visual Design"
+    author: Aurora Harley, Nielsen Norman Group
+    year: 2020
+    url: https://www.nngroup.com/articles/gestalt-proximity/
+    type: article
+    note: Proximity dan spacing.
+  - title: "Mood Boards in UX: How and Why to Use Them"
+    author: Lillian Yang, Nielsen Norman Group
+    year: 2023
+    url: https://www.nngroup.com/articles/mood-boards/
+    type: article
+    note: Definisi dan kegunaan moodboard.
+  - title: "Style Tiles"
+    author: Samantha Warren
+    url: https://styletil.es/
+    type: tool
+    note: Style tile di antara moodboard dan comp.
+  - title: "A Responsive Guide to Type Sizing"
+    author: Erik Jung, Cloud Four
+    year: 2015
+    url: https://cloudfour.com/thinks/responsive-guide-to-type-sizing/
+    type: article
+    note: Modular scale dengan base dan rasio.
+  - title: "Typography (Learn Responsive Design)"
+    author: web.dev
+    year: 2021
+    url: https://web.dev/learn/design/typography
+    type: article
+    note: Panjang baris dan line height.
+  - title: "OFL-FAQ"
+    author: SIL / openfontlicense.org
+    url: https://openfontlicense.org/ofl-faq/
+    type: guideline
+    note: Font OFL boleh dipakai untuk karya komersial, tetapi tidak boleh dijual terpisah.
+  - title: "Understanding SC 1.4.3: Contrast (Minimum)"
+    author: W3C WCAG 2.2
+    url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+    type: guideline
+    note: Teks 4.5:1, teks besar 3:1.
+  - title: "Understanding SC 1.4.11: Non-text Contrast"
+    author: W3C WCAG 2.2
+    url: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
+    type: guideline
+    note: Komponen UI 3:1.
+  - title: "Spacing"
+    author: Atlassian Design System
+    url: https://atlassian.design/foundations/spacing
+    type: guideline
+    note: Skala spacing dengan unit dasar 8px.
+  - title: "Design tokens"
+    author: Atlassian Design System
+    url: https://atlassian.design/foundations/tokens/design-tokens
+    type: guideline
+    note: Definisi token dan contoh nama token.
+  - title: "Design Tokens Community Group"
+    author: W3C Community Group
+    url: https://www.designtokens.org/
+    type: guideline
+    note: Spesifikasi format design token.
+  - title: "Overview of variables, collections, and modes"
+    author: Figma Help Center
+    url: https://help.figma.com/hc/en-us/articles/14506821864087-Overview-of-variables-collections-and-modes
+    type: guideline
+    note: Tipe variable, collection, dan mode.
+  - title: "Get started with the Figma MCP server"
+    author: Figma Help Center
+    url: https://help.figma.com/hc/en-us/articles/32132100833559-Guide-to-the-Dev-Mode-MCP-Server
+    type: guideline
+    note: Kemampuan baca/tulis dan batas plan.

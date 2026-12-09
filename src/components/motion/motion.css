@@ -14,13 +14,22 @@
 .mstage-btn:active:not(:disabled) { transform: scale(0.95); }
 .mstage-btn:disabled { opacity: 0.35; cursor: default; }
 .mstage-btn.is-primary:not(:disabled) { background: var(--color-primary); color: var(--color-on-primary); border-color: var(--color-primary); }
-.mstage-sticky { position: sticky; top: var(--space-lg); }
+.mstage-sticky { position: sticky; }
+.mstage:fullscreen { display: flex; flex-direction: column; border-radius: 0; }
+.mstage:fullscreen .mstage-canvas { flex: 1; height: auto !important; }
 
 /* Di dalam slide: tanpa bingkai, ikut ukuran slide */
-.reveal .mstage { background: transparent; border: 0; margin: 0; }
+.reveal .mstage { background: transparent; border: 0; margin: 0; font-size: 16px; line-height: 1.45; }
+.reveal .mstage ul, .reveal .mstage ol { list-style: none; margin: 0; padding: 0; }
+.reveal .mstage li { margin: 0; }
+.reveal .mstage p { line-height: 1.4; }
 .reveal .mstage-footer { border-top: 0; padding-left: 0; }
-.reveal .mstage-caption p { font-size: 0.7em; }
+.reveal .mstage-caption p { font-size: 17px; }
 
+html.print-pdf .mstage-controls { display: none; }
+/* Sebelum hydrate, island di slide masih berupa markup hybrid. Jangan biarkan tinggi scroll ikut terukur. */
+.reveal .mstage-scroll { height: auto !important; }
+.reveal .mstage-sticky { position: static; }
 @media print {
   .mstage-controls { display: none; }
   .mstage-scroll { height: auto !important; }

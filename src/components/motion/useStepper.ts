@@ -20,9 +20,13 @@ export function useStepper(total: number, preferred: StepMode = 'hybrid') {
   const [mode, setMode] = useState<StepMode | 'slides'>(preferred);
 
   useEffect(() => {
-    if (rootRef.current?.closest('.reveal')) setMode('slides');
-    else if (matchMedia('print').matches) setMode('click');
-  }, []);
+    const printPdf = /print-pdf/.test(location.search);
+    if (printPdf || matchMedia('print').matches) {
+      // PDF dan cetak memakai state akhir animasi, supaya isinya lengkap.
+      setMode('click');
+      setStep(total - 1);
+    } else if (rootRef.current?.closest('.reveal')) setMode('slides');
+  }, [total]);
 
   const clamp = useCallback((n: number) => Math.max(0, Math.min(total - 1, n)), [total]);
 

@@ -1,0 +1,72 @@
+---
+title: IA Fundamentals
+order: 1
+summary: IA adalah cara menata, memberi nama, dan menghubungkan informasi supaya orang bisa menemukan dan memakainya.
+---
+import Callout from '@/components/ui/Callout.astro';
+import StoreToApp from '@/components/motion/StoreToApp';
+import RegroupCards from '@/components/motion/RegroupCards';
+import CardSort from '@/components/motion/CardSort';
+import FlowSequence from '@/components/motion/FlowSequence';
+import { mentalModel, sitemap } from '../data';
+
+Di era AI, membuat UI yang rapi sudah mudah. Yang tetap sulit adalah memutuskan **apa yang ada, di mana letaknya, dan bagaimana orang bergerak** di dalamnya. Keputusan itu adalah pekerjaan Information Architecture (IA).
+
+## Kecap ada di mana?
+
+Bayangkan kamu masuk ke minimarket yang belum pernah kamu kunjungi. Kamu perlu kecap. Kebanyakan orang langsung berjalan ke lorong bumbu dapur tanpa melihat denah. Mereka bisa menebak karena susunan toko cocok dengan cara mereka berpikir. Itulah IA yang berhasil: tidak terlihat, tetapi terasa.
+
+Scroll pelan-pelan, atau pakai tombol panah, untuk melihat empat komponen IA muncul satu per satu di toko, lalu berpindah ke app.
+
+<StoreToApp client:visible title="Minimarket → app minimarket" />
+
+## Definisi
+
+IA adalah cara **menata, memberi label, dan menghubungkan** konten supaya mudah ditemukan dan dipahami. Nielsen Norman Group menyebut IA sebagai "tulang punggung informasi" sebuah situs: IA tidak terlihat di UI, tetapi menentukan UI. IA biasanya didokumentasikan dalam spreadsheet dan diagram, bukan di wireframe.
+
+<Callout type="info">IA ≠ navigation. Navigation adalah bagian UI yang terlihat (menu, tab, breadcrumb). IA adalah struktur di baliknya. Menu yang bagus tidak bisa menyelamatkan struktur yang membingungkan.</Callout>
+
+## Empat komponen IA
+
+Buku *Information Architecture* (Rosenfeld, Morville, Arango) membagi sistem IA menjadi organization, labeling, navigation, dan search. Contohnya di minimarket dan app minimarket:
+
+| Komponen | Di minimarket | Di app minimarket |
+| --- | --- | --- |
+| **Organization** | Lorong: minuman, snack, bumbu dapur | Kategori dan subkategori |
+| **Labeling** | Papan nama di atas lorong | Nama menu, nama tab, label tombol |
+| **Navigation** | Denah, jalur, posisi kasir | Bottom nav, breadcrumb, tombol back |
+| **Search** | Bertanya ke kasir | Search bar dan filter |
+
+## Mental model vs structural logic
+
+**Mental model** adalah apa yang user *percaya* tentang cara sebuah sistem bekerja. Mental model berasal dari pengalaman, bukan dari fakta, dan bisa berubah. **Structural logic** adalah cara sistem atau organisasi menyusun sesuatu dari sisi internal, misalnya menurut gudang, supplier, atau struktur divisi.
+
+Masalah muncul saat struktur produk mengikuti logika internal. Contoh: susu UHT dan susu bubuk bayi sama-sama "susu", tetapi pembeli mencarinya di tempat yang berbeda.
+
+<RegroupCards client:visible title="Gudang vs pembeli" steps={mentalModel} />
+
+## Card sorting: cara mencari tahu mental model
+
+Kita tidak perlu menebak mental model user. Kita bisa memintanya lewat **card sorting**: peserta mengelompokkan kartu berisi konten, lalu (pada open card sorting) memberi nama kelompoknya sendiri.
+
+- **Open card sorting**: peserta membuat dan menamai kelompok sendiri. Cocok untuk menemukan cara mengelompokkan yang baru.
+- **Closed card sorting**: kategori sudah ditentukan, peserta hanya menaruh kartu. Lebih cocok untuk validasi. Untuk validasi, NN/g sering merekomendasikan tree testing.
+
+Coba sendiri. Seret kartu ke grup, beri nama grupnya, lalu bandingkan dengan susunan toko.
+
+<CardSort client:visible />
+
+<Callout type="tip">Hasil card sorting yang "beda dengan toko" bukan jawaban salah. Itu data. Kalau banyak orang menaruh susu UHT di grup sarapan, mungkin app kamu butuh kategori sarapan.</Callout>
+
+## Dari kelompok ke site map
+
+Kelompok dan nama dari card sorting menjadi **site map**: peta hierarki semua halaman. Site map menjawab pertanyaan "apa saja yang ada, dan di bawah apa?". Site map belum menjawab "bagaimana user bergerak untuk menyelesaikan tugas". Itu bagian dari bab berikutnya.
+
+<FlowSequence client:visible tree title="Site map app minimarket" height={420} nodes={sitemap.nodes} edges={sitemap.edges} steps={sitemap.steps} />
+
+## Ringkasan
+
+- IA = menata, memberi label, dan menghubungkan informasi.
+- Empat komponen: organization, labeling, navigation, search. Semuanya ada di dunia fisik dan digital.
+- Susun menurut mental model user, bukan logika internal. Card sorting membantu menemukannya.
+- Site map menunjukkan apa yang ada. Flow menunjukkan bagaimana user bergerak.
