@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import type { useStepper } from './useStepper';
 import './motion.css';
@@ -27,8 +27,27 @@ export default function Stage({
   const nextStep = steps[step + 1];
   const pad = (n: number) => String(n).padStart(2, '0');
 
+  // Reader langkah demi langkah: kirim keadaan ke luar, dan terima perintah pindah langkah.
+  const boxRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!el) return;
+    (el as unknown as { mstageSteps: typeof steps }).mstageSteps = steps;
+    el.dataset.step = String(step);
+    el.dataset.total = String(total);
+    el.dispatchEvent(new CustomEvent('mstage:state', { bubbles: true, detail: { step, total, steps } }));
+  }, [step, total]);
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!el) return;
+    (el as unknown as { mstageSteps: typeof steps }).mstageSteps = steps;
+    const onGo = (e: Event) => go((e as CustomEvent<{ to: number }>).detail.to);
+    el.addEventListener('mstage:go', onGo);
+    return () => el.removeEventListener('mstage:go', onGo);
+  }, [go, steps]);
+
   const frame = (
-    <div className="mstage" tabIndex={mode === 'slides' ? -1 : 0} onKeyDown={onKeyDown} aria-roledescription="animasi bertahap">
+    <div ref={boxRef} className="mstage" tabIndex={mode === 'slides' ? -1 : 0} onKeyDown={onKeyDown} aria-roledescription="animasi bertahap">
       <div className="mstage-head">
         <p className="mstage-title">{title ?? 'Diagram'}</p>
         <span className="mstage-meta">{total} langkah</span>

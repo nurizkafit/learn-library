@@ -26,6 +26,7 @@ export function useStepper(total: number, preferred: StepMode = 'hybrid') {
       setMode('click');
       setStep(total - 1);
     } else if (rootRef.current?.closest('.reveal')) setMode('slides');
+    else if (rootRef.current?.closest('.lesson')) setMode('click');
   }, [total]);
 
   const clamp = useCallback((n: number) => Math.max(0, Math.min(total - 1, n)), [total]);
