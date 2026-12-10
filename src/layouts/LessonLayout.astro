@@ -426,11 +426,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
       // Di dalam kartu visual: tab langkah memanjang di atas kanvas, keterangan langkah aktif di kiri bawah.
       root.insertBefore(side, steps[cur].visuals[0] ?? null);
       steps[cur].visuals.forEach((v) => v.classList.add('has-lside'));
+      // Keterangan langkah aktif tampil di bawah panel materi (kanan), bukan di atas diagram.
+      steps[cur].panel.append(side.querySelector('.ls-info')!);
       sides[cur] = side;
     }
     [...side.querySelectorAll('li')].forEach((li, k) => li.classList.toggle('is-active', k === st.step));
     const on = side.querySelectorAll('li')[st.step] as HTMLElement | undefined;
-    const info = side.querySelector<HTMLElement>('.ls-info')!;
+    const info = steps[cur].panel.querySelector<HTMLElement>('.ls-info')!;
     if (on) {
       info.innerHTML = `<div class="ls-info-main"><p class="ls-info-t"></p>${on.querySelector('.ls-cap')!.outerHTML}</div>` + (on.querySelector('.ls-rows')?.outerHTML ?? '');
       info.querySelector('.ls-info-t')!.textContent = on.querySelector('.ls-t')!.textContent;
@@ -788,16 +790,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .lesson-steps :global(.lside .ls-body) { display: none; }
   /* Diagram umumnya lebar dan pendek: tab di pita atas, keterangan di pita bawah. Kanvas diberi ruang agar tidak tertutup. */
   .lesson-steps.is-ready > :global(.lstep-visual.has-lside .mstage-main) { display: flex; flex-direction: column; min-height: 0; }
-  .lesson-steps.is-ready > :global(.lstep-visual.has-lside .mstage-canvas) { flex: 1 1 auto; height: auto !important; min-height: 340px; box-sizing: border-box; padding: 56px 8px 122px; }
-  .lesson-steps :global(.ls-info) { margin-top: auto; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 6px 22px; align-items: start; height: 104px; overflow-y: auto; padding: 12px 16px; border-radius: 10px; border: 1px solid var(--color-primary); background: rgb(24 22 40 / 0.92); backdrop-filter: blur(6px); }
+  .lesson-steps.is-ready > :global(.lstep-visual.has-lside .mstage-canvas) { flex: 1 1 auto; height: auto !important; min-height: 340px; box-sizing: border-box; border-top: 60px solid transparent; padding: 0 8px 12px; }
+  .lesson-steps :global(.ls-info) { position: sticky; bottom: calc(-1 * var(--space-lg)); margin: auto calc(-1 * var(--space-lg)) calc(-1 * var(--space-lg)); max-width: none !important; padding: 14px var(--space-lg) var(--space-lg); display: grid; gap: 8px 22px; border-top: 1px solid var(--color-primary); background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface-raised)); }
   .lesson-steps :global(.ls-info.is-enter) { animation: lstep-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-  .lesson-steps :global(.ls-info:not(:has(.ls-rows))) { grid-template-columns: 1fr; }
+  .lesson-steps :global(.ls-info::before) { content: 'Di diagram'; font-family: var(--font-label-md); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-secondary); }
   .lesson-steps :global(.ls-info-t) { margin: 0 0 4px; font-family: var(--font-heading); font-weight: 600; font-size: 15px; line-height: 1.25; }
   .lesson-steps :global(.ls-info .ls-cap) { margin: 0; font-size: 13px; line-height: 1.5; color: var(--color-muted); }
-  .lesson-steps :global(.ls-info .ls-rows) { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 16px; margin: 0; padding-left: 18px; border-left: 1px dashed var(--color-border); font-size: 13px; line-height: 1.4; }
+  .lesson-steps :global(.ls-info .ls-rows) { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 16px; margin: 0; padding-top: 8px; border-top: 1px dashed var(--color-border); font-size: 13px; line-height: 1.4; }
   .lesson-steps :global(.ls-info .lt-row) { display: flex; flex-direction: column; gap: 3px; }
   .lesson-steps :global(.ls-info .lt-k) { font-size: 10px; color: var(--color-secondary); }
-  @media (max-width: 960px) { .lesson-steps :global(.lside) { display: none !important; } .lesson-steps :global(.lstep-text .lstep-sub) { display: block !important; } }
+  @media (max-width: 960px) { .lesson-steps :global(.lside), .lesson-steps :global(.ls-info) { display: none !important; } .lesson-steps :global(.lstep-text .lstep-sub) { display: block !important; } }
   .lesson-steps :global(.lterms > li.is-current) { border-color: var(--color-primary) !important; box-shadow: 0 0 0 3px rgb(139 124 255 / 0.18); }
   @media (max-width: 960px) { .lesson-steps :global(.lside) { display: none !important; } }
 
