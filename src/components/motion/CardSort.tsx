@@ -42,7 +42,13 @@ export default function CardSort({
   const rootRef = useRef<HTMLDivElement>(null);
   // Dengan link FigJam, latihan dikerjakan di FigJam; area ini langsung menampilkan versi toko untuk pembahasan.
   const [view, setView] = useState<'empty' | 'store'>('empty');
-  useEffect(() => { if (figjam) showStore(); }, []);
+  // Presentasi: layout mengirim 'cs:view' (empty/store) saat Lanjut/Kembali, jadi versi toko muncul setelah latihan.
+  useEffect(() => {
+    const el = rootRef.current; if (!el) return;
+    const on = (e: Event) => { const v = (e as CustomEvent<string>).detail; if (v === 'store') showStore(); else showEmpty(); };
+    el.addEventListener('cs:view', on);
+    return () => el.removeEventListener('cs:view', on);
+  });
 
   const move = (label: string, target: string) => { setPlace((p) => ({ ...p, [label]: target })); setPicked(null); };
   const dropAt = (label: string, x: number, y: number) => {
@@ -97,7 +103,7 @@ export default function CardSort({
   };
 
   return (
-    <div className="mstage cs" ref={rootRef}>
+    <div className="mstage cs" ref={rootRef} data-view={view}>
       <div className="mstage-head"><p className="mstage-title">{title}</p></div>
       <LayoutGroup>
         <div className="cs-body">

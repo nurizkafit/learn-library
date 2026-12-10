@@ -266,6 +266,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
   // Label pendek (frontmatter stepLabels) untuk stepper dan tombol Lanjut; judul panel tetap lengkap.
   const shortMap: Record<string, string> = JSON.parse(lesson.dataset.stepLabels || '{}');
   const short = titles.map((t) => shortMap[t] ?? t);
+  // Card sorting dengan link FigJam: setelah area latihan (kosong), Lanjut sekali lagi menampilkan versi toko.
+  const csOf = (i: number) => steps[i]?.visuals.map((v) => v.querySelector<HTMLElement>('.cs[data-view]')).find(Boolean) ?? null;
+  const csView = (i: number, v: 'empty' | 'store') => csOf(i)?.dispatchEvent(new CustomEvent('cs:view', { detail: v }));
   type StageEl = HTMLElement & { mstageSteps?: { title: string; body: string }[] };
 
   // Materi panjang: panel menampilkan inti (paragraf pertama, daftar, kutipan); isi lengkap ada di modal "Baca lengkap".
@@ -477,6 +480,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     if (coverOn) label = `Mulai: ${titles[0]}`;
     else if (present() && shown < frags[cur].length) label = 'Lanjut: poin berikutnya';
     else if (wide[cur] && !wideOn) label = 'Lanjut: mulai latihan';
+    else if (wideOn && csOf(cur)?.dataset.view === 'empty') label = 'Lanjut: versi toko';
     else if (st && st.step < st.total - 1) label = `Lanjut: ${st.steps[st.step + 1]?.title ?? 'langkah berikutnya'}`;
     else if (cur < steps.length - 1) label = `Lanjut: ${short[cur + 1]}`;
     else if (lesson.dataset.next) label = lesson.dataset.nextTitle ?? 'Lanjut';
@@ -538,6 +542,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     cur = Math.max(0, Math.min(steps.length - 1, i));
     shown = dir < 0 ? frags[cur].length : Math.min(1, frags[cur].length);
     if (wideOn) { wideOn = false; root.classList.remove('is-wide'); }
+    if (csOf(cur)?.dataset.view === 'store') csView(cur, 'empty');
     steps.forEach((s, j) => [s.panel, ...s.visuals].forEach((el) => el.toggleAttribute('hidden', j !== cur)));
 
     sides.forEach((sd, j) => sd?.toggleAttribute('hidden', j !== cur));
@@ -564,6 +569,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     if (coverOn) { setCover(false); return; }
     if (present() && shown < frags[cur].length) { shown++; applyFrags(); renderSub(); return; }
     if (wide[cur] && !wideOn) { setWide(true); return; }
+    if (wideOn && csOf(cur)?.dataset.view === 'empty') { csView(cur, 'store'); setTimeout(renderSub, 50); return; }
     const el = stageOf(cur), st = stageState(el);
     if (el && st && st.step < st.total - 1) { el.dispatchEvent(new CustomEvent('mstage:go', { detail: { to: st.step + 1 } })); return; }
     if (cur < steps.length - 1) show(cur + 1);
@@ -573,6 +579,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     if (coverOn) { if (lesson.dataset.prev) location.href = `${lesson.dataset.prev}#akhir`; return; }
     const el = stageOf(cur), st = stageState(el);
     if (el && st && st.step > 0) { el.dispatchEvent(new CustomEvent('mstage:go', { detail: { to: st.step - 1 } })); return; }
+    if (wideOn && csOf(cur)?.dataset.view === 'store') { csView(cur, 'empty'); setTimeout(renderSub, 50); return; }
     if (wideOn) { setWide(false); return; }
     if (present() && shown > 1) { shown--; applyFrags(); renderSub(); return; }
     if (cur > 0) show(cur - 1, true, -1);
