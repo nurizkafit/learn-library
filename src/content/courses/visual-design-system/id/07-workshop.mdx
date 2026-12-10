@@ -8,6 +8,7 @@ import ConceptArt from '@/components/art/ConceptArt.astro';
 import Callout from '@/components/ui/Callout.astro';
 import WorkshopTimer from '@/components/motion/WorkshopTimer';
 import { workshopPhases } from '../data';
+import OpenLink from '@/components/ui/OpenLink.astro';
 
 ## Brief
 
@@ -15,6 +16,8 @@ Lanjutkan **app pesan makanan kantin kampus** dari sesi IA. Hasil akhir workshop
 
 1. **Template stylesheet yang sudah terisi** dari moodboard kamu.
 2. **Satu screen** dari sketsa wireframe sesi IA, yang disusun dengan komponen dan style dari stylesheet itu.
+
+<OpenLink href="https://www.figma.com/design/i6f1ftjDekFspCnnxnPlfV" label="Buka template stylesheet" />
 
 <WorkshopTimer client:visible title="Workshop visual design" phases={workshopPhases} />
 

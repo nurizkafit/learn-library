@@ -1,0 +1,10 @@
+---
+/** Tombol link ke file latihan (FigJam/Figma). Dibuka di tab baru. */
+interface Props { href: string; label: string }
+const { href, label } = Astro.props;
+---
+<p class="lopen"><a class="btn btn-primary" href={href} target="_blank" rel="noopener">{label} ↗</a></p>
+<style>
+  .lopen { margin: var(--space-md) 0; }
+  .lopen a { text-decoration: none; }
+</style>
