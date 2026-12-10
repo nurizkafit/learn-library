@@ -3,6 +3,7 @@ title: IA Fundamentals
 order: 1
 summary: IA adalah cara menata, memberi nama, dan menghubungkan informasi supaya orang bisa menemukan dan memakainya.
 ---
+import Hint from '@/components/ui/Hint.astro';
 import Notes from '@/components/ui/Notes.astro';
 import Callout from '@/components/ui/Callout.astro';
 import ConceptArt from '@/components/art/ConceptArt.astro';
@@ -24,7 +25,7 @@ Di era AI, membuat UI yang rapi sudah mudah. Yang tetap sulit adalah memutuskan 
 
 Bayangkan kamu masuk ke minimarket yang belum pernah kamu kunjungi. Kamu perlu kecap. Kebanyakan orang langsung berjalan ke lorong bumbu dapur tanpa melihat denah. Mereka bisa menebak karena susunan toko cocok dengan cara mereka berpikir. Itulah IA yang berhasil: tidak terlihat, tetapi terasa.
 
-Tekan **Lanjut** (atau tombol panah di keyboard) untuk melihat empat komponen IA muncul satu per satu di toko, lalu berpindah ke app.
+<Hint>Tekan **Lanjut** (atau tombol panah di keyboard) untuk melihat empat komponen IA muncul satu per satu di toko, lalu berpindah ke app.</Hint>
 
 <StoreToApp client:visible title="Minimarket → app minimarket" />
 
@@ -70,7 +71,7 @@ Kita tidak perlu menebak mental model user. Kita bisa memintanya lewat **card so
 - **Open card sorting**: peserta membuat dan menamai kelompok sendiri. Cocok untuk menemukan cara mengelompokkan yang baru.
 - **Closed card sorting**: kategori sudah ditentukan, peserta hanya menaruh kartu. Lebih cocok untuk validasi. Untuk validasi, NN/g sering merekomendasikan tree testing.
 
-Coba sendiri. Seret kartu ke grup, beri nama grupnya, lalu bandingkan dengan susunan toko.
+<Hint>Coba sendiri. Seret kartu ke grup, beri nama grupnya, lalu bandingkan dengan susunan toko.</Hint>
 
 <CardSort client:visible />
 

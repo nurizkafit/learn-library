@@ -3,6 +3,7 @@ title: Wireframe sebagai sketsa
 order: 4
 summary: Wireframe adalah sketsa dari satu langkah di flow, bukan desain yang dirapikan.
 ---
+import Hint from '@/components/ui/Hint.astro';
 import Notes from '@/components/ui/Notes.astro';
 import ConceptArt from '@/components/art/ConceptArt.astro';
 import Callout from '@/components/ui/Callout.astro';
@@ -22,7 +23,7 @@ Isi sketsa diturunkan dari flow. Untuk setiap langkah, tanyakan dua hal:
 1. **Data apa yang user perlu lihat** di langkah ini?
 2. **Aksi apa yang bisa user lakukan**, dan ke mana aksi itu membawa user?
 
-Klik langkah di flow (atau pakai tombol panah) untuk melihat sketsanya tergambar.
+<Hint>Klik langkah di flow (atau pakai tombol panah) untuk melihat sketsanya tergambar.</Hint>
 
 <FlowToSketch client:visible title="Dari flow checkout ke sketsa" />
 

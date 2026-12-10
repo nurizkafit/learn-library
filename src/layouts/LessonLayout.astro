@@ -275,8 +275,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
       for (const el of [...panel.children] as HTMLElement[]) {
         if (el.tagName === 'H2') continue;
         if (/^H[3-6]$/.test(el.tagName)) deep = true;
-        const keep = !deep && (el.tagName === 'P' ? firstP : /^(UL|OL|BLOCKQUOTE|ASIDE)$/.test(el.tagName) || el.matches('.callout, [class*="callout"]'));
-        if (el.tagName === 'P' && firstP) firstP = false;
+        const keep = el.matches('.lhint') || !deep && (el.tagName === 'P' ? firstP : /^(UL|OL|BLOCKQUOTE|ASIDE)$/.test(el.tagName) || el.matches('.callout, [class*="callout"]'));
+        if (el.tagName === 'P' && firstP && !el.matches('.lhint')) firstP = false;
         if (!keep) { el.classList.add('lstep-more'); moved++; }
       }
       if (!moved) fullText[i] = '';
@@ -318,7 +318,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     });
     const meta = document.createElement('div');
     meta.className = 'lstep-meta';
-    meta.innerHTML = `<span>Langkah ${pad(i + 1)} / ${pad(steps.length)}</span><span class="lstep-badge">${s.auto ? 'Konsep' : s.visuals.length ? 'Visual' : s.panel.querySelector('.ltext-block') ? 'Sumber' : 'Konsep'}</span>`;
+    meta.innerHTML = `<span>Langkah ${pad(i + 1)} / ${pad(steps.length)}</span>`;
     panel.prepend(meta);
     if (i === 0 && !panel.querySelector('h2')) {
       const h = document.createElement('h2');
@@ -351,7 +351,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     const out: HTMLElement[] = [];
     let first = true;
     for (const el of [...panel.children] as HTMLElement[]) {
-      if (el.matches('.lstep-meta, .lstep-sub, .lnav, .lstep-print-only, .lstep-more, .lstep-readmore, script, style')) continue;
+      if (el.matches('.lstep-meta, .lstep-sub, .lnav, .lstep-print-only, .lstep-more, .lstep-readmore, .lhint, script, style')) continue;
       if (first && el.tagName === 'H2') { first = false; continue; }
       if (el.matches('ul, ol')) out.push(...([...el.children] as HTMLElement[]));
       else out.push(el);
@@ -683,7 +683,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
   .lesson-steps :global(.lstep-text > *) { max-width: 72ch; }
   .lesson-steps :global(.lstep-meta) { display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); font-family: var(--font-label-md); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-muted); margin-bottom: var(--space-sm); }
-  .lesson-steps :global(.lstep-badge) { padding: 3px 10px; border-radius: 999px; border: 1px solid var(--color-secondary); color: var(--color-secondary); letter-spacing: 0.08em; }
   .lesson-steps :global(.lstep-text h2) { margin: 0 0 var(--space-sm); font-size: 1.5rem; line-height: 1.2; }
   .lesson-steps :global(.lstep-text h3) { margin: var(--space-md) 0 4px; font-size: 1.0625rem; }
   .lesson-steps :global(.lstep-text p), .lesson-steps :global(.lstep-text li) { line-height: 1.6; }
@@ -783,6 +782,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .reader[data-export='on'] { grid-template-rows: 0 1fr; }
   .reader[data-export='on'] .lcover-num { background: none; color: rgb(139 124 255 / 0.28); opacity: 1; }
   .reader[data-export='on'] .lesson-steps :global(.lstep-readmore), .reader[data-export='on'] .lesson-steps :global(.mstage-icon) { display: none; }
+
+  /* Petunjuk interaksi: kecil, redup, bukan isi materi */
+  .lesson-steps :global(.lhint) { order: 0; margin: var(--space-md) 0 0 !important; font-family: var(--font-label-md); font-size: 12px !important; line-height: 1.5 !important; letter-spacing: 0.02em; color: var(--color-muted); opacity: 0.85; }
+  .lesson-steps :global(.lhint strong) { color: var(--color-text); font-weight: 500; }
+  .lread-body :global(.lhint) { display: none; }
 
   /* Materi lengkap di modal */
   .lesson-steps :global(.lstep-more) { display: none !important; }
