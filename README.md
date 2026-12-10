@@ -3,8 +3,10 @@
 Situs materi belajar di **learn.nurizka.com**. Satu repo untuk semua materi. Setiap materi punya:
 
 - halaman interaktif per bab: `/<slug>/1`, `/<slug>/2`, ...
-- mode presentasi (Reveal.js): `/<slug>/slides`
-- PDF dari deck: `/<slug>/slides.pdf`
+- perkenalan pengajar: `/<slug>/perkenalan` (data di `src/config/speaker.ts`)
+- mode presentasi di halaman yang sama (tombol **Presentasikan** atau tombol P): sampul bab, poin tampil satu per satu, catatan pembicara (N), layar penuh (F). Clicker (PageDown/PageUp) dan panah bisa dipakai.
+- PDF dari halaman materi: `/<slug>/materi.pdf`, satu halaman per langkah. Tidak ada file slide terpisah: isi hanya ditulis sekali di `id/*.mdx`.
+- materi panjang: panel menampilkan inti; isi lengkap di modal **Baca lengkap**
 - bagian **Sumber** di akhir bab terakhir
 
 Bahasa: Indonesia di root (`/<slug>`), Inggris di `/en/<slug>` setelah file EN ditulis.
@@ -17,25 +19,19 @@ Astro (output statis) + MDX + React islands untuk komponen interaktif + Reveal.j
 
 ```
 src/
-├─ config/site.ts            # nama situs, locale, engine slide
+├─ config/site.ts            # nama situs, locale
+├─ config/speaker.ts         # data perkenalan pengajar
 ├─ content.config.ts         # skema materi (Content Collections)
 ├─ content/courses/<slug>/   # SATU FOLDER = SATU MATERI
 │  ├─ course.yaml            # judul, deskripsi, urutan, status
 │  ├─ sources.yaml           # Sumber (wajib minimal satu)
 │  ├─ id/01-*.mdx            # bab, urut berdasarkan `order`
 │  ├─ en/                    # versi Inggris (opsional)
-│  ├─ slides/id.mdx          # deck presentasi
 │  └─ assets/
 ├─ components/
-│  ├─ ui/                    # komponen dasar (Callout, Sources)
+│  ├─ ui/                    # komponen dasar (Callout, Sources, Notes = catatan pembicara)
 │  ├─ lesson/                # komponen interaktif untuk bab (React islands)
-│  ├─ layout/                # navigasi bab
-│  └─ slides/
-│     ├─ Slide.astro, Notes.astro   # dipakai di file slide, netral terhadap engine
-│     ├─ Deck.astro                 # memilih engine dari site.slidesEngine
-│     └─ engines/
-│        ├─ reveal/          # Reveal.js (aktif)
-│        └─ native/          # komponen Astro sendiri (disiapkan)
+│  └─ layout/                # navigasi bab dan materi
 ├─ layouts/                  # BaseLayout, LessonLayout
 ├─ pages/[...lang]/          # routing; ID tanpa prefix, EN di /en
 ├─ i18n/ui.ts                # teks UI per bahasa
@@ -62,7 +58,7 @@ Sumber token dan panduan visual: [`DESIGN.md`](DESIGN.md) (format [google-labs-c
 | `npm install` | pasang dependensi |
 | `npm run dev` | server lokal di `localhost:4321` (materi draf ikut tampil) |
 | `npm run build` | build ke `dist/` (hanya materi `status: published`) |
-| `npm run export:pdf` | buat `dist/<slug>/slides.pdf` dari setiap deck (setelah build) |
+| `npm run export:pdf` | buat `dist/<slug>/materi.pdf` dari halaman materi (setelah build) |
 | `npm run new:course -- <slug>` | buat materi baru dari template |
 
 Build dengan materi draf (misalnya untuk preview branch): `PUBLIC_SHOW_DRAFTS=true npm run build`.
@@ -73,7 +69,7 @@ Export PDF butuh Chromium: `npx playwright install chromium` (sekali saja).
 
 1. `npm run new:course -- nama-materi`
 2. Edit `src/content/courses/nama-materi/course.yaml` dan `sources.yaml`.
-3. Tulis bab di `id/` dan deck di `slides/id.mdx`.
+3. Tulis bab di `id/`. Catatan pembicara: `<Notes>...</Notes>` di bawah judul langkah.
 4. Ganti `status: draft` ke `published` saat siap tayang.
 
 Tidak perlu mengubah routing atau komponen.
@@ -90,4 +86,4 @@ Tidak perlu mengubah routing atau komponen.
 - Output directory: `dist`
 - Custom domain: `learn.nurizka.com`
 
-Catatan: `slides.pdf` dibuat oleh `npm run export:pdf`, yang butuh Chromium. Lingkungan build Cloudflare Pages belum diatur untuk ini, jadi untuk sekarang jalankan export di lokal atau tambahkan GitHub Action nanti.
+Catatan: `materi.pdf` dibuat oleh `npm run export:pdf`, yang butuh Chromium. Lingkungan build Cloudflare Pages belum diatur untuk ini, jadi untuk sekarang jalankan export di lokal atau tambahkan GitHub Action nanti.

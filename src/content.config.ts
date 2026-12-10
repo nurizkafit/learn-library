@@ -8,7 +8,6 @@ import { z } from 'astro/zod';
  *   <slug>/course.yaml        metadata materi
  *   <slug>/sources.yaml       daftar Sumber (wajib)
  *   <slug>/<locale>/*.mdx     halaman interaktif, urut berdasarkan `order`
- *   <slug>/slides/<locale>.mdx  deck presentasi
  *   <slug>/assets/            gambar dan file pendukung
  */
 const base = './src/content/courses';
@@ -57,13 +56,4 @@ const lessons = defineCollection({
   }),
 });
 
-// id contoh: "information-architecture/slides/id"
-const slides = defineCollection({
-  loader: glob({ base, pattern: '*/slides/*.mdx' }),
-  schema: z.object({
-    title: z.string(),
-    theme: z.string().default('default'),
-  }),
-});
-
-export const collections = { courses, sources, lessons, slides };
+export const collections = { courses, sources, lessons };

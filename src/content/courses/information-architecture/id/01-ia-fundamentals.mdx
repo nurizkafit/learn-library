@@ -3,6 +3,7 @@ title: IA Fundamentals
 order: 1
 summary: IA adalah cara menata, memberi nama, dan menghubungkan informasi supaya orang bisa menemukan dan memakainya.
 ---
+import Notes from '@/components/ui/Notes.astro';
 import Callout from '@/components/ui/Callout.astro';
 import ConceptArt from '@/components/art/ConceptArt.astro';
 import StoreToApp from '@/components/motion/StoreToApp';
@@ -11,11 +12,15 @@ import CardSort from '@/components/motion/CardSort';
 import FlowSequence from '@/components/motion/FlowSequence';
 import { mentalModel, sitemap } from '../data';
 
+<Notes>Sesi 60 menit: IA 15', Flow 15', Wireframe 5', Workshop 20', Review 5'. Q&A terpisah. Key message: Key message sesi. Ulangi di penutup.</Notes>
+
 Di era AI, membuat UI yang rapi sudah mudah. Yang tetap sulit adalah memutuskan **apa yang ada, di mana letaknya, dan bagaimana orang bergerak** di dalamnya. Keputusan itu adalah pekerjaan Information Architecture (IA).
 
 <ConceptArt name="ia-ui-vs-ia" title="UI rapi vs keputusan di baliknya" />
 
 ## Kecap ada di mana?
+
+<Notes>Tanya ke peserta dulu sebelum klik. Lalu klik per komponen: organization, labeling, navigation, search, dan terakhir berubah jadi app.</Notes>
 
 Bayangkan kamu masuk ke minimarket yang belum pernah kamu kunjungi. Kamu perlu kecap. Kebanyakan orang langsung berjalan ke lorong bumbu dapur tanpa melihat denah. Mereka bisa menebak karena susunan toko cocok dengan cara mereka berpikir. Itulah IA yang berhasil: tidak terlihat, tetapi terasa.
 
@@ -24,6 +29,8 @@ Tekan **Lanjut** (atau tombol panah di keyboard) untuk melihat empat komponen IA
 <StoreToApp client:visible title="Minimarket → app minimarket" />
 
 ## Definisi
+
+<Notes>Sumber: Rosenfeld, Morville, Arango (Information Architecture, 4th ed.) dan NN/g "IA vs Navigation".</Notes>
 
 IA adalah cara **menata, memberi label, dan menghubungkan** konten supaya mudah ditemukan dan dipahami. Nielsen Norman Group menyebut IA sebagai "tulang punggung informasi" sebuah situs: IA tidak terlihat di UI, tetapi menentukan UI. IA biasanya didokumentasikan dalam spreadsheet dan diagram, bukan di wireframe.
 
@@ -46,6 +53,8 @@ Buku *Information Architecture* (Rosenfeld, Morville, Arango) membagi sistem IA 
 
 ## Mental model vs structural logic
 
+<Notes>Mental model = apa yang user percaya tentang cara sistem bekerja. Susu UHT vs susu bubuk bayi.</Notes>
+
 **Mental model** adalah apa yang user *percaya* tentang cara sebuah sistem bekerja. Mental model berasal dari pengalaman, bukan dari fakta, dan bisa berubah. **Structural logic** adalah cara sistem atau organisasi menyusun sesuatu dari sisi internal, misalnya menurut gudang, supplier, atau struktur divisi.
 
 Masalah muncul saat struktur produk mengikuti logika internal. Contoh: susu UHT dan susu bubuk bayi sama-sama "susu", tetapi pembeli mencarinya di tempat yang berbeda.
@@ -53,6 +62,8 @@ Masalah muncul saat struktur produk mengikuti logika internal. Contoh: susu UHT 
 <RegroupCards client:visible title="Gudang vs pembeli" steps={mentalModel} />
 
 ## Card sorting: cara mencari tahu mental model
+
+<Notes>Ajak 1 peserta maju dan menyeret beberapa kartu, atau tekan "Contoh isi". Lalu "Bandingkan dengan versi toko". Open sort = peserta menamai grup. Closed sort = kategori sudah ada.</Notes>
 
 Kita tidak perlu menebak mental model user. Kita bisa memintanya lewat **card sorting**: peserta mengelompokkan kartu berisi konten, lalu (pada open card sorting) memberi nama kelompoknya sendiri.
 
@@ -66,6 +77,8 @@ Coba sendiri. Seret kartu ke grup, beri nama grupnya, lalu bandingkan dengan sus
 <Callout type="tip">Hasil card sorting yang "beda dengan toko" bukan jawaban salah. Itu data. Kalau banyak orang menaruh susu UHT di grup sarapan, mungkin app kamu butuh kategori sarapan.</Callout>
 
 ## Dari kelompok ke site map
+
+<Notes>Site map = apa yang ada. Belum menjawab bagaimana user bergerak.</Notes>
 
 Kelompok dan nama dari card sorting menjadi **site map**: peta hierarki semua halaman. Site map menjawab pertanyaan "apa saja yang ada, dan di bawah apa?". Site map belum menjawab "bagaimana user bergerak untuk menyelesaikan tugas". Itu bagian dari bab berikutnya.
 

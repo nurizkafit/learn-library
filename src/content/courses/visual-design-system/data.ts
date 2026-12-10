@@ -1,6 +1,6 @@
 /**
  * Data visual untuk materi Visual Design & Design System.
- * Dipakai bersama oleh halaman web (id/*.mdx) dan deck presentasi (slides/id.mdx).
+ * Dipakai bersama oleh halaman web (id/*.mdx).
  */
 import type { FlowEdge, FlowNode, FlowStep } from '@/components/motion/FlowSequence';
 

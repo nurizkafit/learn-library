@@ -29,7 +29,7 @@ export type MorphView = {
 const EASE = [0.23, 1, 0.32, 1] as const;
 
 export default function MorphDiagram({
-  labels, views, title, height = 400, mode, tabs = true,
+  labels, views, title, height = 400, mode, tabs = false,
 }: {
   /** Label default per id node. */
   labels: Record<string, string>;

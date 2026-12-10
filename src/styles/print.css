@@ -1,4 +1,4 @@
-/* Cetak halaman materi (bukan slide). Slide dicetak lewat Reveal.js ?print-pdf. */
+/* Cetak halaman materi (Ctrl+P). PDF presentasi dibuat oleh scripts/export-pdf.mjs. */
 @media print {
   .no-print, nav, aside { display: none !important; }
   .lesson-shell { display: block !important; }

@@ -36,7 +36,8 @@ export default function Stage({
     el.dataset.step = String(step);
     el.dataset.total = String(total);
     el.dispatchEvent(new CustomEvent('mstage:state', { bubbles: true, detail: { step, total, steps } }));
-  }, [step, total]);
+    // mode ikut: saat mode berganti (hybrid → click), elemen .mstage dibuat ulang.
+  }, [step, total, mode]);
   useEffect(() => {
     const el = boxRef.current;
     if (!el) return;

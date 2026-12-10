@@ -3,6 +3,7 @@ title: Flowchart
 order: 3
 summary: Notasi sederhana, happy path dan edge case, lalu naik ke swimlane User vs Sistem.
 ---
+import Notes from '@/components/ui/Notes.astro';
 import ConceptArt from '@/components/art/ConceptArt.astro';
 import Callout from '@/components/ui/Callout.astro';
 import FlowSequence from '@/components/motion/FlowSequence';
@@ -14,6 +15,8 @@ Dari semua diagram di bab sebelumnya, kita mulai dari yang paling sederhana dan 
 <ConceptArt name="ia-flow-intro" title="Bentuk dasar flowchart" />
 
 ## Notasi sederhana
+
+<Notes>Simbol = bahasa bersama, bukan aturan kaku. Tunjukkan cheat sheet di web.</Notes>
 
 Simbol flowchart adalah bahasa bersama, bukan aturan kaku. Yang penting, orang lain bisa membaca alurnya tanpa kamu jelaskan. Enam simbol ini sudah cukup untuk hampir semua flow produk.
 
@@ -31,6 +34,8 @@ Simbol flowchart adalah bahasa bersama, bukan aturan kaku. Yang penting, orang l
 Lihat juga [cheat sheet notasi](/information-architecture/6) untuk versi yang bisa dicetak.
 
 ## Happy path dan edge case
+
+<Notes>Edge case: belum login, stok habis, alamat di luar jangkauan, pembayaran gagal. Swimlane = flowchart + POV aktor.</Notes>
 
 **Happy path** adalah jalur saat semua berjalan lancar. **Edge case** adalah kondisi yang membuat user keluar dari jalur itu. Flow yang hanya berisi happy path terlihat rapi, tetapi hampir selalu menyembunyikan masalah.
 

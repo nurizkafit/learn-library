@@ -2,18 +2,19 @@
 import { render } from 'astro:content';
 import LessonLayout from '@/layouts/LessonLayout.astro';
 import { getCourses, getCourseLocales, getLessons, getSources, langParam } from '@/lib/courses';
-import { pick } from '@/i18n/ui';
+import { pick, localePath } from '@/i18n/ui';
 
 export async function getStaticPaths() {
   const paths = [];
-  for (const c of await getCourses()) {
+  const all = await getCourses();
+  for (const c of all) {
     const sources = await getSources(c.id);
     for (const locale of await getCourseLocales(c.id)) {
       const lessons = await getLessons(c.id, locale);
       lessons.forEach((_, i) =>
         paths.push({
           params: { lang: langParam(locale), course: c.id, step: String(i + 1) },
-          props: { locale, course: c, lessons, step: i + 1, sources },
+          props: { locale, course: c, lessons, step: i + 1, sources, courses: all.map((x) => ({ slug: x.id, title: pick(x.data.title, locale) })) },
         }),
       );
     }
@@ -21,7 +22,9 @@ export async function getStaticPaths() {
   return paths;
 }
 
-const { locale, course, lessons, step, sources } = Astro.props;
+const { locale, course, lessons, step, sources, courses } = Astro.props;
+const idx = courses.findIndex((c) => c.slug === course.id);
+const nextCourse = courses[idx + 1];
 const { Content, headings } = await render(lessons[step - 1]);
 ---
 <LessonLayout
@@ -32,6 +35,8 @@ const { Content, headings } = await render(lessons[step - 1]);
   step={step}
   sources={sources}
   headings={headings}
+  courses={courses}
+  nextCourse={nextCourse && { href: localePath(locale, `/${nextCourse.slug}/1`), title: nextCourse.title }}
 >
   <Content />
 </LessonLayout>

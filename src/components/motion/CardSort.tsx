@@ -92,7 +92,7 @@ export default function CardSort({
 
   return (
     <div className="mstage cs" ref={rootRef}>
-      <p className="mstage-title">{title}</p>
+      <div className="mstage-head"><p className="mstage-title">{title}</p></div>
       <LayoutGroup>
         <div className="cs-body">
           <div className="cs-pool" data-group={POOL} onClick={() => picked && move(picked, POOL)}>

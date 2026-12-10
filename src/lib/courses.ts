@@ -30,10 +30,6 @@ export async function getLessons(course: string, locale: Locale) {
   return all.sort((a, b) => a.data.order - b.data.order);
 }
 
-export async function getSlides(course: string, locale: Locale) {
-  return getEntry('slides', `${course}/slides/${locale}`);
-}
-
 export async function getSources(course: string) {
   return (await getEntry('sources', course))?.data.items ?? [];
 }

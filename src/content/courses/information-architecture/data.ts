@@ -1,6 +1,6 @@
 /**
  * Data diagram untuk materi Information Architecture.
- * Dipakai bersama oleh halaman web (id/*.mdx) dan deck presentasi (slides/id.mdx),
+ * Dipakai bersama oleh halaman web (id/*.mdx),
  * jadi isi diagram cukup diubah di satu tempat.
  */
 import type { FlowEdge, FlowNode, FlowStep } from '@/components/motion/FlowSequence';

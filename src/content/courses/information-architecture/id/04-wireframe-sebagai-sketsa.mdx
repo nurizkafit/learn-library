@@ -3,6 +3,7 @@ title: Wireframe sebagai sketsa
 order: 4
 summary: Wireframe adalah sketsa dari satu langkah di flow, bukan desain yang dirapikan.
 ---
+import Notes from '@/components/ui/Notes.astro';
 import ConceptArt from '@/components/art/ConceptArt.astro';
 import Callout from '@/components/ui/Callout.astro';
 import FlowToSketch from '@/components/motion/FlowToSketch';
@@ -13,6 +14,8 @@ Wireframe sering dipahami sebagai "kotak-kotak abu-abu yang rapi". Di sesi ini, 
 <ConceptArt name="ia-flow-to-sketch" title="Dari flow ke sketsa" />
 
 ## Satu kotak di flow = satu sketsa screen
+
+<Notes>Isi sketsa: data yang tampil + aksi yang bisa dilakukan. Edge case juga butuh sketsa.</Notes>
 
 Isi sketsa diturunkan dari flow. Untuk setiap langkah, tanyakan dua hal:
 
@@ -26,6 +29,8 @@ Klik langkah di flow (atau pakai tombol panah) untuk melihat sketsanya tergambar
 Perhatikan sketsa untuk decision "Stok ada?". Jalur "tidak" di flow juga butuh layar. Edge case yang tidak pernah disketsa biasanya menjadi layar yang terlupa saat development.
 
 ## Fidelity secara singkat
+
+<Notes>Fidelity naik = biaya perubahan naik. Di sesi ini cukup sketsa. Anotasi intent + sketsa = input AI yang lebih baik daripada kotak abu-abu.</Notes>
 
 **Fidelity** adalah seberapa mirip sebuah rancangan dengan produk akhir. Semakin tinggi fidelity, semakin mahal untuk diubah. Di sesi ini, sketsa sudah cukup.
 

@@ -18,12 +18,18 @@ interface Props {
   step: number; // 1-based
   headings: { depth: number; slug: string; text: string }[];
   sources: { title: string; author?: string; year?: string | number; url?: string; note?: string }[];
+  courses?: { slug: string; title: string }[];
+  nextCourse?: { href: string; title: string };
 }
-const { locale, courseSlug, courseTitle, lessons, step, sources } = Astro.props;
+const { locale, courseSlug, courseTitle, lessons, step, sources, courses = [], nextCourse } = Astro.props;
 const t = useT(locale);
 const lesson = lessons[step - 1];
 const href = (n: number) => localePath(locale, `/${courseSlug}/${n}`);
 const isLast = step === lessons.length;
+// Bab 1 mundur ke perkenalan; bab terakhir lanjut ke materi berikutnya.
+const prevHref = step > 1 ? href(step - 1) : localePath(locale, `/${courseSlug}/perkenalan`);
+const nextHref = !isLast ? href(step + 1) : nextCourse?.href ?? '';
+const nextLabel = !isLast ? `Bab berikutnya: ${lessons[step].data.title}` : nextCourse ? `Materi berikutnya: ${nextCourse.title}` : '';
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <BaseLayout title={`${lesson.data.title} · ${courseTitle}`} locale={locale} description={lesson.data.summary}>
@@ -36,16 +42,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <span class="crumb-sep">/</span>
       <span class="crumb-current"><span class="label">{pad(step)}</span> {lesson.data.title}</span>
       <div class="topbar-actions">
-        <a class="btn" href={localePath(locale, `/${courseSlug}/slides`)}>{t('course.slides')} ↗</a>
-        <a class="btn" href={localePath(locale, `/${courseSlug}/slides.pdf`)}>PDF</a>
+        <button class="btn present-toggle" type="button" aria-pressed="false" title="Presentasi (P). Panah, spasi, atau clicker untuk maju.">{t('course.slides')} ▶</button>
+        <a class="btn" href={localePath(locale, `/${courseSlug}/materi.pdf`)}>PDF</a>
       </div>
       <div class="progress" aria-hidden="true"><span class="progress-bar"></span></div>
     </header>
 
-    <LessonNav id="reader-nav" locale={locale} courseSlug={courseSlug} courseTitle={courseTitle} lessons={lessons} current={step} />
+    <LessonNav id="reader-nav" locale={locale} courseSlug={courseSlug} courseTitle={courseTitle} lessons={lessons} current={step} courses={courses} />
 
     <main class="content">
-      <div class="lesson" data-prev={step > 1 ? href(step - 1) : ''} data-next={!isLast ? href(step + 1) : ''} data-next-title={!isLast ? lessons[step].data.title : ''} data-title={lesson.data.title}>
+      <div class="lesson" data-prev={prevHref} data-next={nextHref} data-next-title={nextLabel} data-title={lesson.data.title}>
         <header class="lesson-head">
           <p class="label">{t('reader.chapter')} {pad(step)} / {pad(lessons.length)}</p>
           <h1>{lesson.data.title}</h1>
@@ -59,10 +65,28 @@ const pad = (n: number) => String(n).padStart(2, '0');
         </div>
         <footer class="lesson-foot no-print">
           <ol class="lstepper" aria-label="Langkah"></ol>
+          <div class="lnav">
+            <button type="button" class="lbtn" data-act="prev">← <span>Kembali</span></button>
+            <button type="button" class="lbtn is-primary" data-act="next"><span class="lnext-label">Lanjut</span> →</button>
+          </div>
         </footer>
-        <div class="lnav no-print">
-          <button type="button" class="lbtn" data-act="prev">← <span>Kembali</span></button>
-          <button type="button" class="lbtn is-primary" data-act="next"><span class="lnext-label">Lanjut</span> →</button>
+        <aside class="lnotes-pop no-print" hidden aria-live="polite"></aside>
+        <dialog class="lread no-print" aria-labelledby="lread-title">
+          <header class="lread-head">
+            <p class="lread-k label"></p>
+            <h2 id="lread-title" class="lread-title"></h2>
+            <button type="button" class="icon-btn lread-close" aria-label="Tutup">✕</button>
+          </header>
+          <div class="lread-body prose"></div>
+        </dialog>
+        <div class="lcover no-print" hidden aria-hidden="true">
+          <div class="lcover-in">
+            <span class="lcover-num">{pad(step)}</span>
+            <p class="lcover-of label">{t('reader.chapter')} {pad(step)} / {pad(lessons.length)} · {courseTitle}</p>
+            <h2 class="lcover-title">{lesson.data.title}</h2>
+            {lesson.data.summary && <p class="lcover-sum">{lesson.data.summary}</p>}
+            <p class="lcover-hint">Tekan → atau klik untuk mulai</p>
+          </div>
         </div>
       </div>
     </main>
@@ -92,12 +116,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
   const root = lesson.querySelector<HTMLElement>('.lesson-steps')!;
   const TEXT = new Set(['P', 'H2', 'H3', 'H4', 'H5', 'UL', 'OL', 'TABLE', 'BLOCKQUOTE', 'ASIDE', 'PRE', 'HR', 'DL']);
   const isText = (el: Element) => TEXT.has(el.tagName) || el.classList.contains('ltext-block');
-  type Step = { panel: HTMLElement; visuals: HTMLElement[]; title: string; auto?: boolean };
+  type Step = { panel: HTMLElement; visuals: HTMLElement[]; title: string; auto?: boolean; notes: string[] };
   const groups: Step[] = [];
   const newStep = (title: string) => {
     const panel = document.createElement('div');
     panel.className = 'lstep-text';
-    const st: Step = { panel, visuals: [], title };
+    const st: Step = { panel, visuals: [], title, notes: [] };
     groups.push(st);
     return st;
   };
@@ -105,6 +129,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   const SKIP = new Set(['SCRIPT', 'STYLE', 'TEMPLATE', 'LINK', 'META', 'NOSCRIPT']);
   for (const el of [...root.children] as HTMLElement[]) {
     if (SKIP.has(el.tagName)) continue;
+    if (el.matches('.lnotes')) { g.notes.push(el.innerHTML); el.remove(); continue; }
     const starts = el.tagName === 'H2' || el.dataset.stepTitle;
     if (starts && (g.panel.childElementCount || g.visuals.length)) g = newStep('');
     if (starts) g.title = el.dataset.stepTitle || el.textContent?.trim() || '';
@@ -214,12 +239,48 @@ const pad = (n: number) => String(n).padStart(2, '0');
   const stepper = lesson.querySelector<HTMLOListElement>('.lstepper')!;
   const nav = lesson.querySelector<HTMLElement>('.lnav')!;
   const nextLabel = nav.querySelector<HTMLElement>('.lnext-label')!;
+  const cover = lesson.querySelector<HTMLElement>('.lcover')!;
+  const notesPop = lesson.querySelector<HTMLElement>('.lnotes-pop')!;
+  const readDlg = lesson.querySelector<HTMLDialogElement>('.lread')!;
+  function openRead(i: number) {
+    readDlg.querySelector('.lread-k')!.textContent = `Langkah ${String(i + 1).padStart(2, '0')} · materi lengkap`;
+    readDlg.querySelector('.lread-title')!.textContent = titles0[i];
+    const body = readDlg.querySelector<HTMLElement>('.lread-body')!;
+    body.innerHTML = fullText[i];
+    body.querySelector(':scope > h2')?.remove();
+    body.scrollTop = 0;
+    readDlg.showModal();
+  }
+  readDlg.querySelector('.lread-close')!.addEventListener('click', () => readDlg.close());
+  readDlg.addEventListener('click', (e) => { if (e.target === readDlg) readDlg.close(); });
+  let notesOn = false;
+  function renderNotes() {
+    const list = steps[cur]?.notes ?? [];
+    notesPop.innerHTML = `<p class="lnotes-k">Catatan pembicara · N untuk tutup</p>` + (list.length ? list.map((n) => `<p>${n}</p>`).join('') : '<p class="lnotes-empty">Tidak ada catatan untuk langkah ini.</p>');
+    notesPop.hidden = !(notesOn && present());
+  }
   const pad = (n: number) => String(n).padStart(2, '0');
   const titles = steps.map((s, i) => s.title || (i === 0 ? 'Pengantar' : `Langkah ${i + 1}`));
   type StageEl = HTMLElement & { mstageSteps?: { title: string; body: string }[] };
 
+  // Materi panjang: panel menampilkan inti (paragraf pertama, daftar, kutipan); isi lengkap ada di modal "Baca lengkap".
+  const fullText: string[] = [];
+  const LONG = 520;
   steps.forEach((s, i) => {
     const panel = s.panel;
+    fullText[i] = '';
+    if (!panel.querySelector('.ltext-block') && (panel.textContent ?? '').trim().length > LONG) {
+      fullText[i] = panel.innerHTML;
+      let firstP = true, deep = false, moved = 0;
+      for (const el of [...panel.children] as HTMLElement[]) {
+        if (el.tagName === 'H2') continue;
+        if (/^H[3-6]$/.test(el.tagName)) deep = true;
+        const keep = !deep && (el.tagName === 'P' ? firstP : /^(UL|OL|BLOCKQUOTE|ASIDE)$/.test(el.tagName) || el.matches('.callout, [class*="callout"]'));
+        if (el.tagName === 'P' && firstP) firstP = false;
+        if (!keep) { el.classList.add('lstep-more'); moved++; }
+      }
+      if (!moved) fullText[i] = '';
+    }
     // Tabel di panel → kartu per baris (tabel asli disimpan untuk print).
     panel.querySelectorAll<HTMLTableElement>(':scope > table:not(.lstep-moved)').forEach((table) => {
       const heads = [...table.querySelectorAll('thead th')].map((th) => th.textContent!.trim());
@@ -264,6 +325,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
       h.textContent = titles[0];
       meta.after(h);
     }
+    if (fullText[i]) {
+      const more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'lstep-readmore';
+      more.innerHTML = '<span>Baca lengkap</span><span aria-hidden="true">↗</span>';
+      more.addEventListener('click', () => openRead(i));
+      panel.append(more);
+    }
     if (s.visuals.length && !s.auto) {
       const sub = document.createElement('div');
       sub.className = 'lstep-sub';
@@ -277,12 +346,94 @@ const pad = (n: number) => String(n).padStart(2, '0');
     stepper.append(li);
   });
 
+  // Unit highlight (fragment) per langkah: paragraf, item daftar, kartu, kutipan.
+  const fragsOf = (panel: HTMLElement) => {
+    const out: HTMLElement[] = [];
+    let first = true;
+    for (const el of [...panel.children] as HTMLElement[]) {
+      if (el.matches('.lstep-meta, .lstep-sub, .lnav, .lstep-print-only, .lstep-more, .lstep-readmore, script, style')) continue;
+      if (first && el.tagName === 'H2') { first = false; continue; }
+      if (el.matches('ul, ol')) out.push(...([...el.children] as HTMLElement[]));
+      else out.push(el);
+    }
+    return out;
+  };
+  const frags = steps.map((s) => fragsOf(s.panel));
+  // Langkah latihan (card sorting): setelah materi, area latihan memakai lebar penuh.
+  const wide = steps.map((s) => s.visuals.some((v) => v.querySelector('.cs')));
+
   let cur = 0;
-  const stageOf = (i: number) => { for (const v of steps[i]?.visuals ?? []) { const m = v.querySelector<StageEl>('.mstage'); if (m) return m; } return null; };
-  const stageState = (el: StageEl | null) => el ? { step: Number(el.dataset.step ?? 0), total: Number(el.dataset.total ?? 1), steps: el.mstageSteps ?? [] } : null;
+  let shown = 0; // jumlah fragment yang sudah tampil (mode presentasi)
+  let wideOn = false;
+  let coverOn = false;
+  const present = () => reader.dataset.present === 'on';
+  // Ekspor PDF (scripts/export-pdf.mjs): tampilan presentasi, semua poin tampil, diagram di langkah akhir.
+  const exporting = new URLSearchParams(location.search).has('export');
+  // Keadaan diagram bertahap dikirim lewat event 'mstage:state' dari island; simpan per langkah.
+  type StageInfo = { el: StageEl; step: number; total: number; steps: { title: string; body: string }[] };
+  const stageInfo = new Map<number, StageInfo>();
+  const stageOf = (i: number): StageEl | null => {
+    const hit = stageInfo.get(i);
+    if (hit?.el.isConnected) return hit.el;
+    for (const v of steps[i]?.visuals ?? []) { const m = v.querySelector<StageEl>('.mstage[data-total]'); if (m) return m; }
+    return null;
+  };
+  const stageState = (el: StageEl | null) => {
+    if (!el) return null;
+    for (const info of stageInfo.values()) if (info.el === el) return { step: info.step, total: info.total, steps: info.steps };
+    return { step: Number(el.dataset.step ?? 0), total: Number(el.dataset.total ?? 1), steps: el.mstageSteps ?? [] };
+  };
+
+  // Daftar langkah diagram di kiri: judul tiap mode + POV/kegunaan dari kartu istilah di panel. Bisa diklik.
+  const sides: (HTMLElement | null)[] = steps.map(() => null);
+  const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  function renderSide(st: ReturnType<typeof stageState>) {
+    if (!st || st.total < 2 || !st.steps.length || steps[cur].auto) return;
+    let side = sides[cur];
+    if (!side) {
+      side = document.createElement('nav');
+      side.className = 'lside';
+      side.setAttribute('aria-label', 'Langkah diagram');
+      side.dataset.step = String(cur);
+      side.style.gridRow = `1 / span ${Math.max(1, steps[cur].visuals.length)}`;
+      const terms = [...steps[cur].panel.querySelectorAll<HTMLElement>('.lterms > li')].map((li) => ({ li, key: norm(li.querySelector('.lt-term')?.textContent ?? '') }));
+      const i0 = cur;
+      side.innerHTML = '<ol></ol>';
+      const ol = side.querySelector('ol')!;
+      st.steps.forEach((ss, k) => {
+        const key = norm(ss.title);
+        const term = terms.find((t) => t.key && (t.key === key || key.includes(t.key) || t.key.includes(key)));
+        const li = document.createElement('li');
+        li.innerHTML = `<button type="button"><span class="ls-n">${k + 1}</span><span class="ls-t"></span></button><div class="ls-body"><p class="ls-cap"></p></div>`;
+        li.querySelector('.ls-t')!.textContent = ss.title;
+        li.querySelector('.ls-cap')!.textContent = ss.body;
+        if (term) {
+          const rows = term.li.querySelector('.lt-desc')?.cloneNode(true) as HTMLElement | undefined;
+          if (rows) { rows.className = 'ls-rows'; li.querySelector('.ls-body')!.append(rows); }
+          li.dataset.term = String(terms.indexOf(term));
+        }
+        li.querySelector('button')!.addEventListener('click', () => { const el = stageOf(i0); el?.dispatchEvent(new CustomEvent('mstage:go', { detail: { to: k } })); });
+        ol.append(li);
+      });
+      // Kartu istilah yang sudah tampil di kiri tidak diulang di panel kanan (desktop).
+      const lists = new Set([...ol.querySelectorAll<HTMLElement>('li[data-term]')].map((x) => terms[Number(x.dataset.term)].li.parentElement!));
+      lists.forEach((l) => { if ([...l.children].every((c) => terms.some((t) => t.li === c) && [...ol.querySelectorAll<HTMLElement>('li[data-term]')].some((x) => terms[Number(x.dataset.term)].li === c))) l.classList.add('is-in-side'); });
+      frags[cur] = frags[cur].filter((f) => !f.closest('.is-in-side'));
+      if (shown > frags[cur].length) shown = frags[cur].length;
+      root.insertBefore(side, steps[cur].visuals[0] ?? null);
+      sides[cur] = side;
+      side.hidden = false;
+      root.classList.add('has-side');
+    }
+    [...side.querySelectorAll('li')].forEach((li, k) => li.classList.toggle('is-active', k === st.step));
+    const terms = [...steps[cur].panel.querySelectorAll<HTMLElement>('.lterms > li')];
+    const act = side.querySelectorAll('li')[st.step] as HTMLElement | undefined;
+    terms.forEach((t, k) => t.classList.toggle('is-current', act?.dataset.term === String(k)));
+  }
 
   function renderSub() {
     const st = stageState(stageOf(cur));
+    renderSide(st);
     const sub = steps[cur].panel.querySelector<HTMLElement>('.lstep-sub');
     if (sub && st && st.steps[st.step]) {
       const s = st.steps[st.step];
@@ -291,12 +442,15 @@ const pad = (n: number) => String(n).padStart(2, '0');
       sub.querySelector('.lstep-subbody')!.textContent = s.body;
     }
     let label = 'Selesai';
-    if (st && st.step < st.total - 1) label = `Lanjut: ${st.steps[st.step + 1]?.title ?? 'langkah berikutnya'}`;
+    if (coverOn) label = `Mulai: ${titles[0]}`;
+    else if (present() && shown < frags[cur].length) label = 'Lanjut: poin berikutnya';
+    else if (wide[cur] && !wideOn) label = 'Lanjut: mulai latihan';
+    else if (st && st.step < st.total - 1) label = `Lanjut: ${st.steps[st.step + 1]?.title ?? 'langkah berikutnya'}`;
     else if (cur < steps.length - 1) label = `Lanjut: ${titles[cur + 1]}`;
-    else if (lesson.dataset.next) label = `Bab berikutnya: ${lesson.dataset.nextTitle}`;
+    else if (lesson.dataset.next) label = lesson.dataset.nextTitle ?? 'Lanjut';
     nextLabel.textContent = label;
     const prevBtn = nav.querySelector<HTMLButtonElement>('[data-act=prev]')!;
-    prevBtn.disabled = cur === 0 && (!st || st.step === 0) && !lesson.dataset.prev;
+    prevBtn.disabled = cur === 0 && (!st || st.step === 0) && !wideOn && (!present() || shown <= 1) && !lesson.dataset.prev;
   }
 
   function fit() {
@@ -312,15 +466,45 @@ const pad = (n: number) => String(n).padStart(2, '0');
     if (z < 1) vis.forEach((v) => { v.style.zoom = String(Math.max(0.5, z)); });
   }
 
-  function show(i: number, push = true) {
+  function applyFrags() {
+    frags.forEach((list, j) => list.forEach((f, k) => {
+      const on = present() && !exporting && j === cur;
+      f.classList.toggle('is-frag', on);
+      f.classList.toggle('is-pending', on && k >= shown);
+      f.classList.toggle('is-focus', on && k === shown - 1 && shown < list.length + 1);
+    }));
+  }
+  function setWide(on: boolean) {
+    wideOn = on;
+    root.classList.toggle('is-wide', on);
+    renderSub();
+    requestAnimationFrame(fit);
+  }
+  function setCover(on: boolean) {
+    coverOn = on;
+    cover.hidden = !on;
+    renderSub();
+  }
+
+  function show(i: number, push = true, dir = 1) {
+    const prevCur = cur;
     cur = Math.max(0, Math.min(steps.length - 1, i));
+    shown = dir < 0 ? frags[cur].length : Math.min(1, frags[cur].length);
+    if (wideOn) { wideOn = false; root.classList.remove('is-wide'); }
     steps.forEach((s, j) => [s.panel, ...s.visuals].forEach((el) => el.toggleAttribute('hidden', j !== cur)));
+    sides.forEach((sd, j) => sd?.toggleAttribute('hidden', j !== cur));
+    root.classList.toggle('has-side', !!sides[cur]);
+    if (prevCur !== cur || !push) {
+      root.style.setProperty('--enter-dir', String(dir < 0 ? -1 : 1));
+      [steps[cur].panel, ...steps[cur].visuals].forEach((el) => { el.classList.remove('is-enter'); void el.offsetWidth; el.classList.add('is-enter'); });
+    }
+    applyFrags();
+    renderNotes();
     [...stepper.children].forEach((li, j) => {
       li.className = j < cur ? 'is-done' : j === cur ? 'is-active' : '';
       li.querySelector('button')!.setAttribute('aria-current', j === cur ? 'step' : 'false');
     });
     (stepper.children[cur] as HTMLElement)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    steps[cur].panel.append(nav);
     bar.style.transform = `scaleX(${(cur + 1) / steps.length})`;
     const hash = `#langkah-${cur + 1}`;
     if (push && location.hash !== hash) history.replaceState(null, '', hash);
@@ -330,26 +514,46 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   function next() {
+    if (coverOn) { setCover(false); return; }
+    if (present() && shown < frags[cur].length) { shown++; applyFrags(); renderSub(); return; }
+    if (wide[cur] && !wideOn) { setWide(true); return; }
     const el = stageOf(cur), st = stageState(el);
     if (el && st && st.step < st.total - 1) { el.dispatchEvent(new CustomEvent('mstage:go', { detail: { to: st.step + 1 } })); return; }
     if (cur < steps.length - 1) show(cur + 1);
     else if (lesson.dataset.next) location.href = lesson.dataset.next;
   }
   function prev() {
+    if (coverOn) { if (lesson.dataset.prev) location.href = `${lesson.dataset.prev}#akhir`; return; }
     const el = stageOf(cur), st = stageState(el);
     if (el && st && st.step > 0) { el.dispatchEvent(new CustomEvent('mstage:go', { detail: { to: st.step - 1 } })); return; }
-    if (cur > 0) show(cur - 1);
+    if (wideOn) { setWide(false); return; }
+    if (present() && shown > 1) { shown--; applyFrags(); renderSub(); return; }
+    if (cur > 0) show(cur - 1, true, -1);
     else if (lesson.dataset.prev) location.href = `${lesson.dataset.prev}#akhir`;
   }
   nav.querySelector('[data-act=next]')!.addEventListener('click', next);
   nav.querySelector('[data-act=prev]')!.addEventListener('click', prev);
-  lesson.addEventListener('mstage:state', (e) => { if (steps[cur].visuals.some((v) => v.contains(e.target as Node))) renderSub(); });
+  lesson.addEventListener('mstage:state', (e) => {
+    const t = e.target as StageEl;
+    const d = (e as CustomEvent<{ step: number; total: number; steps: StageInfo['steps'] }>).detail;
+    const i = steps.findIndex((s) => s.visuals.some((v) => v.contains(t)));
+    if (i >= 0 && d) stageInfo.set(i, { el: t, step: d.step, total: d.total, steps: d.steps });
+    if (i === cur) renderSub();
+  });
   addEventListener('keydown', (e) => {
     const t = e.target as HTMLElement;
-    if (t.closest('input, textarea, select, [contenteditable]')) return;
-    if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+    if (t?.closest?.('input, textarea, select, [contenteditable]')) return;
+    if (readDlg.open) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    // Panah, spasi, dan PageDown/PageUp (clicker presentasi) untuk maju/mundur.
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || (present() && (e.key === ' ' || e.key === 'ArrowDown'))) { e.preventDefault(); next(); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp' || (present() && e.key === 'ArrowUp')) { e.preventDefault(); prev(); }
+    if (e.key === 'p' || e.key === 'P') { e.preventDefault(); setPresent(!present()); }
+    if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFullscreen(); }
+    if ((e.key === 'n' || e.key === 'N') && present()) { e.preventDefault(); notesOn = !notesOn; renderNotes(); }
+    if (e.key === 'Escape' && present() && !document.fullscreenElement) setPresent(false);
   });
+  cover.addEventListener('click', () => next());
   addEventListener('resize', () => fit());
 
   const fromHash = () => {
@@ -360,7 +564,58 @@ const pad = (n: number) => String(n).padStart(2, '0');
     const idx = target ? steps.findIndex((s) => [s.panel, ...s.visuals].some((el) => el.contains(target))) : -1;
     return idx >= 0 ? idx : 0;
   };
-  show(fromHash(), false);
+  // ---------- Mode presentasi: halaman yang sama, tampil seperti slide ----------
+  const toggleBtn = reader.querySelector<HTMLButtonElement>('.present-toggle')!;
+  function toggleFullscreen(on = !document.fullscreenElement) {
+    if (on && !document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+    if (!on && document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+  }
+  function setPresent(on: boolean, fromUser = true) {
+    reader.dataset.present = on ? 'on' : 'off';
+    toggleBtn.setAttribute('aria-pressed', String(on));
+    if (on) sessionStorage.setItem('present', '1'); else sessionStorage.removeItem('present');
+    if (fromUser) toggleFullscreen(on);
+    shown = on ? Math.min(1, frags[cur].length) : frags[cur].length;
+    if (on && cur === 0 && fromUser) setCover(true);
+    if (!on) setCover(false);
+    applyFrags();
+    renderNotes();
+    renderSub();
+    requestAnimationFrame(fit);
+    setTimeout(fit, 400);
+  }
+  toggleBtn.addEventListener('click', () => setPresent(!present()));
+  const url = new URL(location.href);
+  const startPresent = url.searchParams.has('present') || sessionStorage.getItem('present') === '1';
+  if (url.searchParams.has('present')) { url.searchParams.delete('present'); history.replaceState(null, '', url); }
+
+  if (exporting) {
+    reader.dataset.export = 'on';
+    reader.dataset.present = 'on';
+    (window as unknown as { __lessonExport: object }).__lessonExport = {
+      count: steps.length,
+      cover() { show(0, false); setCover(true); },
+      async go(i: number) {
+        setCover(false);
+        show(i, false);
+        shown = frags[i].length;
+        applyFrags();
+        await new Promise((r) => setTimeout(r, 400));
+        const el = stageOf(i), st = stageState(el);
+        if (el && st && st.total > 1) el.dispatchEvent(new CustomEvent('mstage:go', { detail: { to: st.total - 1 } }));
+        await new Promise((r) => setTimeout(r, 1200));
+        fit();
+      },
+    };
+    sessionStorage.removeItem('present');
+  }
+  const startAt = fromHash();
+  show(startAt, false, location.hash === '#akhir' ? -1 : 1);
+  if (startPresent && !exporting) {
+    setPresent(true, false);
+    if (location.hash === '#akhir') { shown = frags[cur].length; applyFrags(); renderSub(); }
+    else if (startAt === 0) setCover(true);
+  }
   addEventListener('hashchange', () => show(fromHash(), false));
 </script>
 
@@ -443,25 +698,131 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .lesson-steps :global(.lstep-subtitle) { margin: 0 0 4px; font-family: var(--font-heading); font-weight: 600; font-size: 1.0625rem; }
   .lesson-steps :global(.lstep-subbody) { margin: 0; color: var(--color-muted); font-size: var(--text-body-sm); }
 
-  .lnav { display: flex; gap: var(--space-sm); margin-top: auto; padding-top: var(--space-lg); }
+  .lnav { display: flex; gap: var(--space-sm); flex: none; align-items: center; }
   .lbtn { font-family: var(--font-label-md); font-size: 13px; padding: 11px 14px; border-radius: 10px; border: 1.5px solid var(--color-outline); background: var(--color-surface-overlay); color: var(--color-text); cursor: pointer; box-shadow: 2px 3px 0 rgb(0 0 0 / 0.5); white-space: nowrap; transition: transform var(--duration-quick) var(--ease-out), box-shadow var(--duration-quick) var(--ease-out); }
   .lbtn:active:not(:disabled) { transform: translate(2px, 3px); box-shadow: none; }
   .lbtn:disabled { opacity: 0.35; cursor: default; }
-  .lbtn.is-primary { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: left; display: flex; justify-content: space-between; gap: 8px; background: var(--color-primary); color: var(--color-on-primary); border-color: var(--color-primary); box-shadow: 2px 3px 0 var(--color-secondary); }
+  .lbtn.is-primary { flex: none; width: clamp(180px, 22vw, 300px); min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: left; display: flex; justify-content: space-between; gap: 8px; background: var(--color-primary); color: var(--color-on-primary); border-color: var(--color-primary); box-shadow: 2px 3px 0 var(--color-secondary); }
   .lnext-label { overflow: hidden; text-overflow: ellipsis; }
 
-  .lesson-foot { border-top: 1px solid var(--color-border); padding: var(--space-sm) 0 var(--space-md); }
-  .lstepper { display: flex; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
+  /* Stepper di kiri, Kembali/Lanjut di pojok kanan bawah */
+  .lesson-foot { display: flex; align-items: center; gap: var(--space-lg); border-top: 1px solid var(--color-border); padding: var(--space-md) 0 var(--space-lg); }
+  .lstepper { flex: 1; min-width: 0; display: flex; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
   .lstepper :global(li) { flex: 1 1 0; min-width: 92px; position: relative; }
   .lstepper :global(li + li::before) { content: ''; position: absolute; top: 14px; right: calc(50% + 17px); left: calc(-50% + 17px); height: 2px; background: var(--color-border); }
   .lstepper :global(li.is-done + li::before) { background: var(--color-primary); }
-  .lstepper :global(button) { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; padding: 0 4px; border: 0; background: none; color: var(--color-muted); cursor: pointer; font: inherit; }
+  .lstepper :global(button) { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; padding: 0 4px; border: 0; background: none; color: var(--color-muted); cursor: pointer; font: inherit; }
   .lstepper :global(.lnum) { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 999px; border: 1.5px solid var(--color-outline); background: var(--color-surface-raised); font-family: var(--font-label-md); font-size: 12px; }
   .lstepper :global(.llabel) { font-size: 12px; line-height: 1.25; text-align: center; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
   .lstepper :global(li.is-done .lnum) { border-color: var(--color-primary); color: var(--color-primary); }
   .lstepper :global(li.is-active .lnum) { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); box-shadow: 0 0 0 4px rgb(139 124 255 / 0.2); }
   .lstepper :global(li.is-active .llabel) { color: var(--color-text); font-weight: 600; }
 
+  /* Transisi antar langkah */
+  .lesson-steps :global(.is-enter) { animation: lstep-in 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .lesson-steps :global(.lstep-visual.is-enter) { animation-delay: 60ms; }
+  @keyframes lstep-in { from { opacity: 0; transform: translateX(calc(var(--enter-dir, 1) * 18px)); } to { opacity: 1; transform: none; } }
+
+  /* Latihan (card sorting): area lebar penuh */
+  .lesson-steps.is-wide > :global(.lstep-text) { display: none !important; }
+  .lesson-steps.is-wide > :global(.lstep-visual:not([hidden])) { grid-column: 1 / -1 !important; grid-row: 1 / -1 !important; }
+  .lesson-steps.is-wide :global(.cs-body) { flex: 1; grid-template-columns: 280px 1fr; }
+  .lesson-steps.is-wide :global(.cs-pool), .lesson-steps.is-wide :global(.cs-group) { min-height: 100%; }
+  .lesson-steps.is-wide :global(.cs-card) { font-size: 15px; padding: 9px 12px; }
+  .lesson-steps.is-wide :global(.cs-name) { font-size: 14px; }
+
+  /* ---------- Mode presentasi ---------- */
+  .present-toggle[aria-pressed='true'] { background: var(--color-primary); color: var(--color-on-primary); border-color: var(--color-primary); }
+  .reader[data-present='on'] .topbar { opacity: 0.35; transition: opacity var(--duration-quick) var(--ease-out); }
+  .reader[data-present='on'] .topbar:hover, .reader[data-present='on'] .topbar:focus-within { opacity: 1; }
+  .reader[data-present='on'] .lesson-summary { display: none; }
+  .reader[data-present='on'] .lesson { padding-top: var(--space-md); }
+  @media (min-width: 961px) {
+    /* Gambar tetap besar: kolom visual lebih lebar dari kolom teks */
+    .reader[data-present='on'] .lesson-steps.is-ready { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); }
+    .reader[data-present='on'] .lesson-steps :global(.lstep-text) { font-size: 1.12rem; }
+    .reader[data-present='on'] .lesson-steps :global(.lstep-text h2) { font-size: 1.9rem; }
+  }
+  /* Highlight bertahap: poin aktif terang + penanda, poin sebelumnya redup, poin berikutnya tersembunyi */
+  .lesson-steps :global(.is-frag) { transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out), border-color 320ms var(--ease-out), box-shadow 320ms var(--ease-out); }
+  .lesson-steps :global(.is-frag:not(.is-focus)) { opacity: 0.5; }
+  .lesson-steps :global(.is-frag.is-pending) { opacity: 0; transform: translateY(8px); pointer-events: none; }
+  .lesson-steps :global(.is-frag.is-focus) { opacity: 1; position: relative; }
+  .lesson-steps :global(.is-frag.is-focus::after) { content: ''; position: absolute; left: -14px; top: 4px; bottom: 4px; width: 3px; border-radius: 2px; background: var(--gradient-brand); }
+  .lesson-steps :global(.lterms > li.is-frag.is-focus) { border-color: var(--color-primary) !important; box-shadow: 0 0 0 3px rgb(139 124 255 / 0.18); }
+  .lesson-steps :global(.lterms > li.is-frag.is-focus::after) { display: none; }
+
+  /* Daftar langkah diagram di kiri (mode, POV, kegunaan) */
+  @media (min-width: 961px) {
+    .lesson-steps.is-ready.has-side { grid-template-columns: minmax(210px, 260px) minmax(0, 1fr) minmax(0, 0.85fr); }
+    .reader[data-present='on'] .lesson-steps.is-ready.has-side { grid-template-columns: minmax(230px, 290px) minmax(0, 1.5fr) minmax(0, 0.85fr); }
+    .lesson-steps.has-side > :global(.lstep-visual:not([hidden])) { grid-column: 2 !important; }
+    .lesson-steps.has-side > :global(.lstep-text) { grid-column: 3; }
+    .lesson-steps.has-side :global(.lstep-sub) { display: none; }
+    .lesson-steps.has-side :global(.is-in-side) { display: none !important; }
+  }
+  .lesson-steps :global(.lside) { grid-column: 1; min-height: 0; overflow-y: auto; align-self: stretch; scrollbar-width: thin; }
+  .lesson-steps :global(.lside[hidden]) { display: none !important; }
+  .lesson-steps :global(.lside ol) { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; position: relative; }
+  .lesson-steps :global(.lside li) { border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface-raised); transition: border-color var(--duration-quick) var(--ease-out), background-color var(--duration-quick) var(--ease-out); }
+  .lesson-steps :global(.lside li.is-active) { border-color: var(--color-primary); background: color-mix(in srgb, var(--color-primary) 9%, var(--color-surface-raised)); box-shadow: 2px 3px 0 rgb(0 0 0 / 0.5); }
+  .lesson-steps :global(.lside button) { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border: 0; background: none; color: var(--color-muted); font: inherit; text-align: left; cursor: pointer; }
+  .lesson-steps :global(.lside .ls-n) { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 999px; border: 1.5px solid var(--color-outline); font-family: var(--font-label-md); font-size: 12px; }
+  .lesson-steps :global(.lside .ls-t) { font-size: 14px; line-height: 1.3; }
+  .lesson-steps :global(.lside li.is-active .ls-n) { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
+  .lesson-steps :global(.lside li.is-active .ls-t) { color: var(--color-text); font-weight: 600; }
+  .lesson-steps :global(.lside .ls-body) { display: none; padding: 0 12px 12px 48px; }
+  .lesson-steps :global(.lside li.is-active .ls-body) { display: block; animation: lstep-in 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .lesson-steps :global(.lside .ls-cap) { margin: 0; font-size: 13px; line-height: 1.5; color: var(--color-muted); }
+  .lesson-steps :global(.lside .ls-rows) { display: grid; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--color-border); font-size: 13px; line-height: 1.4; }
+  .lesson-steps :global(.lside .ls-rows .lt-row) { display: grid; grid-template-columns: 1fr; gap: 2px; }
+  .lesson-steps :global(.lside .ls-rows .lt-k) { padding-top: 0; font-size: 10px; color: var(--color-secondary); }
+  .lesson-steps :global(.lterms > li.is-current) { border-color: var(--color-primary) !important; box-shadow: 0 0 0 3px rgb(139 124 255 / 0.18); }
+  @media (max-width: 960px) { .lesson-steps :global(.lside) { display: none !important; } }
+
+  /* Ekspor PDF: tanpa kontrol */
+  .reader[data-export='on'] .topbar, .reader[data-export='on'] .lnav, .reader[data-export='on'] .lcover-hint { display: none; }
+  .reader[data-export='on'] { grid-template-rows: 0 1fr; }
+  .reader[data-export='on'] .lcover-num { background: none; color: rgb(139 124 255 / 0.28); opacity: 1; }
+  .reader[data-export='on'] .lesson-steps :global(.lstep-readmore), .reader[data-export='on'] .lesson-steps :global(.mstage-icon) { display: none; }
+
+  /* Materi lengkap di modal */
+  .lesson-steps :global(.lstep-more) { display: none !important; }
+  .lesson-steps :global(.lstep-readmore) { align-self: flex-start; display: inline-flex; gap: 8px; align-items: center; margin-top: var(--space-md); padding: 8px 14px; border-radius: 999px; border: 1px solid var(--color-secondary); background: transparent; color: var(--color-secondary); font-family: var(--font-label-md); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+  .lesson-steps :global(.lstep-readmore:hover) { background: rgb(77 208 225 / 0.1); }
+  .lread { width: min(760px, 92vw); max-height: 86vh; padding: 0; border: 1.5px solid var(--color-outline); border-radius: 16px; background: var(--color-surface-raised); color: var(--color-text); box-shadow: 6px 8px 0 rgb(0 0 0 / 0.55); overflow: hidden; }
+  .lread[open] { display: flex; flex-direction: column; animation: lstep-in 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .lread::backdrop { background: rgb(5 6 9 / 0.72); backdrop-filter: blur(4px); }
+  .lread-head { position: relative; padding: var(--space-lg) var(--space-2xl) var(--space-md) var(--space-lg); border-bottom: 1px solid var(--color-border); }
+  .lread-k { margin: 0 0 6px; color: var(--color-secondary); }
+  .lread-title { margin: 0; font-size: 1.5rem; line-height: 1.2; }
+  .lread-close { position: absolute; top: var(--space-md); right: var(--space-md); }
+  .lread-body { overflow-y: auto; padding: var(--space-lg); line-height: 1.65; overscroll-behavior: contain; }
+  .lread-body :global(> *:first-child) { margin-top: 0; }
+  .lread-body :global(table) { width: 100%; border-collapse: collapse; font-size: var(--text-body-sm); }
+  .lread-body :global(th), .lread-body :global(td) { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--color-border); vertical-align: top; }
+  .lread-body :global(blockquote) { margin: var(--space-md) 0; padding: var(--space-sm) var(--space-lg); border-left: 2px solid var(--color-primary); }
+
+  /* Catatan pembicara (mode presentasi, tombol N) */
+  .lnotes-pop { position: absolute; left: clamp(var(--space-lg), 3vw, var(--space-2xl)); bottom: 96px; z-index: 25; width: min(460px, 40vw); padding: var(--space-md) var(--space-lg); border-radius: 12px; border: 1px solid var(--color-secondary); background: rgb(10 11 15 / 0.94); backdrop-filter: blur(8px); box-shadow: 3px 4px 0 rgb(0 0 0 / 0.55); font-size: var(--text-body-sm); line-height: 1.5; }
+  .lnotes-pop[hidden] { display: none; }
+  .lnotes-pop :global(p) { margin: 0 0 6px; }
+  .lnotes-pop :global(.lnotes-k) { font-family: var(--font-label-md); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-secondary); }
+  .lnotes-pop :global(.lnotes-empty) { color: var(--color-muted); }
+  :global(.lnotes) { display: none !important; }
+
+  /* Sampul bab (pola slide section) */
+  .lesson { position: relative; }
+  .lcover { position: absolute; inset: 0; z-index: 20; display: grid; place-items: center; cursor: pointer; background: radial-gradient(ellipse 80% 70% at 30% 40%, rgb(139 124 255 / 0.16), transparent 70%), var(--color-bg); animation: lstep-in 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .lcover[hidden] { display: none; }
+  .lcover-in { width: min(1100px, 86%); position: relative; }
+  .lcover-num { position: absolute; right: 0; top: 50%; transform: translateY(-55%); font-family: var(--font-heading); font-weight: 700; font-size: clamp(10rem, 26vw, 22rem); line-height: 1; letter-spacing: -0.06em; background: var(--gradient-brand); -webkit-background-clip: text; background-clip: text; color: transparent; opacity: 0.22; pointer-events: none; }
+  .lcover-of { color: var(--color-secondary); margin: 0 0 var(--space-md); }
+  .lcover-title { margin: 0; font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1.02; letter-spacing: -0.035em; max-width: 14ch; }
+  .lcover-title::before { content: ''; display: block; width: 64px; height: 4px; margin-bottom: 0.45em; border-radius: 2px; background: var(--gradient-brand); }
+  .lcover-sum { margin: var(--space-lg) 0 0; max-width: 52ch; font-size: 1.25rem; color: var(--color-muted); line-height: 1.5; }
+  .lcover-hint { margin: var(--space-2xl) 0 0; font-family: var(--font-label-md); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-muted); }
+  @media (prefers-reduced-motion: reduce) { .lesson-steps :global(.is-enter), .lcover { animation: none; } .lesson-steps :global(.is-frag) { transition: none; } }
 
   /* Daftar di panel teks */
   .lesson-steps :global(.lstep-print-only) { display: none !important; }
@@ -495,8 +856,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   /* ---------- Visual otomatis untuk langkah konsep ---------- */
   .lesson-steps :global(.rc-grid) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-  .lesson-steps :global(.rc-tile) { min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; animation: av-in 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--d) * 80ms); }
-  .lesson-steps :global(.rc-view) { height: 190px; overflow: hidden; border-radius: 10px; border: 1.5px solid var(--color-outline); background: var(--color-surface-raised); pointer-events: none; position: relative; }
+  .lesson-steps :global(.rc-tile) { min-width: 0; width: 100%; overflow: hidden; display: flex; flex-direction: column; gap: 6px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; animation: av-in 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--d) * 80ms); }
+  .lesson-steps :global(.rc-view) { height: 190px; width: 100%; contain: strict; overflow: hidden; clip-path: inset(0 round 10px); border-radius: 10px; border: 1.5px solid var(--color-outline); background: var(--color-surface-raised); pointer-events: none; position: relative; }
   .lesson-steps :global(.rc-view > *) { width: 250%; height: 475px; transform: scale(0.4); transform-origin: 0 0; margin: 0 !important; display: flex !important; flex-direction: column; box-shadow: none !important; border: 0 !important; }
   .lesson-steps :global(.rc-view .av-body) { justify-content: center; overflow: hidden; background: none; padding: 24px; }
   .lesson-steps :global(.rc-view .a) { opacity: 1 !important; transform: none !important; }
@@ -549,6 +910,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     .lesson-steps.is-ready > :global(.lstep-visual:not([hidden])) { overflow-x: auto; align-self: stretch; }
     .lesson-steps.is-ready > :global(.lstep-text) { order: 2; max-height: none; }
     .lesson-foot { order: -1; }
+    .lbtn.is-primary { flex: 1; width: auto; }
     .lnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; margin: 0; padding: 10px var(--space-md) calc(10px + env(safe-area-inset-bottom)); background: rgb(10 11 15 / 0.92); backdrop-filter: blur(10px); border-top: 1px solid var(--color-border); }
   }
   @media print {
@@ -560,7 +922,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
     .lesson-steps :global(.lstep-text) { box-shadow: none; }
     .lnav, .lesson-foot { display: none; }
     .lesson-steps :global(.lstep-auto:not(.is-art)) { display: none !important; }
-    .lesson-steps :global(.lstep-moved), .lesson-steps :global(.lstep-print-only) { display: revert !important; }
+    .lesson-steps :global(.lstep-moved), .lesson-steps :global(.lstep-print-only), .lesson-steps :global(.lstep-more) { display: revert !important; }
+    .lesson-steps :global(.lstep-readmore) { display: none; }
     .lesson-steps :global(.ltable-cards) { display: none !important; }
   }
 </style>

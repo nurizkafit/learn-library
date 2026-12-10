@@ -3,11 +3,28 @@ import { useT, localePath } from '@/i18n/ui';
 import type { Locale } from '@/config/site';
 import type { Lesson } from '@/lib/courses';
 
-interface Props { id?: string; locale: Locale; courseSlug: string; courseTitle: string; lessons: Lesson[]; current: number }
-const { id, locale, courseSlug, courseTitle, lessons, current } = Astro.props;
+interface Props { id?: string; locale: Locale; courseSlug: string; courseTitle: string; lessons: Lesson[]; current: number; courses?: { slug: string; title: string }[] }
+const { id, locale, courseSlug, courseTitle, lessons, current, courses = [] } = Astro.props;
 const t = useT(locale);
 ---
 <nav id={id} class="lesson-nav no-print" aria-label={t('course.chapters')}>
+  {courses.length > 1 && (
+    <>
+      <p class="label nav-title">Materi</p>
+      <ol class="courses">
+        {courses.map((c, i) => (
+          <li class={c.slug === courseSlug ? 'active' : ''}>
+            <a href={localePath(locale, `/${c.slug}`)} aria-current={c.slug === courseSlug ? 'page' : undefined}>
+              <span class="num">{String(i + 1).padStart(2, '0')}</span>
+              <span class="txt">{c.title}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <a class="intro-link" href={localePath(locale, `/${courseSlug}/perkenalan`)}>Perkenalan pengajar</a>
+      <hr />
+    </>
+  )}
   <p class="label nav-title">{t('course.chapters')}</p>
   <ol>
     {lessons.map((l, i) => (
@@ -37,6 +54,10 @@ const t = useT(locale);
   }
   li a:hover { background: var(--color-surface-overlay); color: var(--color-text); }
   .num { font-family: var(--font-label-md); font-size: var(--text-label-md); opacity: 0.7; flex: none; }
+  .courses { margin-bottom: var(--space-sm); }
+  .intro-link { display: block; padding: 6px var(--space-sm); font-size: var(--text-body-sm); color: var(--color-secondary); text-decoration: none; }
+  .intro-link:hover { text-decoration: underline; }
+  hr { border: 0; border-top: 1px solid var(--color-border); margin: var(--space-md) 0; }
   li.done .num { color: var(--color-secondary); opacity: 1; }
   li.active a { color: var(--color-text); background: var(--color-surface-overlay); box-shadow: inset 2px 0 0 var(--color-primary); }
   li.active .num { color: var(--color-primary); opacity: 1; }
