@@ -753,20 +753,20 @@ const { name, title, kind = 'Ilustrasi' } = Astro.props;
   .bubble { align-self: center; padding: 6px 10px; border-radius: 12px 12px 12px 2px; background: var(--color-surface-overlay); border: 1px solid var(--line); font-size: 11.5px; }
   .search { display: flex; justify-content: space-between; padding: 7px 10px; border-radius: 999px; border: 1.5px solid var(--color-primary); } .search span { color: var(--color-muted); font-size: 10.5px; }
   /* Lima prinsip */
-  .prin { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .prin { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   .pcell { display: flex; flex-direction: column; } .pcell > .mcard { flex: 1; justify-content: center; } .pcell > .mcard.row { align-items: center; }
-  .pcell { padding: 12px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--color-surface-raised); box-shadow: var(--pop); }
+  .pcell { padding: 16px 16px 18px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--color-surface-raised); box-shadow: var(--pop); }
   .pcell.wide { grid-column: 1 / -1; }
-  .mcard { padding: 10px 12px; border-radius: 8px; background: #FFFDF8; color: #222; display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; position: relative; }
+  .mcard { padding: 14px 16px; border-radius: 8px; background: #FFFDF8; color: #222; display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; position: relative; }
   .mcard.row { flex-direction: row; gap: 6px; justify-content: flex-start; }
   .ms { color: #6b6257; font-size: 11.5px; }
   .gb { padding: 5px 10px; border-radius: 6px; background: #ECE7DF; color: #555; font-size: 11.5px; }
   .ob { padding: 5px 12px; border-radius: 6px; background: #E8590C; color: #fff; font-weight: 600; font-size: 11.5px; }
   .ob.sm { align-self: flex-start; margin-top: 4px; padding: 3px 10px; font-size: 11px; }
-  .mcard.guide { padding-left: 18px; } .mcard.guide::before { content: ''; position: absolute; left: 12px; top: 2px; bottom: 2px; border-left: 1.5px dashed var(--color-secondary); }
+  .mcard.guide::before { content: ""; position: absolute; left: 10px; top: 2px; bottom: 2px; border-left: 1.5px dashed var(--color-secondary); }
   .mcard.prox { gap: 16px; }
   .grp { display: flex; flex-direction: column; gap: 2px; padding-left: 10px; border-left: 2px solid #E8590C; }
-  .cons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .cons .mcard { justify-content: flex-start; }
+  .cons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; } .cons .mcard { justify-content: flex-start; }
   /* Template stylesheet */
   .ss { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px; border-radius: 12px; background: #2C2C2C; border: 1.5px solid var(--line); box-shadow: var(--pop); color: #eee; }
   .ss .wide { grid-column: 1 / -1; }

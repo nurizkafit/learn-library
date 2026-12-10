@@ -465,15 +465,15 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   /* Daftar di panel teks */
   .lesson-steps :global(.lstep-print-only) { display: none !important; }
-  .lesson-steps :global(.ltable-cards .lt-desc) { display: grid; gap: 4px; }
+  .lesson-steps :global(.ltable-cards .lt-desc) { display: grid; gap: 6px; }
   .lesson-steps :global(.lt-row) { display: grid; grid-template-columns: 8.5em 1fr; gap: 10px; color: var(--color-text); }
   .lesson-steps :global(.lt-k) { font-family: var(--font-label-md); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); padding-top: 3px; }
-  .lesson-steps :global(.lstep-text ul.ltable-cards li) { flex-direction: column !important; gap: 6px; }
-  .lesson-steps :global(.lstep-text ul.ltable-cards) { gap: 8px; }
-  .lesson-steps :global(.lstep-text .lterms) { list-style: none; padding: 0; margin: var(--space-md) 0; display: grid; gap: 10px; }
+  .lesson-steps :global(.lstep-text ul.ltable-cards li) { flex-direction: column !important; gap: 10px; }
+  .lesson-steps :global(.lstep-text ul.ltable-cards) { gap: 16px; }
+  .lesson-steps :global(.lstep-text .lterms) { list-style: none; padding: 0; margin: var(--space-lg) 0; display: grid; gap: 16px; }
   .lesson-steps :global(.lstep-text .lterms.is-vs) { grid-template-columns: 1fr 1fr; gap: 26px; position: relative; }
   .lesson-steps :global(.lstep-text .lterms.is-vs)::after { content: 'vs'; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 999px; background: var(--color-bg); border: 1.5px solid var(--color-outline); font-family: var(--font-label-md); font-size: 11px; color: var(--color-muted); }
-  .lesson-steps :global(.lstep-text .lterms li) { margin: 0; padding: 12px 16px; border: 1.5px solid var(--color-outline); border-top: 3px solid var(--color-primary); border-radius: 10px; background: color-mix(in srgb, var(--color-bg) 45%, transparent); box-shadow: 2px 3px 0 rgb(0 0 0 / 0.45); display: flex; flex-direction: column; gap: 6px; }
+  .lesson-steps :global(.lstep-text .lterms li) { margin: 0; padding: 18px 20px 16px; border: 1.5px solid var(--color-outline); border-top: 3px solid var(--color-primary); border-radius: 10px; background: color-mix(in srgb, var(--color-bg) 45%, transparent); box-shadow: 2px 3px 0 rgb(0 0 0 / 0.45); display: flex; flex-direction: column; gap: 6px; }
   .lesson-steps :global(.lstep-text .lterms li:nth-child(3n+2)) { border-top-color: var(--color-secondary); }
   .lesson-steps :global(.lstep-text .lterms li:nth-child(3n)) { border-top-color: #ff6bcb; }
   .lesson-steps :global(.lstep-text .lterms:not(.is-vs) li) { flex-direction: row; align-items: baseline; gap: 12px; border-top-width: 1.5px; border-left: 3px solid var(--color-primary); }
@@ -482,13 +482,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .lesson-steps :global(.lt-term) { font-family: var(--font-heading); font-weight: 600; font-size: 1.05rem; line-height: 1.25; flex: none; }
   .lesson-steps :global(.lterms:not(.is-vs) .lt-term) { font-size: 0.95rem; min-width: 9.5em; max-width: 11em; }
   .lesson-steps :global(.lt-desc) { font-size: 0.92rem; line-height: 1.55; color: var(--color-muted); }
-  .lesson-steps :global(.lstep-text ul.ldot-list) { list-style: none; padding: 0; display: grid; gap: 8px; }
+  .lesson-steps :global(.lstep-text ul.ldot-list) { list-style: none; padding: 0; display: grid; gap: 12px; }
   .lesson-steps :global(.lstep-text ul.ldot-list li) { position: relative; margin: 0; padding: 10px 14px 10px 36px; border-radius: 8px; background: color-mix(in srgb, var(--color-bg) 45%, transparent); border: 1px solid var(--color-outline); }
   .lesson-steps :global(.lstep-text ul.ldot-list li:has(> input[type=checkbox])) { padding-left: 14px; }
   .lesson-steps :global(.lstep-text ul.ldot-list li:has(> input[type=checkbox]))::before { display: none; }
   .lesson-steps :global(.lstep-text ul.ldot-list li > input[type=checkbox]) { margin-right: 8px; accent-color: var(--color-primary); }
   .lesson-steps :global(.lstep-text ul.ldot-list li)::before { content: ''; position: absolute; left: 14px; top: 1.15em; width: 9px; height: 9px; border-radius: 2px; background: var(--gradient-brand); transform: rotate(45deg); }
-  .lesson-steps :global(.lstep-text ol.lnum-list) { list-style: none; padding: 0; counter-reset: ln; display: grid; gap: 8px; }
+  .lesson-steps :global(.lstep-text ol.lnum-list) { list-style: none; padding: 0; counter-reset: ln; display: grid; gap: 12px; }
   .lesson-steps :global(.lstep-text ol.lnum-list li) { counter-increment: ln; position: relative; margin: 0; padding: 10px 14px 10px 50px; border-radius: 8px; background: color-mix(in srgb, var(--color-bg) 45%, transparent); border: 1px solid var(--color-outline); }
   .lesson-steps :global(.lstep-text ol.lnum-list li)::before { content: counter(ln, decimal-leading-zero); position: absolute; left: 12px; top: 10px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 999px; border: 1.5px solid var(--color-primary); color: var(--color-primary); font-family: var(--font-label-md); font-size: 11px; }
   @media (max-width: 640px) { .lesson-steps :global(.lstep-text .lterms.is-vs) { grid-template-columns: 1fr; } .lesson-steps :global(.lterms:not(.is-vs) li) { flex-direction: column !important; } }
