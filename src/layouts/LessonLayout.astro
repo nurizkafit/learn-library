@@ -810,13 +810,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
   /* Diagram umumnya lebar dan pendek: tab di pita atas, keterangan di pita bawah. Kanvas diberi ruang agar tidak tertutup. */
   .lesson-steps.is-ready > :global(.lstep-visual.has-lside .mstage-main) { display: flex; flex-direction: column; min-height: 0; }
   .lesson-steps.is-ready > :global(.lstep-visual.has-lside .mstage-canvas) { flex: 1 1 auto; height: auto !important; min-height: 340px; box-sizing: border-box; border-top: 60px solid transparent; padding: 0 8px 12px; }
-  .lesson-steps :global(.ls-info) { position: sticky; bottom: calc(-1 * var(--space-lg)); margin: auto calc(-1 * var(--space-lg)) calc(-1 * var(--space-lg)); max-width: none !important; padding: 22px var(--space-lg) 24px; display: grid; align-content: start; gap: 14px; border-top: 1px solid var(--color-primary); background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface-raised)); }
+  .lesson-steps :global(.ls-info) { position: sticky; bottom: calc(-1 * var(--space-lg)); margin: auto calc(-1 * var(--space-lg)) calc(-1 * var(--space-lg)); max-width: none !important; padding: 14px var(--space-lg) 16px; display: grid; align-content: start; gap: 8px; border-top: 1px solid var(--color-primary); background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface-raised)); }
   .lesson-steps :global(.ls-info.is-enter) { animation: lstep-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
   .lesson-steps :global(.ls-info-t) { display: flex; align-items: center; gap: 10px; }
   .lesson-steps :global(.ls-info-t .ls-n) { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 999px; background: var(--color-primary); color: var(--color-on-primary); font-family: var(--font-label-md); font-size: 12px; font-weight: 400; }
-  .lesson-steps :global(.ls-info-t) { margin: 0 0 8px; font-family: var(--font-heading); font-weight: 600; font-size: 1.2rem; line-height: 1.3; }
+  .lesson-steps :global(.ls-info-t) { margin: 0 0 4px; font-family: var(--font-heading); font-weight: 600; font-size: 1.2rem; line-height: 1.3; }
   .lesson-steps :global(.ls-info .ls-cap) { margin: 0; font-size: 1rem; line-height: 1.6; color: var(--color-muted); }
-  .lesson-steps :global(.ls-info .ls-rows) { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 20px; margin: 0; padding-top: 12px; border-top: 1px dashed var(--color-border); font-size: 0.95rem; line-height: 1.5; }
+  .lesson-steps :global(.ls-info .ls-rows) { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 20px; margin: 0; padding-top: 8px; border-top: 1px dashed var(--color-border); font-size: 0.95rem; line-height: 1.5; }
   .lesson-steps :global(.ls-info .lt-row) { display: flex; flex-direction: column; gap: 3px; }
   .lesson-steps :global(.ls-info .lt-k) { font-size: 11px; color: var(--color-secondary); }
   @media (max-width: 960px) { .lesson-steps :global(.lside), .lesson-steps :global(.ls-info) { display: none !important; } .lesson-steps :global(.lstep-text .lstep-sub) { display: block !important; } }
