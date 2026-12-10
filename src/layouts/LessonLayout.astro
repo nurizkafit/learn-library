@@ -400,7 +400,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       side.style.gridRow = `1 / span ${Math.max(1, steps[cur].visuals.length)}`;
       const terms = [...steps[cur].panel.querySelectorAll<HTMLElement>('.lterms > li')].map((li) => ({ li, key: norm(li.querySelector('.lt-term')?.textContent ?? '') }));
       const i0 = cur;
-      side.innerHTML = '<p class="ls-k">Langkah diagram</p><ol></ol>';
+      side.innerHTML = '<ol></ol><div class="ls-info" aria-live="polite"></div>';
       const ol = side.querySelector('ol')!;
       st.steps.forEach((ss, k) => {
         const key = norm(ss.title);
@@ -423,17 +423,21 @@ const pad = (n: number) => String(n).padStart(2, '0');
       lists.forEach((l) => l.classList.add('is-in-side'));
       frags[cur] = frags[cur].filter((f) => !f.closest('.is-in-side'));
       if (shown > frags[cur].length) shown = frags[cur].length;
-      // Satu pola untuk semua langkah: visual di kiri, teks di kanan. Daftar langkah diagram masuk ke panel teks.
-      const panel = steps[cur].panel;
-      panel.insertBefore(side, panel.querySelector(':scope > .lstep-readmore, :scope > .lstep-sub'));
+      // Di dalam kartu visual: tab langkah memanjang di atas kanvas, keterangan langkah aktif di kiri bawah.
+      root.insertBefore(side, steps[cur].visuals[0] ?? null);
+      steps[cur].visuals.forEach((v) => v.classList.add('has-lside'));
       sides[cur] = side;
     }
     [...side.querySelectorAll('li')].forEach((li, k) => li.classList.toggle('is-active', k === st.step));
     const on = side.querySelectorAll('li')[st.step] as HTMLElement | undefined;
-    if (on) requestAnimationFrame(() => {
-      const box = steps[cur].panel, br = box.getBoundingClientRect(), r = on.getBoundingClientRect();
-      if (r.bottom > br.bottom - 16 || r.top < br.top + 16) box.scrollTo({ top: box.scrollTop + r.top - br.top - 80, behavior: 'smooth' });
-    });
+    const info = side.querySelector<HTMLElement>('.ls-info')!;
+    if (on) {
+      info.innerHTML = `<div class="ls-info-main"><p class="ls-info-t"></p>${on.querySelector('.ls-cap')!.outerHTML}</div>` + (on.querySelector('.ls-rows')?.outerHTML ?? '');
+      info.querySelector('.ls-info-t')!.textContent = on.querySelector('.ls-t')!.textContent;
+      info.classList.remove('is-enter'); void info.offsetWidth; info.classList.add('is-enter');
+      const ol = side.querySelector('ol')!;
+      requestAnimationFrame(() => { const or = ol.getBoundingClientRect(), r = on.getBoundingClientRect(); if (r.right > or.right || r.left < or.left) ol.scrollTo({ left: ol.scrollLeft + r.left - or.left - 40, behavior: 'smooth' }); });
+    }
     const terms = [...steps[cur].panel.querySelectorAll<HTMLElement>('.lterms > li')];
     const act = side.querySelectorAll('li')[st.step] as HTMLElement | undefined;
     terms.forEach((t, k) => t.classList.toggle('is-current', act?.dataset.term === String(k)));
@@ -512,6 +516,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     if (wideOn) { wideOn = false; root.classList.remove('is-wide'); }
     steps.forEach((s, j) => [s.panel, ...s.visuals].forEach((el) => el.toggleAttribute('hidden', j !== cur)));
 
+    sides.forEach((sd, j) => sd?.toggleAttribute('hidden', j !== cur));
     if (prevCur !== cur || !push) {
       root.style.setProperty('--enter-dir', String(dir < 0 ? -1 : 1));
       [steps[cur].panel, ...steps[cur].visuals].forEach((el) => { el.classList.remove('is-enter'); void el.offsetWidth; el.classList.add('is-enter'); });
@@ -767,25 +772,32 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .lesson-steps :global(.is-frag.is-focus) { opacity: 1; position: relative; }
   .lesson-steps :global(.lterms > li.is-frag.is-focus) { border-color: var(--color-primary) !important; box-shadow: 0 0 0 3px rgb(139 124 255 / 0.18); }
 
-  /* Daftar langkah diagram di panel teks: langkah aktif terbuka (penjelasan + POV/kegunaan), sisanya ringkas */
-  .lesson-steps :global(.lstep-text:has(.lside) .lstep-sub), .lesson-steps :global(.is-in-side) { display: none !important; }
-  .lesson-steps :global(.lside) { margin-top: var(--space-md); }
-  .lesson-steps :global(.ls-k) { margin: 0 0 6px; font-family: var(--font-label-md); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-muted); }
-  .lesson-steps :global(.lside ol) { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
-  .lesson-steps :global(.lside li) { margin: 0; border: 1px solid transparent; border-radius: 10px; transition: background-color var(--duration-quick) var(--ease-out), border-color var(--duration-quick) var(--ease-out); }
-  .lesson-steps :global(.lside li.is-active) { border-color: var(--color-primary); background: rgb(139 124 255 / 0.08); }
-  .lesson-steps :global(.lside button) { display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 10px; border: 0; background: none; color: var(--color-muted); font: inherit; text-align: left; cursor: pointer; border-radius: 10px; }
+  /* Langkah diagram di dalam kartu visual: tab memanjang ke kanan di atas kanvas, keterangan di kiri bawah */
+  .lesson-steps :global(.lstep-text .lstep-sub), .lesson-steps :global(.is-in-side) { display: none !important; }
+  .lesson-steps :global(.lside) { grid-column: 1; grid-row: 1; z-index: 2; position: relative; align-self: stretch; min-width: 0; margin: 58px 2px 2px; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: var(--space-sm); pointer-events: none; }
+  .lesson-steps :global(.lside[hidden]) { display: none !important; }
+  .lesson-steps :global(.lside > *) { pointer-events: auto; }
+  .lesson-steps :global(.lside ol) { list-style: none; margin: 0; padding: 4px; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; align-self: flex-start; max-width: 100%; border-radius: 999px; border: 1px solid var(--color-border); background: rgb(18 20 26 / 0.88); backdrop-filter: blur(6px); }
+  .lesson-steps :global(.lside li) { flex: none; margin: 0; }
+  .lesson-steps :global(.lside button) { display: flex; align-items: center; gap: 7px; padding: 5px 12px 5px 6px; border: 0; border-radius: 999px; background: none; color: var(--color-muted); font: inherit; white-space: nowrap; cursor: pointer; transition: background-color var(--duration-quick) var(--ease-out), color var(--duration-quick) var(--ease-out); }
   .lesson-steps :global(.lside button:hover) { color: var(--color-text); }
-  .lesson-steps :global(.lside .ls-n) { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 999px; border: 1.5px solid var(--color-outline); font-family: var(--font-label-md); font-size: 11px; }
-  .lesson-steps :global(.lside .ls-t) { font-size: 14.5px; line-height: 1.3; }
-  .lesson-steps :global(.lside li.is-active .ls-n) { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
-  .lesson-steps :global(.lside li.is-active .ls-t) { color: var(--color-text); font-weight: 600; }
-  .lesson-steps :global(.lside .ls-body) { display: none; padding: 0 12px 12px 42px; }
-  .lesson-steps :global(.lside li.is-active .ls-body) { display: block; animation: lstep-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-  .lesson-steps :global(.lside .ls-cap) { margin: 0; font-size: 14px; line-height: 1.5; color: var(--color-muted); }
-  .lesson-steps :global(.lside .ls-rows) { display: grid; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--color-border); font-size: 14px; line-height: 1.4; }
-  .lesson-steps :global(.lside .ls-rows .lt-row) { display: grid; grid-template-columns: 7.5em 1fr; gap: 10px; }
-  .lesson-steps :global(.lside .ls-rows .lt-k) { padding-top: 2px; font-size: 10px; color: var(--color-secondary); }
+  .lesson-steps :global(.lside .ls-n) { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 999px; border: 1.5px solid var(--color-outline); font-family: var(--font-label-md); font-size: 10.5px; }
+  .lesson-steps :global(.lside .ls-t) { font-size: 13px; }
+  .lesson-steps :global(.lside li.is-active button) { background: var(--color-primary); color: var(--color-on-primary); }
+  .lesson-steps :global(.lside li.is-active .ls-n) { border-color: currentColor; }
+  .lesson-steps :global(.lside .ls-body) { display: none; }
+  /* Diagram umumnya lebar dan pendek: tab di pita atas, keterangan di pita bawah. Kanvas diberi ruang agar tidak tertutup. */
+  .lesson-steps.is-ready > :global(.lstep-visual.has-lside .mstage-main) { display: flex; flex-direction: column; min-height: 0; }
+  .lesson-steps.is-ready > :global(.lstep-visual.has-lside .mstage-canvas) { flex: 1 1 auto; height: auto !important; min-height: 340px; box-sizing: border-box; padding: 56px 8px 122px; }
+  .lesson-steps :global(.ls-info) { margin-top: auto; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 6px 22px; align-items: start; height: 104px; overflow-y: auto; padding: 12px 16px; border-radius: 10px; border: 1px solid var(--color-primary); background: rgb(24 22 40 / 0.92); backdrop-filter: blur(6px); }
+  .lesson-steps :global(.ls-info.is-enter) { animation: lstep-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .lesson-steps :global(.ls-info:not(:has(.ls-rows))) { grid-template-columns: 1fr; }
+  .lesson-steps :global(.ls-info-t) { margin: 0 0 4px; font-family: var(--font-heading); font-weight: 600; font-size: 15px; line-height: 1.25; }
+  .lesson-steps :global(.ls-info .ls-cap) { margin: 0; font-size: 13px; line-height: 1.5; color: var(--color-muted); }
+  .lesson-steps :global(.ls-info .ls-rows) { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 16px; margin: 0; padding-left: 18px; border-left: 1px dashed var(--color-border); font-size: 13px; line-height: 1.4; }
+  .lesson-steps :global(.ls-info .lt-row) { display: flex; flex-direction: column; gap: 3px; }
+  .lesson-steps :global(.ls-info .lt-k) { font-size: 10px; color: var(--color-secondary); }
+  @media (max-width: 960px) { .lesson-steps :global(.lside) { display: none !important; } .lesson-steps :global(.lstep-text .lstep-sub) { display: block !important; } }
   .lesson-steps :global(.lterms > li.is-current) { border-color: var(--color-primary) !important; box-shadow: 0 0 0 3px rgb(139 124 255 / 0.18); }
   @media (max-width: 960px) { .lesson-steps :global(.lside) { display: none !important; } }
 
