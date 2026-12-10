@@ -67,6 +67,13 @@ try {
       const [p] = await merged.copyPages(doc, [0]);
       merged.addPage(p);
     };
+    // Sampul, lalu perkenalan pengajar, di awal PDF.
+    if (existsSync(join(DIST, course, 'sampul', 'index.html'))) {
+      await page.goto(`http://localhost:${PORT}${course}/sampul/`, { waitUntil: 'networkidle' });
+      await flat();
+      await page.waitForTimeout(800);
+      await snap();
+    }
     // Halaman perkenalan pembicara di awal PDF.
     if (existsSync(join(DIST, course, 'perkenalan', 'index.html'))) {
       await page.goto(`http://localhost:${PORT}${course}/perkenalan/`, { waitUntil: 'networkidle' });
