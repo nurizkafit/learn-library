@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getCourses, getCourseLocales, getLessons, langParam, localeFromParam } from '@/lib/courses';
+import { getCourses, getCourseLocales, getLessons, getResources, langParam, localeFromParam } from '@/lib/courses';
 import { useT, pick, localePath } from '@/i18n/ui';
 
 export async function getStaticPaths() {
@@ -15,6 +15,7 @@ const { course } = Astro.props;
 const locale = localeFromParam(Astro.params.lang);
 const t = useT(locale);
 const lessons = await getLessons(course.id, locale);
+const resources = await getResources(course.id, locale);
 const title = pick(course.data.title, locale);
 ---
 <BaseLayout title={title} locale={locale} description={pick(course.data.description, locale)}>
@@ -27,6 +28,7 @@ const title = pick(course.data.title, locale);
         <a class="btn btn-primary" href={localePath(locale, `/${course.id}/1`)}>{t('course.start')} →</a>
         <a class="btn" href={localePath(locale, `/${course.id}/perkenalan?present=1`)}>{t('course.slides')} ▶</a>
         <a class="btn" href={localePath(locale, `/${course.id}/materi.pdf`)}>{t('course.pdf')}</a>
+        {resources.map((r) => <a class="btn" href={localePath(locale, `/${course.id}/${r.slug}`)}>{r.title}</a>)}
       </p>
     </header>
     <section class="toc">

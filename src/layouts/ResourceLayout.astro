@@ -1,0 +1,29 @@
+---
+/** Halaman bahan pendukung (cheat sheet): satu halaman biasa, bisa dicetak. Tidak ikut stepper bab. */
+import BaseLayout from './BaseLayout.astro';
+import { localePath } from '@/i18n/ui';
+import type { Locale } from '@/config/site';
+interface Props { locale: Locale; courseSlug: string; courseTitle: string; title: string; summary?: string }
+const { locale, courseSlug, courseTitle, title, summary } = Astro.props;
+---
+<BaseLayout title={`${title} · ${courseTitle}`} locale={locale} description={summary}>
+  <header class="rtop no-print">
+    <a class="rback label" href={localePath(locale, `/${courseSlug}`)}>← {courseTitle}</a>
+    <button class="btn" type="button" onclick="window.print()">Cetak</button>
+  </header>
+  <main class="rmain">
+    <p class="label rk">{courseTitle}</p>
+    <h1>{title}</h1>
+    {summary && <p class="rsum">{summary}</p>}
+    <div class="rbody"><slot /></div>
+  </main>
+</BaseLayout>
+<style>
+  .rtop { display: flex; justify-content: space-between; align-items: center; padding: var(--space-md) var(--space-lg); }
+  .rback { color: var(--color-muted); text-decoration: none; }
+  .rback:hover { color: var(--color-text); }
+  .rmain { max-width: 1200px; margin: 0 auto; padding: var(--space-lg) var(--space-lg) var(--space-2xl, 64px); }
+  .rk { color: var(--color-secondary); margin: 0 0 8px; }
+  .rmain h1 { margin: 0 0 8px; }
+  .rsum { color: var(--color-muted); margin: 0 0 var(--space-lg); }
+</style>

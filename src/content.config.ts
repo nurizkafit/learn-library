@@ -53,6 +53,9 @@ const lessons = defineCollection({
     title: z.string(),
     order: z.number(),
     summary: z.string().optional(),
+    // Bahan pendukung (mis. cheat sheet): tidak masuk daftar bab, dibuka lewat tombol di topbar.
+    resource: z.boolean().default(false),
+    path: z.string().optional(), // bukan "slug": glob loader memakai slug sebagai id entri
   }),
 });
 

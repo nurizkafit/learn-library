@@ -20,8 +20,9 @@ interface Props {
   sources: { title: string; author?: string; year?: string | number; url?: string; note?: string }[];
   courses?: { slug: string; title: string }[];
   nextCourse?: { href: string; title: string };
+  resources?: { href: string; title: string }[];
 }
-const { locale, courseSlug, courseTitle, lessons, step, sources, courses = [], nextCourse } = Astro.props;
+const { locale, courseSlug, courseTitle, lessons, step, sources, courses = [], nextCourse, resources = [] } = Astro.props;
 const t = useT(locale);
 const lesson = lessons[step - 1];
 const href = (n: number) => localePath(locale, `/${courseSlug}/${n}`);
@@ -42,6 +43,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <span class="crumb-sep">/</span>
       <span class="crumb-current"><span class="label">{pad(step)}</span> {lesson.data.title}</span>
       <div class="topbar-actions">
+        {resources.map((r) => <a class="btn" href={r.href} target="_blank" rel="noopener">{r.title}</a>)}
         <button class="btn present-toggle" type="button" aria-pressed="false" title="Presentasi (P). Panah, spasi, atau clicker untuk maju.">{t('course.slides')} ▶</button>
         <a class="btn" href={localePath(locale, `/${courseSlug}/materi.pdf`)}>PDF</a>
       </div>

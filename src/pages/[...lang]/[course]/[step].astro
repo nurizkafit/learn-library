@@ -1,7 +1,8 @@
 ---
 import { render } from 'astro:content';
 import LessonLayout from '@/layouts/LessonLayout.astro';
-import { getCourses, getCourseLocales, getLessons, getSources, langParam } from '@/lib/courses';
+import ResourceLayout from '@/layouts/ResourceLayout.astro';
+import { getCourses, getCourseLocales, getLessons, getResources, getSources, langParam } from '@/lib/courses';
 import { pick, localePath } from '@/i18n/ui';
 
 export async function getStaticPaths() {
@@ -11,10 +12,19 @@ export async function getStaticPaths() {
     const sources = await getSources(c.id);
     for (const locale of await getCourseLocales(c.id)) {
       const lessons = await getLessons(c.id, locale);
+      const resources = await getResources(c.id, locale);
+      const resLinks = resources.map((r) => ({ href: localePath(locale, `/${c.id}/${r.slug}`), title: r.title }));
+      const courses = all.map((x) => ({ slug: x.id, title: pick(x.data.title, locale) }));
       lessons.forEach((_, i) =>
         paths.push({
           params: { lang: langParam(locale), course: c.id, step: String(i + 1) },
-          props: { locale, course: c, lessons, step: i + 1, sources, courses: all.map((x) => ({ slug: x.id, title: pick(x.data.title, locale) })) },
+          props: { locale, course: c, lessons, step: i + 1, sources, courses, resLinks },
+        }),
+      );
+      resources.forEach((r) =>
+        paths.push({
+          params: { lang: langParam(locale), course: c.id, step: r.slug },
+          props: { locale, course: c, lessons, step: 0, sources, courses, resLinks, resource: r.entry },
         }),
       );
     }
@@ -22,21 +32,28 @@ export async function getStaticPaths() {
   return paths;
 }
 
-const { locale, course, lessons, step, sources, courses } = Astro.props;
+const { locale, course, lessons, step, sources, courses, resLinks, resource } = Astro.props;
 const idx = courses.findIndex((c) => c.slug === course.id);
 const nextCourse = courses[idx + 1];
-const { Content, headings } = await render(lessons[step - 1]);
+const { Content, headings } = await render(resource ?? lessons[step - 1]);
 ---
-<LessonLayout
-  locale={locale}
-  courseSlug={course.id}
-  courseTitle={pick(course.data.title, locale)}
-  lessons={lessons}
-  step={step}
-  sources={sources}
-  headings={headings}
-  courses={courses}
-  nextCourse={nextCourse && { href: localePath(locale, `/${nextCourse.slug}/1`), title: nextCourse.title }}
->
-  <Content />
-</LessonLayout>
+{resource ? (
+  <ResourceLayout locale={locale} courseSlug={course.id} courseTitle={pick(course.data.title, locale)} title={resource.data.title} summary={resource.data.summary}>
+    <Content />
+  </ResourceLayout>
+) : (
+  <LessonLayout
+    locale={locale}
+    courseSlug={course.id}
+    courseTitle={pick(course.data.title, locale)}
+    lessons={lessons}
+    step={step}
+    sources={sources}
+    headings={headings}
+    courses={courses}
+    resources={resLinks}
+    nextCourse={nextCourse && { href: localePath(locale, `/${nextCourse.slug}/1`), title: nextCourse.title }}
+  >
+    <Content />
+  </LessonLayout>
+)}

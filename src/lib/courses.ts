@@ -25,9 +25,18 @@ export async function getCourses() {
 export async function getLessons(course: string, locale: Locale) {
   const all = await getCollection('lessons', (l) => {
     const p = parseLessonId(l.id);
-    return p.course === course && p.locale === locale;
+    return p.course === course && p.locale === locale && !l.data.resource;
   });
   return all.sort((a, b) => a.data.order - b.data.order);
+}
+
+/** Bahan pendukung (cheat sheet dll.): halaman sendiri di /<course>/<slug>, tidak dihitung sebagai bab. */
+export async function getResources(course: string, locale: Locale) {
+  const all = await getCollection('lessons', (l) => {
+    const p = parseLessonId(l.id);
+    return p.course === course && p.locale === locale && l.data.resource;
+  });
+  return all.sort((a, b) => a.data.order - b.data.order).map((l) => ({ entry: l, slug: l.data.path ?? String(l.data.order), title: l.data.title }));
 }
 
 export async function getSources(course: string) {
