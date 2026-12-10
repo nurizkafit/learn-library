@@ -27,7 +27,7 @@ const isLast = step === lessons.length;
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <BaseLayout title={`${lesson.data.title} · ${courseTitle}`} locale={locale} description={lesson.data.summary}>
-  <div class="reader" data-nav="open">
+  <div class="reader" data-nav="closed">
     <header class="topbar no-print">
       <button class="icon-btn nav-toggle" type="button" aria-label={t('reader.toggleNav')} aria-controls="reader-nav">
         <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" stroke-width="1.5" /></svg>
@@ -76,20 +76,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
   const scrim = reader.querySelector<HTMLElement>('.scrim')!;
   const mobile = () => matchMedia('(max-width: 960px)').matches;
 
-  // Navigasi: diciutkan di desktop (diingat), drawer di mobile.
-  const saved = localStorage.getItem('reader-nav');
-  if (!mobile() && saved === 'collapsed') reader.dataset.nav = 'collapsed';
-  if (mobile()) reader.dataset.nav = 'closed';
-  reader.querySelector('.nav-toggle')!.addEventListener('click', () => {
-    if (mobile()) {
-      const open = reader.dataset.nav !== 'drawer';
-      reader.dataset.nav = open ? 'drawer' : 'closed';
-      scrim.hidden = !open;
-    } else {
-      reader.dataset.nav = reader.dataset.nav === 'collapsed' ? 'open' : 'collapsed';
-      localStorage.setItem('reader-nav', reader.dataset.nav);
-    }
-  });
+  // Navigasi bab: tersembunyi, dibuka sebagai drawer (pola WSQ) agar diagram dan teks dapat ruang penuh.
+  localStorage.removeItem('reader-nav');
+  const setNav = (open: boolean) => { reader.dataset.nav = open ? 'drawer' : 'closed'; scrim.hidden = !open; };
+  reader.querySelector('.nav-toggle')!.addEventListener('click', () => setNav(reader.dataset.nav !== 'drawer'));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && reader.dataset.nav === 'drawer') setNav(false); });
   scrim.addEventListener('click', () => { reader.dataset.nav = 'closed'; scrim.hidden = true; });
 
   // ---------- Reader langkah demi langkah ----------
@@ -130,9 +121,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
     kids.forEach((k) => { k.dataset.step = String(i); });
     st.visuals.forEach((v, j) => { v.classList.add('lstep-visual'); v.style.gridRow = String(j + 1); });
     if (st.visuals.length) st.panel.style.gridRow = `1 / span ${st.visuals.length}`;
-    else st.panel.classList.add('is-solo');
+    else st.panel.style.gridRow = '1';
     return st;
   });
+  // Langkah tanpa diagram tetap memakai layout yang sama: area kiri berisi ringkasan bab.
+  const overview = document.createElement('div');
+  overview.className = 'lstep-overview';
+  overview.innerHTML = `<p class="lov-kicker"></p><p class="lov-title"></p><p class="lov-sub">Di bab ini</p><ol class="lov-list"></ol>`;
+  overview.querySelector('.lov-kicker')!.textContent = lesson.querySelector('.lesson-head .label')?.textContent ?? '';
+  overview.querySelector('.lov-title')!.textContent = lesson.dataset.title ?? '';
+  root.append(overview);
   root.classList.add('is-ready');
   const bar = reader.querySelector<HTMLElement>('.progress-bar')!;
   const stepper = lesson.querySelector<HTMLOListElement>('.lstepper')!;
@@ -166,6 +164,15 @@ const pad = (n: number) => String(n).padStart(2, '0');
     stepper.append(li);
   });
 
+  const ovList = overview.querySelector('.lov-list')!;
+  titles.forEach((t, i) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<button type="button"><span class="lov-num">${pad(i + 1)}</span><span></span></button>`;
+    li.querySelector('span:last-child')!.textContent = t;
+    li.querySelector('button')!.addEventListener('click', () => show(i));
+    ovList.append(li);
+  });
+
   let cur = 0;
   const stageOf = (i: number) => { for (const v of steps[i]?.visuals ?? []) { const m = v.querySelector<StageEl>('.mstage'); if (m) return m; } return null; };
   const stageState = (el: StageEl | null) => el ? { step: Number(el.dataset.step ?? 0), total: Number(el.dataset.total ?? 1), steps: el.mstageSteps ?? [] } : null;
@@ -193,7 +200,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     const vis = steps[cur].visuals;
     if (!vis.length) return;
     vis.forEach((v) => { v.style.zoom = ''; });
-    const room = root.clientHeight - 4;
+    const room = root.clientHeight + 2;
     const width = root.clientWidth - steps[cur].panel.offsetWidth - 24;
     const h = vis.reduce((a, v) => a + v.getBoundingClientRect().height, 0) + 16 * (vis.length - 1);
     const w = Math.max(...vis.map((v) => v.scrollWidth));
@@ -204,6 +211,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
   function show(i: number, push = true) {
     cur = Math.max(0, Math.min(steps.length - 1, i));
     steps.forEach((s, j) => [s.panel, ...s.visuals].forEach((el) => el.toggleAttribute('hidden', j !== cur)));
+    overview.toggleAttribute('hidden', steps[cur].visuals.length > 0);
+    [...ovList.children].forEach((li, j) => { li.className = j < cur ? 'is-done' : j === cur ? 'is-active' : ''; });
     [...stepper.children].forEach((li, j) => {
       li.className = j < cur ? 'is-done' : j === cur ? 'is-active' : '';
       li.querySelector('button')!.setAttribute('aria-current', j === cur ? 'step' : 'false');
@@ -286,7 +295,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .progress-bar { display: block; height: 100%; background: var(--gradient-brand); transform-origin: left; transform: scaleX(0); }
 
   /* ---------- Reader langkah demi langkah: satu layar per langkah ---------- */
-  .reader { height: 100dvh; min-height: 0; overflow: hidden; grid-template-columns: var(--nav-w) minmax(0, 1fr); grid-template-areas: 'top top' 'nav content'; }
+  .reader { height: 100dvh; min-height: 0; overflow: hidden; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'top' 'content'; }
   .content { grid-area: content; min-width: 0; min-height: 0; }
   .lesson { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; padding: var(--space-lg) clamp(var(--space-lg), 3vw, var(--space-2xl)) 0; gap: var(--space-md); }
   .lesson-head { display: flex; align-items: baseline; gap: var(--space-md); flex-wrap: wrap; }
@@ -295,19 +304,38 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .lesson-summary { margin: 0; flex-basis: 100%; color: var(--color-muted); font-size: var(--text-body-sm); max-width: 90ch; }
 
   .lesson-steps { min-height: 0; position: relative; }
-  .lesson-steps.is-ready { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 380px; grid-auto-rows: minmax(0, 1fr); column-gap: var(--space-lg); row-gap: var(--space-md); overflow: hidden; }
+  .lesson-steps.is-ready { height: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); column-gap: var(--space-lg); row-gap: var(--space-md); overflow: hidden; }
   .lesson-steps.is-ready > :global([hidden]) { display: none !important; }
   .lesson-steps.is-ready > :global(.lstep-visual:not([hidden])) { grid-column: 1; display: block !important; min-width: 0; align-self: center; }
   .lesson-steps.is-ready > :global(.lstep-visual .mstage) { margin: 0; }
+  @media (min-width: 961px) {
+  /* Diagram mengisi tinggi kolom, sama besar dengan panel teks */
+  .lesson-steps.is-ready > :global(.lstep-visual:not([hidden]):has(.mstage)) { align-self: stretch; display: flex !important; flex-direction: column; }
+  .lesson-steps.is-ready > :global(.lstep-visual:has(.mstage) > *) { flex: 1 0 auto; display: flex; flex-direction: column; }
+  .lesson-steps.is-ready > :global(.lstep-visual .mstage) { flex: 1 0 auto; min-height: 100%; display: flex; flex-direction: column; }
+  .lesson-steps.is-ready > :global(.lstep-visual .mstage-main) { flex: 1; align-content: center; }
+  }
+  .lesson-steps :global(.lstep-meta) { width: 100%; max-width: none !important; }
   .lesson-steps.is-ready > :global(.lstep-visual .mstage-panel), .lesson-steps.is-ready > :global(.lstep-visual .mstage-stepper) { display: none; }
   .lesson-steps.is-ready > :global(.lstep-text) { grid-column: 2; }
-  .lesson-steps.is-ready > :global(.lstep-text.is-solo) { grid-column: 1 / -1; grid-row: 1; justify-self: center; align-self: center; width: min(880px, 100%); }
+  .lesson-steps.is-ready > :global(.lstep-text) { align-self: stretch; }
+  .lesson-steps.is-ready > :global(.lstep-overview:not([hidden])) { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; justify-content: center; padding: var(--space-2xl); border: 1.5px dashed var(--color-border); border-radius: 14px; min-height: 0; overflow: hidden; }
+  .lesson-steps :global(.lov-kicker) { margin: 0 0 8px; font-family: var(--font-label-md); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-secondary); }
+  .lesson-steps :global(.lov-title) { margin: 0 0 var(--space-xl); font-family: var(--font-heading); font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; }
+  .lesson-steps :global(.lov-sub) { margin: 0 0 var(--space-sm); font-family: var(--font-label-md); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-muted); }
+  .lesson-steps :global(.lov-list) { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; max-width: 560px; }
+  .lesson-steps :global(.lov-list li) { margin: 0; }
+  .lesson-steps :global(.lov-list button) { display: flex; gap: 14px; align-items: baseline; width: 100%; padding: 8px 12px; border: 0; border-left: 2px solid var(--color-border); background: none; color: var(--color-muted); font: inherit; text-align: left; cursor: pointer; }
+  .lesson-steps :global(.lov-list button:hover) { color: var(--color-text); }
+  .lesson-steps :global(.lov-num) { font-family: var(--font-label-md); font-size: 12px; color: var(--color-muted); }
+  .lesson-steps :global(.lov-list li.is-done button) { border-left-color: var(--color-primary); }
+  .lesson-steps :global(.lov-list li.is-active button) { border-left-color: var(--color-secondary); color: var(--color-text); font-weight: 600; background: rgb(139 124 255 / 0.08); }
+  .lesson-steps :global(.lov-list li.is-active .lov-num) { color: var(--color-secondary); }
   .lesson-steps :global(.lstep-text) {
     min-height: 0; max-height: 100%; overflow-y: auto; display: flex; flex-direction: column;
     padding: var(--space-lg); border: 1.5px solid var(--color-outline); border-radius: 14px;
     background: var(--color-surface-raised); box-shadow: 3px 4px 0 rgb(0 0 0 / 0.55);
   }
-  .lesson-steps :global(.lstep-text.is-solo) { font-size: 1.0625rem; }
   .lesson-steps :global(.lstep-text > *) { max-width: 72ch; }
   .lesson-steps :global(.lstep-meta) { display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); font-family: var(--font-label-md); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-muted); margin-bottom: var(--space-sm); }
   .lesson-steps :global(.lstep-badge) { padding: 3px 10px; border-radius: 999px; border: 1px solid var(--color-secondary); color: var(--color-secondary); letter-spacing: 0.08em; }
@@ -346,9 +374,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   .scrim { position: fixed; inset: 0; z-index: 35; background: rgb(0 0 0 / 0.5); }
 
-  @media (max-width: 1180px) {
-    .lesson-steps.is-ready { grid-template-columns: minmax(0, 1fr) 320px; }
-  }
   /* Mobile: visual di atas, teks di bawah; halaman boleh scroll di dalam satu langkah; Back/Next di bar bawah */
   @media (max-width: 960px) {
     .reader { height: auto; overflow: visible; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'top' 'content'; }
@@ -358,7 +383,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     .lesson-steps.is-ready > :global(*) { min-width: 0; max-width: 100%; }
     .lesson-steps.is-ready { display: flex; flex-direction: column; height: auto; overflow: visible; }
     .lesson-steps.is-ready > :global(.lstep-visual:not([hidden])) { overflow-x: auto; align-self: stretch; }
-    .lesson-steps.is-ready > :global(.lstep-text.is-solo) { align-self: stretch; width: auto; }
+    .lesson-steps.is-ready > :global(.lstep-overview) { display: none !important; }
     .lesson-steps.is-ready > :global(.lstep-text) { order: 2; max-height: none; }
     .lesson-foot { order: -1; }
     .lnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; margin: 0; padding: 10px var(--space-md) calc(10px + env(safe-area-inset-bottom)); background: rgb(10 11 15 / 0.92); backdrop-filter: blur(10px); border-top: 1px solid var(--color-border); }
@@ -369,6 +394,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     .lesson-steps.is-ready { display: block; height: auto; overflow: visible; }
     .lesson-steps.is-ready > :global([hidden]) { display: block !important; }
     .lesson-steps.is-ready > :global(*) { margin-bottom: 24px; zoom: 1 !important; }
+    .lesson-steps.is-ready > :global(.lstep-overview) { display: none !important; }
     .lesson-steps :global(.lstep-text) { box-shadow: none; }
     .lnav, .lesson-foot { display: none; }
   }
