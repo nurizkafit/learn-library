@@ -12,6 +12,7 @@ import Notes from '@/components/ui/Notes.astro';
 import ConceptArt from '@/components/art/ConceptArt.astro';
 import Callout from '@/components/ui/Callout.astro';
 import PrinciplesDemo from '@/components/motion/PrinciplesDemo';
+import PrinciplesTabs from '@/components/motion/PrinciplesTabs';
 
 <Notes>Materi 35', workshop 20', penutup 5'. Q&A terpisah. Peserta sudah punya sketsa dari sesi IA.</Notes>
 
@@ -19,17 +20,9 @@ Di sesi IA kamu sudah punya flow dan sketsa. Sesi ini membahas cara mengubah ske
 
 <ConceptArt name="vds-ingredients" title="Dari sketsa ke bahan visual" />
 
-## Mata membaca prioritas
-
-<Notes>Klik per prinsip. Kesalahan pemula: semua sama besar, jarak acak, terlalu banyak warna.</Notes>
-
-Saat melihat layar, mata tidak membaca semua elemen sama rata. Mata mencari elemen yang paling menonjol dulu. **Visual hierarchy** adalah susunan elemen yang menunjukkan urutan kepentingan. Nielsen Norman Group menyebut tiga alat utamanya: warna dan kontras, skala (ukuran), dan pengelompokan.
-
-Lihat screen menu kantin di bawah. Setiap langkah memperbaiki satu prinsip. Perubahannya kumulatif.
-
-<PrinciplesDemo client:visible title="Menu kantin, satu prinsip per langkah" />
-
 ## Lima prinsip yang paling sering dipakai
+
+<Notes>Klik per prinsip: kiri sebelum, kanan sesudah.</Notes>
 
 | Prinsip | Pertanyaan | Di menu kantin |
 | --- | --- | --- |
@@ -41,7 +34,17 @@ Lihat screen menu kantin di bawah. Setiap langkah memperbaiki satu prinsip. Peru
 
 **Proximity** berasal dari prinsip Gestalt: elemen yang berdekatan dianggap satu kelompok. Jarak bisa menggantikan garis dan kotak. Jarak yang acak membuat kelompok sulit dibaca.
 
-<ConceptArt name="vds-principles" title="Lima prinsip di menu kantin" />
+<PrinciplesTabs client:visible title="Lima prinsip: sebelum dan sesudah" />
+
+## Mata membaca prioritas
+
+<Notes>Sekarang kelima prinsip dipakai bersama. Klik per langkah. Perubahannya kumulatif.</Notes>
+
+Saat melihat layar, mata tidak membaca semua elemen sama rata. Mata mencari elemen yang paling menonjol dulu. **Visual hierarchy** adalah susunan elemen yang menunjukkan urutan kepentingan. Nielsen Norman Group menyebut tiga alat utamanya: warna dan kontras, skala (ukuran), dan pengelompokan.
+
+Lihat screen menu kantin di bawah. Kelima prinsip tadi dipakai satu per satu, dan perubahannya kumulatif.
+
+<PrinciplesDemo client:visible title="Menu kantin, satu prinsip per langkah" />
 
 ## Kesalahan umum pemula
 
