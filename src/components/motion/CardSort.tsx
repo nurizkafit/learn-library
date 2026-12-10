@@ -41,8 +41,8 @@ export default function CardSort({
   const [compare, setCompare] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   // Dengan link FigJam, latihan dikerjakan di FigJam; area ini langsung menampilkan versi toko untuk pembahasan.
-  const [shownStore, setShownStore] = useState(false);
-  useEffect(() => { if (figjam && !shownStore) { autoFill(); setShownStore(true); } }, []);
+  const [view, setView] = useState<'empty' | 'store'>('empty');
+  useEffect(() => { if (figjam) showStore(); }, []);
 
   const move = (label: string, target: string) => { setPlace((p) => ({ ...p, [label]: target })); setPicked(null); };
   const dropAt = (label: string, x: number, y: number) => {
@@ -66,6 +66,8 @@ export default function CardSort({
     setPlace(Object.fromEntries(items.map((i) => [i.label, `g${Math.min(stores.indexOf(i.store), groupCount - 1)}`])));
     setNames(names.map((n, i) => stores[i] ?? n));
   };
+  const showStore = () => { autoFill(); setCompare(false); setPicked(null); setView('store'); };
+  const showEmpty = () => { setPlace(initial()); setCompare(false); setPicked(null); setNames(names.map((_, i) => `Grup ${i + 1}`)); setView('empty'); };
 
   const card = (i: Item) => {
     const ok = compare && place[i.label] !== POOL && majority[place[i.label]] === i.store;
@@ -122,14 +124,25 @@ export default function CardSort({
               ? <><span className="mstage-count">{match}/{placed.length}</span>kartu satu grup dengan susunan toko. Beda bukan berarti salah: itu tanda mental model yang berbeda.</>
               : picked
                 ? <>Pilih grup tujuan untuk <b>{picked}</b>.</>
-                : figjam && shownStore && !placed.some((i) => majority[place[i.label]] !== i.store)
+                : figjam && view === 'store'
                 ? <>Ini <b>versi toko</b>. Bandingkan dengan hasil peserta di FigJam: di mana mereka menaruh Susu UHT dan Susu bubuk bayi?</>
+                : figjam
+                ? <>Mode kosong. Seret kartu untuk demo, atau buka FigJam untuk latihan peserta.</>
                 : <>Seret kartu ke grup (atau klik kartu lalu klik grup). Ganti nama grup sesuai pikiranmu.</>}
           </p>
         </div>
         <div className="mstage-controls">
-          <button type="button" className="cs-btn" onClick={() => { setPlace(initial()); setCompare(false); setNames(names.map((_, i) => `Grup ${i + 1}`)); }}>Reset</button>
-          <button type="button" className="cs-btn" onClick={autoFill}>{figjam ? 'Versi toko' : 'Contoh isi'}</button>
+          {figjam ? (
+            <div className="cs-seg" role="group" aria-label="Tampilan">
+              <button type="button" className={`cs-btn${view === 'empty' ? ' is-on' : ''}`} aria-pressed={view === 'empty'} onClick={showEmpty}>Kosong</button>
+              <button type="button" className={`cs-btn${view === 'store' ? ' is-on' : ''}`} aria-pressed={view === 'store'} onClick={showStore}>Versi toko</button>
+            </div>
+          ) : (
+            <>
+              <button type="button" className="cs-btn" onClick={showEmpty}>Reset</button>
+              <button type="button" className="cs-btn" onClick={autoFill}>Contoh isi</button>
+            </>
+          )}
           {figjam && <a className="cs-btn is-primary" href={figjam} target="_blank" rel="noopener">Buka FigJam latihan ↗</a>}
 {!figjam &&           <button type="button" className="cs-btn is-primary" onClick={() => setCompare((c) => !c)} disabled={!placed.length}>
             {compare ? 'Sembunyikan' : 'Bandingkan dengan versi toko'}
@@ -154,6 +167,9 @@ export default function CardSort({
         .cs-card.is-bad { border-color: var(--color-warning); }
         .cs-store { font-family: var(--font-label-md); font-size: 10px; color: var(--color-muted); }
         .cs-btn { display: inline-flex; align-items: center; text-decoration: none; font-family: var(--font-label-md); font-size: 12px; padding: 8px 12px; border-radius: var(--radius-md); border: 1px solid var(--color-border); background: var(--color-surface-overlay); color: var(--color-text); cursor: pointer; }
+        .cs-seg { display: inline-flex; padding: 3px; gap: 3px; border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+        .cs-seg .cs-btn { border-color: transparent; background: none; color: var(--color-muted); }
+        .cs-seg .cs-btn.is-on { background: var(--color-surface-overlay); border-color: var(--color-outline); color: var(--color-text); }
         .cs-btn.is-primary { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
         .cs-btn:disabled { opacity: .4; cursor: default; }
         @media (max-width: 860px) { .cs-body { grid-template-columns: 1fr; } .cs-groups { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
