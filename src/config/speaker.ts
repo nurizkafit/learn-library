@@ -9,7 +9,7 @@ export const speaker = {
   location: 'Bandung',
   photo: '/speaker/nurizka.jpg',
   website: 'https://nurizka.com',
-  lead: 'Lebih dari 7 tahun di pengembangan produk digital: menjembatani product management, project delivery, experience design, dan teknologi.',
+  lead: 'More than 7 years in digital product development, bridging product management, project delivery, experience design, and technology.',
   highlights: ['Content Manager at Australian AI Company', 'Lecturer at Telkom University'],
   focus: ['Product & Project Management', 'Experience Design', 'Digital Product Development'],
 };

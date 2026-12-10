@@ -20,16 +20,16 @@ const title = pick(course.data.title, locale);
 const first = localePath(locale, `/${course.id}/1`);
 const home = localePath(locale, `/${course.id}`);
 ---
-<BaseLayout title={`Perkenalan · ${title}`} locale={locale}>
+<BaseLayout title={`Introduction · ${title}`} locale={locale}>
   <main class="intro" data-next={first} data-home={home}>
     <a class="intro-back no-print" href={home}>← {title}</a>
     <div class="intro-in">
       <figure class="intro-photo">
-        <img src={speaker.photo} alt={`Foto ${speaker.name}`} width="900" height="900" />
+        <img src={speaker.photo} alt={`Photo of ${speaker.name}`} width="900" height="900" />
       </figure>
       <div class="intro-text">
-        <p class="label intro-k">Perkenalan · {title}</p>
-        <h1 class="intro-name"><span class="intro-hi">Halo, saya</span> {speaker.name}</h1>
+        <p class="label intro-k">Introduction · {title}</p>
+        <h1 class="intro-name"><span class="intro-hi">Hi, I am</span> {speaker.name}</h1>
         <p class="intro-role">{speaker.role} · {speaker.location}</p>
         <p class="intro-lead">{speaker.lead}</p>
         <ul class="intro-list">
@@ -37,7 +37,7 @@ const home = localePath(locale, `/${course.id}`);
         </ul>
         <p class="intro-focus">{speaker.focus.map((f) => <span>{f}</span>)}</p>
         <p class="intro-actions no-print">
-          <a class="btn btn-primary" href={first}>Mulai materi →</a>
+          <a class="btn btn-primary" href={first}>Start the course →</a>
           <a class="intro-web" href={speaker.website} target="_blank" rel="noopener">{speaker.website.replace('https://', '')} ↗</a>
         </p>
       </div>
