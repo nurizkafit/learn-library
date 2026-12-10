@@ -58,6 +58,9 @@ try {
     const merged = await PDFDocument.create();
     const page = await browser.newPage({ viewport: { width: W, height: H } });
     await page.emulateMedia({ media: 'screen', reducedMotion: 'reduce' });
+    // Tekstur grid dan noise layar penuh membuat Chromium menyimpan tiap halaman sebagai gambar raster besar.
+    // Di PDF tekstur ini dimatikan, jadi isi tetap vektor dan ukuran file sekitar 4x lebih kecil.
+    const flat = () => page.addStyleTag({ content: '.textured::before, .textured::after { display: none !important; }' });
     const snap = async () => {
       const bytes = await page.pdf({ width: `${W}px`, height: `${H}px`, printBackground: true, pageRanges: '1' });
       const doc = await PDFDocument.load(bytes);
@@ -67,12 +70,14 @@ try {
     // Halaman perkenalan pembicara di awal PDF.
     if (existsSync(join(DIST, course, 'perkenalan', 'index.html'))) {
       await page.goto(`http://localhost:${PORT}${course}/perkenalan/`, { waitUntil: 'networkidle' });
+      await flat();
       await page.waitForTimeout(1500);
       await snap();
     }
     for (let n = 1; existsSync(join(DIST, course, String(n), 'index.html')); n++) {
       await page.goto(`http://localhost:${PORT}${course}/${n}/?export=1`, { waitUntil: 'networkidle' });
       await page.waitForFunction(() => 'navigator' in window && window.__lessonExport, null, { timeout: 15000 });
+      await flat();
       await page.evaluate(() => window.__lessonExport.cover());
       await page.waitForTimeout(500);
       await snap();
@@ -88,7 +93,7 @@ try {
     }
     await page.close();
     const out = join(DIST, course, 'materi.pdf');
-    await writeFile(out, await merged.save());
+    await writeFile(out, await merged.save({ useObjectStreams: true }));
     console.log(`✓ ${out} (${merged.getPageCount()} halaman)`);
   }
 } finally {
