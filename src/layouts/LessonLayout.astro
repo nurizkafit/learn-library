@@ -92,7 +92,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   const root = lesson.querySelector<HTMLElement>('.lesson-steps')!;
   const TEXT = new Set(['P', 'H2', 'H3', 'H4', 'H5', 'UL', 'OL', 'TABLE', 'BLOCKQUOTE', 'ASIDE', 'PRE', 'HR', 'DL']);
   const isText = (el: Element) => TEXT.has(el.tagName) || el.classList.contains('ltext-block');
-  type Step = { panel: HTMLElement; visuals: HTMLElement[]; title: string };
+  type Step = { panel: HTMLElement; visuals: HTMLElement[]; title: string; auto?: boolean };
   const groups: Step[] = [];
   const newStep = (title: string) => {
     const panel = document.createElement('div');
@@ -124,13 +124,63 @@ const pad = (n: number) => String(n).padStart(2, '0');
     else st.panel.style.gridRow = '1';
     return st;
   });
-  // Langkah tanpa diagram tetap memakai layout yang sama: area kiri berisi ringkasan bab.
-  const overview = document.createElement('div');
-  overview.className = 'lstep-overview';
-  overview.innerHTML = `<p class="lov-kicker"></p><p class="lov-title"></p><p class="lov-sub">Di bab ini</p><ol class="lov-list"></ol>`;
-  overview.querySelector('.lov-kicker')!.textContent = lesson.querySelector('.lesson-head .label')?.textContent ?? '';
-  overview.querySelector('.lov-title')!.textContent = lesson.dataset.title ?? '';
-  root.append(overview);
+  // Langkah tanpa diagram: buat visual dari isi langkah (tabel → kartu, daftar → node, catatan → callout).
+  const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  const splitItem = (li: Element) => {
+    const lead = li.querySelector(':scope > strong, :scope > b');
+    const full = li.textContent?.trim() ?? '';
+    if (lead && full.startsWith(lead.textContent!.trim())) {
+      return { t: lead.textContent!.trim().replace(/[:.]$/, ''), d: full.slice(lead.textContent!.trim().length).replace(/^[\s:.,—–-]+/, '') };
+    }
+    const m = full.match(/^(.{2,48}?)[:—–]\s+(.+)$/);
+    return m ? { t: m[1], d: m[2] } : { t: full, d: '' };
+  };
+  function autoVisual(st: Step, i: number): HTMLElement | null {
+    const p = st.panel;
+    const table = p.querySelector(':scope > table');
+    const list = p.querySelector(':scope > ul, :scope > ol');
+    const aside = p.querySelector(':scope > aside, :scope > blockquote');
+    const hasProse = p.querySelectorAll(':scope > p').length > 0;
+    let body = '', kind = '';
+    if (table) {
+      kind = 'Perbandingan';
+      const heads = [...table.querySelectorAll('thead th')].map((th) => th.textContent!.trim());
+      const rows = [...table.querySelectorAll('tbody tr')];
+      body = `<div class="av-cards" style="--n:${Math.min(rows.length, rows.length > 4 ? 3 : 2)}">` + rows.map((tr, r) => {
+        const c = [...tr.children].map((td) => td.innerHTML);
+        return `<div class="av-card" style="--d:${r}"><p class="av-card-t">${c[0]}</p>` + c.slice(1).map((v, k) => `<p class="av-card-k">${esc(heads[k + 1] ?? '')}</p><p class="av-card-v">${v}</p>`).join('') + '</div>';
+      }).join('') + '</div>';
+      if (hasProse) table.classList.add('lstep-moved');
+    } else if (list) {
+      const items = [...list.children].map(splitItem);
+      const ordered = list.tagName === 'OL';
+      kind = ordered ? 'Urutan' : 'Poin kunci';
+      body = `<ol class="av-nodes${ordered ? ' is-flow' : ''}">` + items.map((it, k) => `<li style="--d:${k}"><span class="av-n">${String(k + 1).padStart(2, '0')}</span><span class="av-tx"><span class="av-t">${esc(it.t)}</span>${it.d ? `<span class="av-d">${esc(it.d)}</span>` : ''}</span></li>`).join('') + '</ol>';
+    } else {
+      const terms = [...new Set([...p.querySelectorAll(':scope > p strong, :scope > p em, :scope > aside strong')].map((e) => e.textContent!.trim()).filter((t) => t.length > 1 && t.length < 60))].slice(0, 6);
+      const first = p.querySelector(':scope > p')?.textContent?.trim() ?? '';
+      const lead = first.split(/(?<=[.!?])\s/)[0];
+      kind = 'Ide utama';
+      body = `<div class="av-idea"><p class="av-quote">${esc(lead)}</p>${terms.length ? `<div class="av-chips">${terms.map((t, k) => `<span class="av-chip" style="--d:${k}">${esc(t)}</span>`).join('')}</div>` : ''}</div>`;
+    }
+    if (aside && (table || list)) body += `<div class="av-note">${aside.innerHTML}</div>`;
+    const el = document.createElement('figure');
+    el.className = 'lstep-auto';
+    el.innerHTML = `<figcaption class="av-head"><span class="av-kicker">${esc(titles0[i])}</span><span class="av-kind">${kind}</span></figcaption><div class="av-body">${body}</div>`;
+    return el;
+  }
+  const titles0 = groups.map((s, i) => s.title || (i === 0 ? 'Pengantar' : `Langkah ${i + 1}`));
+  steps.forEach((st, i) => {
+    if (st.visuals.length || st.panel.querySelector('.ltext-block')) return;
+    const v = autoVisual(st, i);
+    if (!v) return;
+    v.dataset.step = String(i);
+    v.classList.add('lstep-visual');
+    v.style.gridRow = '1';
+    st.panel.after(v);
+    st.visuals.push(v);
+    st.auto = true;
+  });
   root.classList.add('is-ready');
   const bar = reader.querySelector<HTMLElement>('.progress-bar')!;
   const stepper = lesson.querySelector<HTMLOListElement>('.lstepper')!;
@@ -144,14 +194,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
     const panel = s.panel;
     const meta = document.createElement('div');
     meta.className = 'lstep-meta';
-    meta.innerHTML = `<span>Langkah ${pad(i + 1)} / ${pad(steps.length)}</span><span class="lstep-badge">${s.visuals.length ? 'Visual' : s.panel.querySelector('.ltext-block') ? 'Sumber' : 'Konsep'}</span>`;
+    meta.innerHTML = `<span>Langkah ${pad(i + 1)} / ${pad(steps.length)}</span><span class="lstep-badge">${s.auto ? 'Konsep' : s.visuals.length ? 'Visual' : s.panel.querySelector('.ltext-block') ? 'Sumber' : 'Konsep'}</span>`;
     panel.prepend(meta);
     if (i === 0 && !panel.querySelector('h2')) {
       const h = document.createElement('h2');
       h.textContent = titles[0];
       meta.after(h);
     }
-    if (s.visuals.length) {
+    if (s.visuals.length && !s.auto) {
       const sub = document.createElement('div');
       sub.className = 'lstep-sub';
       sub.setAttribute('aria-live', 'polite');
@@ -162,15 +212,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
     li.querySelector('.llabel')!.textContent = titles[i];
     li.querySelector('button')!.addEventListener('click', () => show(i));
     stepper.append(li);
-  });
-
-  const ovList = overview.querySelector('.lov-list')!;
-  titles.forEach((t, i) => {
-    const li = document.createElement('li');
-    li.innerHTML = `<button type="button"><span class="lov-num">${pad(i + 1)}</span><span></span></button>`;
-    li.querySelector('span:last-child')!.textContent = t;
-    li.querySelector('button')!.addEventListener('click', () => show(i));
-    ovList.append(li);
   });
 
   let cur = 0;
@@ -211,8 +252,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
   function show(i: number, push = true) {
     cur = Math.max(0, Math.min(steps.length - 1, i));
     steps.forEach((s, j) => [s.panel, ...s.visuals].forEach((el) => el.toggleAttribute('hidden', j !== cur)));
-    overview.toggleAttribute('hidden', steps[cur].visuals.length > 0);
-    [...ovList.children].forEach((li, j) => { li.className = j < cur ? 'is-done' : j === cur ? 'is-active' : ''; });
     [...stepper.children].forEach((li, j) => {
       li.className = j < cur ? 'is-done' : j === cur ? 'is-active' : '';
       li.querySelector('button')!.setAttribute('aria-current', j === cur ? 'step' : 'false');
@@ -319,18 +358,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .lesson-steps.is-ready > :global(.lstep-visual .mstage-panel), .lesson-steps.is-ready > :global(.lstep-visual .mstage-stepper) { display: none; }
   .lesson-steps.is-ready > :global(.lstep-text) { grid-column: 2; }
   .lesson-steps.is-ready > :global(.lstep-text) { align-self: stretch; }
-  .lesson-steps.is-ready > :global(.lstep-overview:not([hidden])) { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; justify-content: center; padding: var(--space-2xl); border: 1.5px dashed var(--color-border); border-radius: 14px; min-height: 0; overflow: hidden; }
-  .lesson-steps :global(.lov-kicker) { margin: 0 0 8px; font-family: var(--font-label-md); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-secondary); }
-  .lesson-steps :global(.lov-title) { margin: 0 0 var(--space-xl); font-family: var(--font-heading); font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; }
-  .lesson-steps :global(.lov-sub) { margin: 0 0 var(--space-sm); font-family: var(--font-label-md); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-muted); }
-  .lesson-steps :global(.lov-list) { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; max-width: 560px; }
-  .lesson-steps :global(.lov-list li) { margin: 0; }
-  .lesson-steps :global(.lov-list button) { display: flex; gap: 14px; align-items: baseline; width: 100%; padding: 8px 12px; border: 0; border-left: 2px solid var(--color-border); background: none; color: var(--color-muted); font: inherit; text-align: left; cursor: pointer; }
-  .lesson-steps :global(.lov-list button:hover) { color: var(--color-text); }
-  .lesson-steps :global(.lov-num) { font-family: var(--font-label-md); font-size: 12px; color: var(--color-muted); }
-  .lesson-steps :global(.lov-list li.is-done button) { border-left-color: var(--color-primary); }
-  .lesson-steps :global(.lov-list li.is-active button) { border-left-color: var(--color-secondary); color: var(--color-text); font-weight: 600; background: rgb(139 124 255 / 0.08); }
-  .lesson-steps :global(.lov-list li.is-active .lov-num) { color: var(--color-secondary); }
   .lesson-steps :global(.lstep-text) {
     min-height: 0; max-height: 100%; overflow-y: auto; display: flex; flex-direction: column;
     padding: var(--space-lg); border: 1.5px solid var(--color-outline); border-radius: 14px;
@@ -372,6 +399,40 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .lstepper :global(li.is-active .lnum) { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); box-shadow: 0 0 0 4px rgb(139 124 255 / 0.2); }
   .lstepper :global(li.is-active .llabel) { color: var(--color-text); font-weight: 600; }
 
+
+  /* ---------- Visual otomatis untuk langkah konsep ---------- */
+  .lesson-steps :global(.lstep-moved) { display: none !important; }
+  .lesson-steps.is-ready > :global(.lstep-auto:not([hidden])) { margin: 0; display: flex !important; flex-direction: column; align-self: stretch !important; background: var(--color-surface-raised); border: 1.5px solid var(--color-outline); border-radius: 14px; box-shadow: 3px 4px 0 rgb(0 0 0 / 0.55); overflow: hidden; min-height: 0; }
+  .lesson-steps :global(.av-head) { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); padding: 14px var(--space-lg); border-bottom: 1px solid var(--color-border); font-family: var(--font-label-md); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .lesson-steps :global(.av-kicker) { color: var(--color-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lesson-steps :global(.av-kind) { color: var(--color-muted); padding: 3px 10px; border: 1px solid var(--color-border); border-radius: 999px; flex: none; }
+  .lesson-steps :global(.av-body) { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: var(--space-lg); padding: var(--space-xl); overflow: auto; background-image: linear-gradient(var(--color-border) 1px, transparent 1px), linear-gradient(90deg, var(--color-border) 1px, transparent 1px); background-size: 32px 32px; background-position: -1px -1px; background-color: color-mix(in srgb, var(--color-bg) 55%, transparent); }
+  @keyframes av-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .lesson-steps :global(.lstep-auto:not([hidden]) [style*='--d']) { animation: av-in 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--d) * 70ms); }
+  @media (prefers-reduced-motion: reduce) { .lesson-steps :global(.lstep-auto [style*='--d']) { animation: none; } }
+  .lesson-steps :global(.av-cards) { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 12px; }
+  .lesson-steps :global(.av-card) { padding: 14px 16px; background: var(--color-surface-raised); border: 1.5px solid var(--color-outline); border-radius: 10px; box-shadow: 2px 3px 0 rgb(0 0 0 / 0.5); }
+  .lesson-steps :global(.av-card:nth-child(3n+1)) { border-top: 3px solid var(--color-primary); }
+  .lesson-steps :global(.av-card:nth-child(3n+2)) { border-top: 3px solid var(--color-secondary); }
+  .lesson-steps :global(.av-card:nth-child(3n)) { border-top: 3px solid var(--color-tertiary, #ff6bcb); }
+  .lesson-steps :global(.av-card p) { margin: 0; }
+  .lesson-steps :global(.av-card-t) { font-family: var(--font-heading); font-weight: 600; font-size: 1.05rem; margin-bottom: 8px !important; }
+  .lesson-steps :global(.av-card-k) { font-family: var(--font-label-md); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-muted); margin-top: 6px !important; }
+  .lesson-steps :global(.av-card-v) { font-size: 13.5px; line-height: 1.4; }
+  .lesson-steps :global(.av-nodes) { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: 12px; width: 100%; max-width: 560px; position: relative; }
+  .lesson-steps :global(.av-nodes li) { position: relative; display: flex; gap: 14px; align-items: center; margin: 0; padding: 12px 16px; background: var(--color-surface-raised); border: 1.5px solid var(--color-outline); border-radius: 10px; box-shadow: 2px 3px 0 rgb(0 0 0 / 0.5); }
+  .lesson-steps :global(.av-nodes.is-flow li:not(:last-child)::after) { content: ''; position: absolute; left: 31px; bottom: -14px; width: 2px; height: 14px; background: var(--color-primary); }
+  .lesson-steps :global(.av-n) { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 999px; border: 1.5px solid var(--color-primary); color: var(--color-primary); font-family: var(--font-label-md); font-size: 12px; }
+  .lesson-steps :global(.av-tx) { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .lesson-steps :global(.av-t) { font-weight: 600; line-height: 1.3; }
+  .lesson-steps :global(.av-d) { font-size: 13px; color: var(--color-muted); line-height: 1.4; }
+  .lesson-steps :global(.av-idea) { display: flex; flex-direction: column; gap: var(--space-xl); }
+  .lesson-steps :global(.av-quote) { margin: 0; font-family: var(--font-heading); font-size: clamp(1.4rem, 2.2vw, 2rem); line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; padding-left: 18px; border-left: 4px solid; border-image: var(--gradient-brand) 1; }
+  .lesson-steps :global(.av-chips) { display: flex; flex-wrap: wrap; gap: 10px; }
+  .lesson-steps :global(.av-chip) { padding: 8px 14px; border: 1.5px solid var(--color-outline); border-radius: 999px; background: var(--color-surface-raised); font-family: var(--font-label-md); font-size: 13px; box-shadow: 2px 3px 0 rgb(0 0 0 / 0.5); }
+  .lesson-steps :global(.av-note) { padding: 12px 16px; border: 1.5px dashed var(--color-secondary); border-radius: 10px; font-size: 13.5px; line-height: 1.5; background: color-mix(in srgb, var(--color-secondary) 8%, transparent); }
+  .lesson-steps :global(.av-note > *) { margin: 0; }
+
   .scrim { position: fixed; inset: 0; z-index: 35; background: rgb(0 0 0 / 0.5); }
 
   /* Mobile: visual di atas, teks di bawah; halaman boleh scroll di dalam satu langkah; Back/Next di bar bawah */
@@ -383,7 +444,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
     .lesson-steps.is-ready > :global(*) { min-width: 0; max-width: 100%; }
     .lesson-steps.is-ready { display: flex; flex-direction: column; height: auto; overflow: visible; }
     .lesson-steps.is-ready > :global(.lstep-visual:not([hidden])) { overflow-x: auto; align-self: stretch; }
-    .lesson-steps.is-ready > :global(.lstep-overview) { display: none !important; }
     .lesson-steps.is-ready > :global(.lstep-text) { order: 2; max-height: none; }
     .lesson-foot { order: -1; }
     .lnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; margin: 0; padding: 10px var(--space-md) calc(10px + env(safe-area-inset-bottom)); background: rgb(10 11 15 / 0.92); backdrop-filter: blur(10px); border-top: 1px solid var(--color-border); }
@@ -394,8 +454,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
     .lesson-steps.is-ready { display: block; height: auto; overflow: visible; }
     .lesson-steps.is-ready > :global([hidden]) { display: block !important; }
     .lesson-steps.is-ready > :global(*) { margin-bottom: 24px; zoom: 1 !important; }
-    .lesson-steps.is-ready > :global(.lstep-overview) { display: none !important; }
     .lesson-steps :global(.lstep-text) { box-shadow: none; }
     .lnav, .lesson-foot { display: none; }
+    .lesson-steps :global(.lstep-auto) { display: none !important; }
+    .lesson-steps :global(.lstep-moved) { display: revert !important; }
   }
 </style>
