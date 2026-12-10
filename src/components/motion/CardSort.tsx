@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { LayoutGroup, motion, useReducedMotion } from 'motion/react';
 import './motion.css';
 
@@ -30,7 +30,8 @@ export default function CardSort({
   items = DEFAULT_ITEMS,
   groups: groupCount = 5,
   title = 'Card sorting mini',
-}: { items?: Item[]; groups?: number; title?: string }) {
+  figjam,
+}: { items?: Item[]; groups?: number; title?: string; figjam?: string }) {
   const reduce = useReducedMotion();
   const spring = reduce ? { duration: 0 } : { type: 'spring' as const, stiffness: 420, damping: 34 };
   const initial = () => Object.fromEntries(items.map((i) => [i.label, POOL])) as Record<string, string>;
@@ -39,6 +40,9 @@ export default function CardSort({
   const [picked, setPicked] = useState<string | null>(null);
   const [compare, setCompare] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  // Dengan link FigJam, latihan dikerjakan di FigJam; area ini langsung menampilkan versi toko untuk pembahasan.
+  const [shownStore, setShownStore] = useState(false);
+  useEffect(() => { if (figjam && !shownStore) { autoFill(); setShownStore(true); } }, []);
 
   const move = (label: string, target: string) => { setPlace((p) => ({ ...p, [label]: target })); setPicked(null); };
   const dropAt = (label: string, x: number, y: number) => {
@@ -118,15 +122,18 @@ export default function CardSort({
               ? <><span className="mstage-count">{match}/{placed.length}</span>kartu satu grup dengan susunan toko. Beda bukan berarti salah: itu tanda mental model yang berbeda.</>
               : picked
                 ? <>Pilih grup tujuan untuk <b>{picked}</b>.</>
+                : figjam && shownStore && !placed.some((i) => majority[place[i.label]] !== i.store)
+                ? <>Ini <b>versi toko</b>. Bandingkan dengan hasil peserta di FigJam: di mana mereka menaruh Susu UHT dan Susu bubuk bayi?</>
                 : <>Seret kartu ke grup (atau klik kartu lalu klik grup). Ganti nama grup sesuai pikiranmu.</>}
           </p>
         </div>
         <div className="mstage-controls">
           <button type="button" className="cs-btn" onClick={() => { setPlace(initial()); setCompare(false); setNames(names.map((_, i) => `Grup ${i + 1}`)); }}>Reset</button>
-          <button type="button" className="cs-btn" onClick={autoFill}>Contoh isi</button>
-          <button type="button" className="cs-btn is-primary" onClick={() => setCompare((c) => !c)} disabled={!placed.length}>
+          <button type="button" className="cs-btn" onClick={autoFill}>{figjam ? 'Versi toko' : 'Contoh isi'}</button>
+          {figjam && <a className="cs-btn is-primary" href={figjam} target="_blank" rel="noopener">Buka FigJam latihan ↗</a>}
+{!figjam &&           <button type="button" className="cs-btn is-primary" onClick={() => setCompare((c) => !c)} disabled={!placed.length}>
             {compare ? 'Sembunyikan' : 'Bandingkan dengan versi toko'}
-          </button>
+          </button>}
         </div>
       </div>
       <style>{`
@@ -146,7 +153,7 @@ export default function CardSort({
         .cs-card.is-ok { border-color: var(--color-success); }
         .cs-card.is-bad { border-color: var(--color-warning); }
         .cs-store { font-family: var(--font-label-md); font-size: 10px; color: var(--color-muted); }
-        .cs-btn { font-family: var(--font-label-md); font-size: 12px; padding: 8px 12px; border-radius: var(--radius-md); border: 1px solid var(--color-border); background: var(--color-surface-overlay); color: var(--color-text); cursor: pointer; }
+        .cs-btn { display: inline-flex; align-items: center; text-decoration: none; font-family: var(--font-label-md); font-size: 12px; padding: 8px 12px; border-radius: var(--radius-md); border: 1px solid var(--color-border); background: var(--color-surface-overlay); color: var(--color-text); cursor: pointer; }
         .cs-btn.is-primary { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
         .cs-btn:disabled { opacity: .4; cursor: default; }
         @media (max-width: 860px) { .cs-body { grid-template-columns: 1fr; } .cs-groups { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
