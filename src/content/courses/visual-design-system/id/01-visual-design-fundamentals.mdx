@@ -1,0 +1,46 @@
+---
+title: Visual design fundamentals
+order: 1
+summary: Mata membaca prioritas dari ukuran, kontras, posisi, dan jarak.
+---
+import ConceptArt from '@/components/art/ConceptArt.astro';
+import Callout from '@/components/ui/Callout.astro';
+import PrinciplesDemo from '@/components/motion/PrinciplesDemo';
+
+Di sesi IA kamu sudah punya flow dan sketsa. Sesi ini membahas cara mengubah sketsa itu menjadi tampilan yang jelas dan punya karakter. Kita tidak membuat design system dari nol. Kita menyiapkan **bahan**: arah visual, font, warna, spacing, dan lainnya, lalu memasukkannya ke template stylesheet.
+
+<ConceptArt name="vds-ingredients" title="Dari sketsa ke bahan visual" />
+
+## Mata membaca prioritas
+
+Saat melihat layar, mata tidak membaca semua elemen sama rata. Mata mencari elemen yang paling menonjol dulu. **Visual hierarchy** adalah susunan elemen yang menunjukkan urutan kepentingan. Nielsen Norman Group menyebut tiga alat utamanya: warna dan kontras, skala (ukuran), dan pengelompokan.
+
+Lihat screen menu kantin di bawah. Setiap langkah memperbaiki satu prinsip. Perubahannya kumulatif.
+
+<PrinciplesDemo client:visible title="Menu kantin, satu prinsip per langkah" />
+
+## Lima prinsip yang paling sering dipakai
+
+| Prinsip | Pertanyaan | Di menu kantin |
+| --- | --- | --- |
+| **Hierarchy** | Apa yang dibaca pertama? | Nama stand dan nama menu lebih besar |
+| **Contrast** | Apa yang paling penting untuk ditekan? | Satu warna aksen hanya untuk tombol Pesan |
+| **Alignment** | Apakah ada garis yang diikuti? | Semua elemen rata kiri pada satu garis |
+| **Proximity** | Apa yang termasuk satu kelompok? | Info satu menu rapat, jarak antar menu lebih besar |
+| **Consistency** | Apakah elemen yang sama terlihat sama? | Tombol, radius, dan format harga seragam |
+
+**Proximity** berasal dari prinsip Gestalt: elemen yang berdekatan dianggap satu kelompok. Jarak bisa menggantikan garis dan kotak. Jarak yang acak membuat kelompok sulit dibaca.
+
+<ConceptArt name="vds-principles" title="Lima prinsip di menu kantin" />
+
+## Kesalahan umum pemula
+
+- **Semua sama besar.** Tidak ada titik mulai membaca.
+- **Jarak acak.** 7px di sini, 13px di sana. Kelompok jadi kabur.
+- **Terlalu banyak warna.** Setiap tombol berwarna lain, jadi tidak ada yang terasa penting.
+- **Format tidak konsisten.** "Rp 15.000", "13rb", dan "Rp8000" di satu layar.
+- **Rata tengah semua.** Mata harus mencari awal setiap baris.
+
+<Callout type="tip">Tes cepat: sipitkan mata saat melihat layar kamu. Elemen yang masih terlihat adalah elemen yang paling menonjol. Apakah itu memang yang paling penting?</Callout>
+
+<ConceptArt name="vds-mistakes" title="Lima kesalahan dalam satu kartu" />

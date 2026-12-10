@@ -1,0 +1,46 @@
+---
+title: Workshop
+order: 7
+summary: Keyword, moodboard, apply ke template stylesheet, lalu satu screen dari sketsa sesi IA.
+---
+import ConceptArt from '@/components/art/ConceptArt.astro';
+import Callout from '@/components/ui/Callout.astro';
+import WorkshopTimer from '@/components/motion/WorkshopTimer';
+import { workshopPhases } from '../data';
+
+## Brief
+
+Lanjutkan **app pesan makanan kantin kampus** dari sesi IA. Hasil akhir workshop:
+
+1. **Template stylesheet yang sudah terisi** dari moodboard kamu.
+2. **Satu screen** dari sketsa wireframe sesi IA, yang disusun dengan komponen dan style dari stylesheet itu.
+
+<WorkshopTimer client:visible title="Workshop visual design" phases={workshopPhases} />
+
+## Isi template stylesheet
+
+Kamu tidak membuat variable baru. Kamu hanya **mengganti nilai**. Komponen preview berubah sendiri, jadi kamu langsung melihat akibat keputusanmu.
+
+| Bagian | Yang kamu ganti |
+| --- | --- |
+| Brief & moodboard | 3 brand keyword, frame untuk 6–9 referensi |
+| Primitive color | brand 100/500/700, neutral 50/200/500/900, success, warning, danger |
+| Semantic color | bg, surface, text-primary, text-secondary, border, action-primary |
+| Typography | Font heading, font body, 5 ukuran (heading, subheading, body, label, caption) |
+| Spacing | 4, 8, 16, 24, 32 |
+| Radius | sm, md, full |
+| Komponen | Button, input, kartu menu, badge status pesanan (sudah terhubung) |
+
+<ConceptArt name="vds-stylesheet" title="Template stylesheet workshop" />
+
+## Checklist sebelum review
+
+- [ ] Setiap warna dan font bisa dijelaskan dengan salah satu keyword.
+- [ ] Teks memenuhi contrast **4.5:1**, komponen **3:1**.
+- [ ] Font punya lisensi yang jelas (misalnya OFL).
+- [ ] Jumlah warna terbatas: 1 brand, neutral, dan status.
+- [ ] Screen memakai komponen dari stylesheet, bukan elemen baru.
+
+<Callout type="tip">Kalau waktu screen tidak cukup, selesaikan setelah sesi. Yang penting stylesheet sudah terisi dan bisa dijelaskan.</Callout>
+
+<ConceptArt name="vds-checklist" title="Checklist pada satu screen" />

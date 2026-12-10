@@ -4,7 +4,7 @@
  * Untuk sementara hanya menampilkan slide berurutan, tanpa navigasi.
  */
 import '@/styles/global.css';
-interface Props { title: string; locale: string }
+interface Props { title: string; locale: string; kicker?: string }
 const { title, locale } = Astro.props;
 ---
 <!doctype html>

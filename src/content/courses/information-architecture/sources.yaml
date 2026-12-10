@@ -1,7 +1,60 @@
-# Sumber materi. Wajib minimal satu. Tampil di akhir halaman terakhir.
+# Sumber materi. Semua tautan sudah dibuka dan diperiksa.
 items:
-  - title: "TODO: judul sumber"
-    author: "TODO: penulis"
-    # year: 2024
-    # url: https://...
-    type: other        # book | article | video | tool | guideline | other
+  - title: "Information Architecture, 4th Edition"
+    author: Louis Rosenfeld, Peter Morville, Jorge Arango
+    year: 2015
+    url: https://www.oreilly.com/library/view/information-architecture-4th/9781491913529/
+    type: book
+    note: Empat sistem IA (organization, labeling, navigation, search).
+  - title: "The Difference Between Information Architecture (IA) and Navigation"
+    author: Jen Cardello, Nielsen Norman Group
+    year: 2014
+    url: https://www.nngroup.com/articles/ia-vs-navigation/
+    type: article
+    note: Definisi IA dan perbedaannya dengan navigation.
+  - title: "Mental Models and User Experience Design"
+    author: Megan Chan, Nielsen Norman Group
+    year: 2024
+    url: https://www.nngroup.com/articles/mental-models/
+    type: article
+    note: Definisi mental model.
+  - title: "Card Sorting: Uncover Users' Mental Models for Better Information Architecture"
+    author: Samhita Tankala, Katie Sherwin, Nielsen Norman Group
+    year: 2024
+    url: https://www.nngroup.com/articles/card-sorting-definition/
+    type: article
+    note: Open dan closed card sorting.
+  - title: "User Journeys vs. User Flows"
+    author: Kate Kaplan, Nielsen Norman Group
+    year: 2023
+    url: https://www.nngroup.com/articles/user-journeys-vs-user-flows/
+    type: article
+    note: Perbedaan journey dan flow, serta diagram yang cocok untuk masing-masing.
+  - title: "Journey Mapping 101"
+    author: Huei-Hsin Wang, Sarah Gibbons, Nielsen Norman Group
+    year: 2026
+    url: https://www.nngroup.com/articles/journey-mapping-101/
+    type: article
+    note: Definisi dan elemen journey map.
+  - title: "Wireflows 101"
+    author: Megan Brown, Nielsen Norman Group
+    year: 2025
+    url: https://www.nngroup.com/videos/wireflows-101/
+    type: video
+    note: Wireflow = wireframe + flowchart.
+  - title: "Business Process Model and Notation (BPMN) 2.0"
+    author: Object Management Group
+    year: 2010
+    url: https://www.omg.org/spec/BPMN/2.0/About-BPMN/
+    type: guideline
+    note: Spesifikasi notasi BPMN.
+  - title: "What is a swimlane diagram?"
+    author: Figma Resource Library
+    url: https://www.figma.com/resource-library/what-is-a-swimlane-diagram/
+    type: article
+    note: Swimlane menunjukkan siapa melakukan apa.
+  - title: "Flowchart symbols"
+    author: Figma Resource Library
+    url: https://www.figma.com/resource-library/flowchart-symbols/
+    type: article
+    note: Arti simbol terminal, proses, decision, input/output, dan panah.

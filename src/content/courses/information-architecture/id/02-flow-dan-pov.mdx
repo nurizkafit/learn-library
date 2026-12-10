@@ -1,0 +1,62 @@
+---
+title: Flow dan POV
+order: 2
+summary: Satu proses bisa digambar dengan banyak diagram. Tentukan dulu POV-nya, lalu pilih diagram.
+---
+import Callout from '@/components/ui/Callout.astro';
+import ConceptArt from '@/components/art/ConceptArt.astro';
+import MorphDiagram from '@/components/motion/MorphDiagram';
+import { orderLabels, orderViews } from '../data';
+
+Di bab sebelumnya kita sudah menyusun informasi. Sekarang pertanyaannya berubah: **siapa yang memakai informasi itu, dan alur ini dilihat dari POV siapa?** User, sistem, bisnis, atau tim operasional? POV menentukan diagram yang paling berguna.
+
+<ConceptArt name="ia-pov" title="Satu proses, banyak POV" />
+
+## Kenapa flow
+
+Site map menunjukkan **apa** yang ada. Flow menunjukkan **bagaimana** user bergerak untuk menyelesaikan tugas. Keduanya saling melengkapi: site map tanpa flow tidak tahu urutan, flow tanpa site map tidak tahu letak.
+
+<ConceptArt name="ia-map-vs-flow" title="Site map dan flow" />
+
+## Journey vs flow
+
+Nielsen Norman Group membedakan dua hal yang sering tertukar:
+
+- **User journey**: luas dan holistik. Mencakup banyak channel dan waktu yang panjang (hari sampai bulan), termasuk pikiran dan emosi user. Biasanya digambar sebagai journey map.
+- **User flow**: sempit dan detail. Satu tugas di satu produk, berisi aksi user dan respons sistem. Biasanya digambar sebagai wireflow, flowchart, atau task diagram.
+
+
+<ConceptArt name="ia-journey-vs-flow" title="Journey vs flow" />
+
+## Satu flow, banyak cara menggambar
+
+Jangan terpaku pada satu jenis diagram. Di bawah ini **proses pesanan app minimarket yang sama** digambar dengan enam cara. Perhatikan bahwa node-nya sama. Yang berubah hanya bentuk, posisi, dan informasi tambahan sesuai POV.
+
+<MorphDiagram client:visible title="Proses pesanan, lihat sebagai…" height={460} labels={orderLabels} views={orderViews} />
+
+| Diagram | POV | Pakai saat |
+| --- | --- | --- |
+| **Task flow** | User, satu jalur | Menyepakati langkah inti sebelum detail |
+| **User flow / flowchart** | User + keputusan | Merancang layar, keputusan, dan edge case |
+| **Swimlane** | Banyak aktor | Membagi tanggung jawab: pembeli, app, toko, kurir |
+| **BPMN** | Bisnis / operasional | Bicara dengan tim bisnis memakai notasi standar |
+| **Journey map** | Emosi user | Mencari titik frustrasi dan peluang perbaikan |
+| **Wireflow** | User + layar | Menjelaskan perpindahan layar ke desainer dan developer |
+
+### Catatan singkat per diagram
+
+**Swimlane** adalah flowchart yang menunjukkan *siapa melakukan apa* di setiap langkah. Setiap lane mewakili satu peran, orang, atau departemen.
+
+**BPMN** (Business Process Model and Notation) adalah notasi standar dari Object Management Group. Versi 2.0 terbit Desember 2010. Elemen dasarnya: event (lingkaran: mulai/selesai), task (persegi bersudut bulat), gateway (belah ketupat: percabangan), dan lane. Di sesi ini cukup kenal bentuknya.
+
+**Journey map** memvisualisasikan proses yang dilalui seseorang untuk mencapai tujuan. Elemen umumnya: aktor, skenario dan ekspektasi, fase, aksi/pikiran/emosi, dan peluang.
+
+**Wireflow** menggabungkan wireframe dan flowchart. Cocok saat setiap langkah memang berpindah layar.
+
+<Callout type="tip">Pilih diagram dengan satu pertanyaan: "Siapa yang akan membaca diagram ini, dan apa yang mereka perlu putuskan?" Developer butuh flowchart atau swimlane. Tim bisnis butuh BPMN. Stakeholder produk sering lebih cepat paham journey map.</Callout>
+
+## Ringkasan
+
+- Flow = bagaimana user bergerak. Site map = apa yang ada.
+- Journey luas (banyak channel, emosi). Flow sempit (satu tugas, satu produk).
+- Tentukan POV dulu, baru pilih diagram. Di sesi ini kita fokus ke yang paling sederhana dan paling sering dipakai: **flowchart**.

@@ -3,44 +3,101 @@ title: Visual Design & Design System
 ---
 import Slide from '@/components/slides/Slide.astro';
 import Notes from '@/components/slides/Notes.astro';
+import PrinciplesDemo from '@/components/motion/PrinciplesDemo';
+import KeywordStyle from '@/components/motion/KeywordStyle';
+import TypeScale from '@/components/motion/TypeScale';
+import ContrastLab from '@/components/motion/ContrastLab';
+import TokenMorph from '@/components/motion/TokenMorph';
+import TokenCascade from '@/components/motion/TokenCascade';
 import FlowSequence from '@/components/motion/FlowSequence';
+import WorkshopTimer from '@/components/motion/WorkshopTimer';
+import { menuPreview, otherIngredients, mcpFlow, workshopPhases } from '../data';
 
 <Slide layout="title">
   # Visual Design & Design System
-  Nama pembicara
-  <Notes>Catatan pembicara untuk slide pembuka.</Notes>
+  Dari sketsa ke stylesheet
+  <Notes>Materi 35', workshop 20', penutup 5'. Q&A terpisah. Peserta sudah punya sketsa dari sesi IA.</Notes>
 </Slide>
 
 <Slide>
-  ## Agenda
-  - Poin 1
-  - Poin 2
+  ## Kita tidak membuat design system dari nol.
+  ### Kita menyiapkan **bahan**, lalu mengisinya ke template stylesheet.
+</Slide>
+
+<Slide layout="section">
+  ## 1. Fundamentals
 </Slide>
 
 <Slide>
-  ## Alur per klik
-  <FlowSequence client:load height={300}
-    nodes={[
-      { id: 'a', label: 'Beranda', x: 0, y: 0 },
-      { id: 'b', label: 'Cari', x: 220, y: 0 },
-      { id: 'c', label: 'Hasil', x: 440, y: 0 },
-    ]}
-    edges={[{ from: 'a', to: 'b' }, { from: 'b', to: 'c' }]}
-    steps={[
-      { show: ['a'], active: ['a'], caption: 'Mulai dari beranda.' },
-      { show: ['b'], active: ['b'], flow: ['a', 'b'], caption: 'Buka pencarian.' },
-      { show: ['c'], active: ['c'], flow: ['b', 'c'], caption: 'Hasil tampil.' },
-    ]}
-  />
-  <Notes>Tekan panah kanan untuk memajukan animasi. Setelah langkah terakhir, panah kanan pindah ke slide berikutnya.</Notes>
+  ## Mata membaca prioritas
+  <PrinciplesDemo client:load height={470} />
+  <Notes>Klik per prinsip. Kesalahan pemula: semua sama besar, jarak acak, terlalu banyak warna.</Notes>
 </Slide>
 
-<Slide autoAnimate>
-  ## Auto-animate
-  <div data-id="box" style="width: 160px; height: 90px; background: var(--color-primary); border-radius: 6px;"></div>
+<Slide layout="section">
+  ## 2. Arah visual
+  Keyword → moodboard → style tile
 </Slide>
 
-<Slide autoAnimate>
-  ## Auto-animate
-  <div data-id="box" style="width: 480px; height: 90px; background: var(--color-secondary); border-radius: 24px; margin-left: 200px;"></div>
+<Slide>
+  ## 3 brand keyword
+  <KeywordStyle client:load />
+  <Notes>Contoh kantin: cepat, ramah, murah. Ganti keyword bersama peserta. Moodboard 6-9 referensi, dari luar app sejenis.</Notes>
+</Slide>
+
+<Slide layout="section">
+  ## 3. Typography
+</Slide>
+
+<Slide>
+  ## Type scale = base × rasio<sup>n</sup>
+  <TypeScale client:load />
+  <Notes>Kriteria font: readability, dukungan bahasa, weight, lisensi (OFL), cocok dengan keyword.</Notes>
+</Slide>
+
+<Slide layout="section">
+  ## 4. Color
+  Palet dari moodboard, peran dari semantic
+</Slide>
+
+<Slide>
+  ## Contrast: tombol “Pesan”
+  <ContrastLab client:load />
+  <Notes>Teks 4.5:1, teks besar 3:1, komponen 3:1 (WCAG 2.2 SC 1.4.3 dan 1.4.11).</Notes>
+</Slide>
+
+<Slide>
+  ## 5. Bahan lain
+  <TokenMorph client:load height={420} preview={menuPreview} steps={otherIngredients} />
+  <Notes>Spacing kelipatan 4/8, radius, elevation, ikon, imagery, motion, voice & tone.</Notes>
+</Slide>
+
+<Slide>
+  ## 6. Token: keputusan yang diberi nama
+  <TokenCascade client:load height={450} />
+  <Notes>Primitive → semantic → komponen. Hanya konsep, tidak sampai kode. Di Figma: variables, collection, mode.</Notes>
+</Slide>
+
+<Slide layout="section">
+  ## 7. Workshop
+  Stylesheet terisi + satu screen dari sketsa IA
+</Slide>
+
+<Slide>
+  ## Timer
+  <WorkshopTimer client:load phases={workshopPhases} />
+  <Notes>Peserta hanya mengganti nilai variable. Tidak membuat variable baru.</Notes>
+</Slide>
+
+<Slide>
+  ## 8. Lebih cepat dengan Figma MCP
+  <FlowSequence client:load height={380} nodes={mcpFlow.nodes} edges={mcpFlow.edges} steps={mcpFlow.steps} />
+  <Notes>Demo prompt ada di halaman web bagian 8. Menulis ke canvas butuh plan Professional/Education/Organization/Enterprise. Hasil AI tetap dicek dengan checklist.</Notes>
+</Slide>
+
+<Slide>
+  ## Langkah berikutnya
+  - Auto Layout
+  - Variables: collection dan mode sendiri
+  - Variant dan state komponen
 </Slide>

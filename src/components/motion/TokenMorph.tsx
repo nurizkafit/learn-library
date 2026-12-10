@@ -12,7 +12,8 @@ import { useStepper, type StepMode } from './useStepper';
  *   { caption: 'Pakai token', tokens: { radius: '10px', padding: '20px', primary: '#8B7CFF', font: 'var(--font-heading)' } },
  * ]} />
  */
-type Tokens = { radius: string; padding: string; primary: string; surface?: string; font?: string; gap?: string };
+type Tokens = { radius: string; padding: string; primary: string; surface?: string; font?: string; gap?: string; shadow?: string; label?: string; icon?: string };
+type Preview = { title: string; desc: string; action: string; dark?: boolean };
 type MorphStep = { caption?: string; tokens: Tokens };
 
 export default function TokenMorph({
@@ -20,7 +21,9 @@ export default function TokenMorph({
   title,
   height = 340,
   mode,
+  preview = { title: 'Judul kartu', desc: 'Deskripsi singkat komponen.', action: 'Aksi utama' },
 }: {
+  preview?: Preview;
   steps: MorphStep[];
   title?: string;
   height?: number;
@@ -39,13 +42,14 @@ export default function TokenMorph({
           <motion.div
             className="tmorph-card"
             initial={false}
-            animate={{ borderRadius: cur.radius, padding: cur.padding, backgroundColor: cur.surface ?? 'var(--color-surface-overlay)', gap: cur.gap ?? '12px' }}
+            animate={{ borderRadius: cur.radius, padding: cur.padding, backgroundColor: cur.surface ?? 'var(--color-surface-overlay)', gap: cur.gap ?? '12px', boxShadow: cur.shadow ?? '0 0 0 0 rgb(0 0 0 / 0)' }}
+            style={{ color: preview.dark ? '#1F1A17' : undefined }}
             transition={t}
           >
-            <motion.strong initial={false} animate={{ fontFamily: cur.font ?? 'inherit' }} style={{ fontFamily: cur.font }}>Judul kartu</motion.strong>
-            <span className="muted">Deskripsi singkat komponen.</span>
+            <motion.strong initial={false} animate={{ fontFamily: cur.font ?? 'inherit' }} style={{ fontFamily: cur.font }}>{cur.icon && <span className="tmorph-icon" aria-hidden>{cur.icon}</span>}{preview.title}</motion.strong>
+            <span className={preview.dark ? '' : 'muted'} style={preview.dark ? { color: '#6B625B' } : undefined}>{preview.desc}</span>
             <motion.button type="button" tabIndex={-1} initial={false} animate={{ backgroundColor: cur.primary, borderRadius: cur.radius }} transition={t} className="tmorph-btn">
-              Aksi utama
+              {cur.label ?? preview.action}
             </motion.button>
           </motion.div>
         </div>
@@ -65,8 +69,9 @@ export default function TokenMorph({
         .tmorph { display: grid; grid-template-columns: 1fr 240px; height: 100%; }
         .tmorph-preview { display: grid; place-items: center; padding: var(--space-lg); }
         .tmorph-card { display: flex; flex-direction: column; width: 280px; border: 1px solid var(--color-border); }
+        .tmorph-icon { margin-right: 8px; }
         .tmorph-btn { align-self: flex-start; border: 0; padding: 8px 14px; color: #0A0B0F; font-family: var(--font-label-md); font-size: var(--text-label-md); cursor: default; }
-        .tmorph-tokens { margin: 0; padding: var(--space-md); border-left: 1px solid var(--color-border); background: rgb(10 11 15 / 0.4); font-family: var(--font-code); font-size: 13px; overflow: auto; }
+        .tmorph-tokens { margin: 0; padding: var(--space-md); border-left: 1px solid var(--color-border); background: color-mix(in srgb, var(--color-bg) 40%, transparent); font-family: var(--font-code); font-size: 13px; overflow: auto; }
         .tmorph-tokens div { display: flex; justify-content: space-between; gap: var(--space-sm); padding: 6px 8px; border-radius: var(--radius-sm); transition: background-color 300ms; }
         .tmorph-tokens dt { color: var(--color-muted); }
         .tmorph-tokens dd { margin: 0; color: var(--color-text); text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 130px; }

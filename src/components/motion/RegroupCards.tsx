@@ -49,7 +49,7 @@ export default function RegroupCards({
       </LayoutGroup>
       <style>{`
         .regroup { display: grid; gap: var(--space-md); padding: var(--space-lg); height: 100%; align-items: start; }
-        .regroup-col { display: flex; flex-direction: column; gap: var(--space-sm); padding: var(--space-md); border: 1px dashed var(--color-outline); border-radius: var(--radius-md); background: rgb(10 11 15 / 0.4); min-height: 120px; }
+        .regroup-col { display: flex; flex-direction: column; gap: var(--space-sm); padding: var(--space-md); border: 1px dashed var(--color-outline); border-radius: var(--radius-md); background: color-mix(in srgb, var(--color-bg) 40%, transparent); min-height: 120px; }
         .regroup-name { margin: 0 0 var(--space-xs); font-family: var(--font-label-md); font-size: var(--text-label-md); letter-spacing: var(--tracking-label-md); text-transform: uppercase; color: var(--color-secondary); }
         .regroup-card { padding: var(--space-sm) var(--space-md); background: var(--color-surface-overlay); border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-size: var(--text-body-sm); }
       `}</style>

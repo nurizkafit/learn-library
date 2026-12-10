@@ -3,44 +3,139 @@ title: Information Architecture
 ---
 import Slide from '@/components/slides/Slide.astro';
 import Notes from '@/components/slides/Notes.astro';
+import StoreToApp from '@/components/motion/StoreToApp';
+import RegroupCards from '@/components/motion/RegroupCards';
+import CardSort from '@/components/motion/CardSort';
 import FlowSequence from '@/components/motion/FlowSequence';
+import MorphDiagram from '@/components/motion/MorphDiagram';
+import FlowToSketch from '@/components/motion/FlowToSketch';
+import FidelityMorph from '@/components/motion/FidelityMorph';
+import WorkshopTimer from '@/components/motion/WorkshopTimer';
+import { mentalModel, sitemap, orderLabels, orderViews, notation, checkoutLabels, checkoutViews, workshopPhases } from '../data';
 
 <Slide layout="title">
   # Information Architecture
-  Nama pembicara
-  <Notes>Catatan pembicara untuk slide pembuka.</Notes>
+  Menata informasi dan alur sebelum masuk ke tampilan
+  <Notes>Sesi 60 menit: IA 15', Flow 15', Wireframe 5', Workshop 20', Review 5'. Q&A terpisah.</Notes>
 </Slide>
 
 <Slide>
-  ## Agenda
-  - Poin 1
-  - Poin 2
+  ## Di era AI, UI rapi mudah dibuat.
+  ### Yang sulit: memutuskan **apa** yang ada, **di mana**, dan **bagaimana** user bergerak.
+  <Notes>Key message sesi. Ulangi di penutup.</Notes>
+</Slide>
+
+<Slide layout="section">
+  ## 1. IA Fundamentals
 </Slide>
 
 <Slide>
-  ## Alur per klik
-  <FlowSequence client:load height={300}
-    nodes={[
-      { id: 'a', label: 'Beranda', x: 0, y: 0 },
-      { id: 'b', label: 'Cari', x: 220, y: 0 },
-      { id: 'c', label: 'Hasil', x: 440, y: 0 },
-    ]}
-    edges={[{ from: 'a', to: 'b' }, { from: 'b', to: 'c' }]}
-    steps={[
-      { show: ['a'], active: ['a'], caption: 'Mulai dari beranda.' },
-      { show: ['b'], active: ['b'], flow: ['a', 'b'], caption: 'Buka pencarian.' },
-      { show: ['c'], active: ['c'], flow: ['b', 'c'], caption: 'Hasil tampil.' },
-    ]}
-  />
-  <Notes>Tekan panah kanan untuk memajukan animasi. Setelah langkah terakhir, panah kanan pindah ke slide berikutnya.</Notes>
+  ## Kecap ada di mana?
+  <StoreToApp client:load height={470} />
+  <Notes>Tanya ke peserta dulu sebelum klik. Lalu klik per komponen: organization, labeling, navigation, search, dan terakhir berubah jadi app.</Notes>
 </Slide>
 
-<Slide autoAnimate>
-  ## Auto-animate
-  <div data-id="box" style="width: 160px; height: 90px; background: var(--color-primary); border-radius: 6px;"></div>
+<Slide>
+  ## IA = menata, memberi label, menghubungkan
+  - IA tidak terlihat di UI, tetapi menentukan UI.
+  - IA ≠ navigation. Navigation adalah bagian UI. IA adalah struktur di baliknya.
+  - 4 komponen: **organization, labeling, navigation, search**.
+  <Notes>Sumber: Rosenfeld, Morville, Arango (Information Architecture, 4th ed.) dan NN/g "IA vs Navigation".</Notes>
 </Slide>
 
-<Slide autoAnimate>
-  ## Auto-animate
-  <div data-id="box" style="width: 480px; height: 90px; background: var(--color-secondary); border-radius: 24px; margin-left: 200px;"></div>
+<Slide>
+  ## Mental model vs structural logic
+  <RegroupCards client:load height={430} steps={mentalModel} />
+  <Notes>Mental model = apa yang user percaya tentang cara sistem bekerja. Susu UHT vs susu bubuk bayi.</Notes>
+</Slide>
+
+<Slide>
+  ## Card sorting
+  <CardSort client:load />
+  <Notes>Ajak 1 peserta maju dan menyeret beberapa kartu, atau tekan "Contoh isi". Lalu "Bandingkan dengan versi toko". Open sort = peserta menamai grup. Closed sort = kategori sudah ada.</Notes>
+</Slide>
+
+<Slide>
+  ## Hasilnya: site map
+  <FlowSequence client:load tree height={440} nodes={sitemap.nodes} edges={sitemap.edges} steps={sitemap.steps} />
+  <Notes>Site map = apa yang ada. Belum menjawab bagaimana user bergerak.</Notes>
+</Slide>
+
+<Slide layout="section">
+  ## 2. Flow dan POV
+  Alur ini dilihat dari POV siapa?
+</Slide>
+
+<Slide>
+  ## Satu proses, enam cara menggambar
+  <MorphDiagram client:load height={470} labels={orderLabels} views={orderViews} />
+  <Notes>Klik per view. Satu kalimat "pakai saat..." untuk tiap diagram. Journey = luas dan emosi. Flow = satu tugas, aksi user dan respons sistem.</Notes>
+</Slide>
+
+<Slide layout="section">
+  ## Flowchart
+  Yang paling sederhana dan paling sering dipakai
+</Slide>
+
+<Slide>
+  ## Notasi sederhana
+  <FlowSequence client:load height={400} nodes={notation.nodes} edges={notation.edges} steps={notation.steps} />
+  <Notes>Simbol = bahasa bersama, bukan aturan kaku. Tunjukkan cheat sheet di web.</Notes>
+</Slide>
+
+<Slide>
+  ## Happy path → edge case → swimlane
+  <MorphDiagram client:load height={470} labels={checkoutLabels} views={checkoutViews} />
+  <Notes>Edge case: belum login, stok habis, alamat di luar jangkauan, pembayaran gagal. Swimlane = flowchart + POV aktor.</Notes>
+</Slide>
+
+<Slide layout="section">
+  ## 3. Wireframe sebagai sketsa
+  Satu kotak di flow = satu sketsa screen
+</Slide>
+
+<Slide>
+  ## Dari flow ke sketsa
+  <FlowToSketch client:load height={470} />
+  <Notes>Isi sketsa: data yang tampil + aksi yang bisa dilakukan. Edge case juga butuh sketsa.</Notes>
+</Slide>
+
+<Slide>
+  ## Fidelity
+  <FidelityMorph client:load height={440} />
+  <Notes>Fidelity naik = biaya perubahan naik. Di sesi ini cukup sketsa. Anotasi intent + sketsa = input AI yang lebih baik daripada kotak abu-abu.</Notes>
+</Slide>
+
+<Slide layout="section">
+  ## 4. Workshop
+  App pesan makanan kantin kampus
+</Slide>
+
+<Slide>
+  ## Brief
+  - User memesan dari salah satu stand, lalu mengambil makanan saat siap.
+  - **Flowchart 3–5 langkah** di FigJam: minimal 1 decision dan 1 edge case.
+  - **Sketsa 1 screen utama** di kertas, dengan anotasi.
+  - Foto sketsa, unggah ke board di samping flow.
+</Slide>
+
+<Slide>
+  ## Timer
+  <WorkshopTimer phases={workshopPhases} client:load />
+</Slide>
+
+<Slide>
+  ## 5. Review
+  1. Apakah setiap decision punya dua jalur?
+  2. Apakah ada edge case, dan berakhir jelas?
+  3. Apakah sketsa sesuai dengan langkah di flow?
+  <Notes>Pilih 1-2 hasil peserta.</Notes>
+</Slide>
+
+<Slide>
+  ## Penutup
+  - **IA**: susun menurut cara user berpikir.
+  - **Flow**: pilih diagram sesuai POV. Mulai dari flowchart.
+  - **Wireframe**: sketsa dari satu langkah di flow, dengan anotasi.
+  <Notes>Simpan flow dan sketsa. Dipakai lagi di sesi visual design.</Notes>
 </Slide>

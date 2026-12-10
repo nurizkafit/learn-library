@@ -1,0 +1,47 @@
+---
+title: Arah visual
+order: 2
+summary: Tiga brand keyword menjadi dasar setiap keputusan. Moodboard mengumpulkan referensi. Style tile merangkum arahnya.
+---
+import ConceptArt from '@/components/art/ConceptArt.astro';
+import Callout from '@/components/ui/Callout.astro';
+import KeywordStyle from '@/components/motion/KeywordStyle';
+
+Sebelum memilih warna atau font, tentukan dulu **rasa** yang ingin disampaikan. Tanpa arah, setiap keputusan visual jadi selera pribadi, dan diskusi tim berubah menjadi "aku suka yang ini".
+
+<ConceptArt name="vds-direction" title="Urutan menentukan arah visual" />
+
+## 1. Brand keyword
+
+Pilih **tiga kata sifat** yang menggambarkan bagaimana produk harus terasa. Contoh untuk app pesan makanan kantin: *cepat, ramah, murah*. Tiga kata ini menjadi alat ukur: setiap warna, font, dan bentuk harus mendukung minimal satu kata.
+
+Coba pilih tiga keyword di bawah. Urutan penting: keyword pertama menentukan warna utama.
+
+<KeywordStyle client:visible />
+
+<Callout type="info">Pemetaan keyword ke warna dan font di demo ini hanya contoh arah, bukan aturan baku. Kata "premium" tidak selalu berarti emas dan serif. Yang penting, kamu bisa menjelaskan kenapa pilihanmu cocok dengan keyword.</Callout>
+
+## 2. Moodboard
+
+**Moodboard** adalah kolase visual (gambar, pola, potongan layar, teks) yang menyampaikan sebuah rasa hampir seketika. Di UX dan UI, moodboard membantu tim menyepakati arah visual, termasuk warna utama, sebelum mulai membuat prototype.
+
+Cara membuat moodboard yang berguna:
+
+- **Mulai dari keyword**, bukan dari "desain yang keren". Setiap referensi harus bisa dijelaskan dengan salah satu keyword.
+- **Ambil dari luar app sejenis.** Kemasan makanan, papan menu, interior kafe, poster, foto jalanan.
+- **Batasi 6–9 referensi.** Moodboard yang terlalu luas tidak memberi arah.
+- **Tandai apa yang diambil** dari tiap referensi: warnanya, bentuknya, atau suasana fotonya.
+
+<ConceptArt name="vds-moodboard" title="Moodboard app kantin" />
+
+## 3. Style tile
+
+**Style tile** ada di antara moodboard dan comp (desain layar lengkap). Style tile berisi font, warna, dan contoh elemen antarmuka (tombol, badge) yang menyampaikan esensi visual, tanpa harus menyusun layar penuh. Style tile lebih konkret dari moodboard, tetapi jauh lebih cepat dibuat daripada mockup.
+
+| | Moodboard | Style tile | Comp / mockup |
+| --- | --- | --- | --- |
+| Isi | Referensi visual | Font, warna, elemen UI | Layar lengkap |
+| Kecepatan | Sangat cepat | Cepat | Lambat |
+| Menjawab | "Rasanya seperti apa?" | "Bahannya apa?" | "Layarnya seperti apa?" |
+
+<ConceptArt name="vds-styletile" title="Style tile app kantin" />

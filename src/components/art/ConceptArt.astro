@@ -1,0 +1,848 @@
+---
+/**
+ * Ilustrasi statis untuk langkah konsep di reader.
+ * Dirender sebagai figure `.lstep-auto.is-art`, jadi reader memperlakukannya sebagai visual langkah.
+ * Animasi masuk diputar ulang setiap langkah tampil (display none → flex).
+ */
+interface Props {
+  name:
+    | 'ia-ui-vs-ia' | 'ia-not-nav' | 'ia-pov' | 'ia-map-vs-flow' | 'ia-journey-vs-flow'
+    | 'ia-swimlane' | 'ia-annotation' | 'ia-handoff'
+    | 'vds-ingredients' | 'vds-mistakes' | 'vds-direction' | 'vds-moodboard' | 'vds-styletile'
+    | 'vds-font-criteria' | 'vds-readability' | 'vds-palette' | 'vds-primitive-semantic' | 'vds-layers' | 'vds-figma-vars'
+    | 'ia-four-components' | 'vds-principles' | 'vds-stylesheet'
+    | 'ia-flow-intro' | 'ia-flow-to-sketch' | 'vds-type-intro' | 'vds-decision-name' | 'ia-brief' | 'ia-deliverables'
+    | 'ia-review' | 'ia-recap' | 'ia-checklist' | 'vds-checklist' | 'vds-recap' | 'vds-next';
+  title: string;
+  kind?: string;
+}
+const { name, title, kind = 'Ilustrasi' } = Astro.props;
+---
+
+<figure class="lstep-auto is-art" data-art={name}>
+  <figcaption class="av-head"><span class="av-kicker">{title}</span><span class="av-kind">{kind}</span></figcaption>
+  <div class="av-body art">
+    {name === 'ia-ui-vs-ia' && (
+      <div class="iceberg">
+        <div class="surface a" style="--d:0">
+          <p class="tag">Yang terlihat</p>
+          <div class="ui-mock">
+            <span class="bar"></span>
+            <span class="row"><i></i><b></b></span>
+            <span class="row"><i></i><b></b></span>
+            <span class="row"><i></i><b></b></span>
+            <span class="btn"></span>
+          </div>
+          <p class="cap">UI yang rapi <em>· AI bisa membuatnya dengan cepat</em></p>
+        </div>
+        <div class="waterline"><span>di bawah permukaan</span></div>
+        <div class="pillars">
+          <div class="pillar a" style="--d:2"><span class="ic">▤</span><p class="pt">Apa yang ada</p><p class="pd">Konten dan fitur yang disediakan</p></div>
+          <div class="pillar a" style="--d:3"><span class="ic">⌗</span><p class="pt">Di mana letaknya</p><p class="pd">Kelompok, label, dan hierarki</p></div>
+          <div class="pillar a" style="--d:4"><span class="ic">↝</span><p class="pt">Bagaimana orang bergerak</p><p class="pd">Jalur dari satu tempat ke tempat lain</p></div>
+        </div>
+        <p class="foot a" style="--d:5">Ketiga keputusan ini = <strong>Information Architecture</strong></p>
+      </div>
+    )}
+
+    {name === 'ia-not-nav' && (
+      <div class="layers">
+        <div class="layer a" style="--d:0">
+          <p class="tag">Navigation · terlihat di UI</p>
+          <div class="tabs"><span class="on">Beranda</span><span>Kategori</span><span>Keranjang</span><span>Akun</span></div>
+        </div>
+        <div class="link a" style="--d:1"><span>dibangun di atas</span></div>
+        <div class="layer deep a" style="--d:2">
+          <p class="tag">IA · struktur di baliknya</p>
+          <ul class="tree">
+            <li><span class="n root">App minimarket</span>
+              <ul>
+                <li><span class="n">Beranda</span><ul><li><span class="n s">Promo</span></li></ul></li>
+                <li><span class="n">Kategori</span><ul><li><span class="n s">Minuman</span></li><li><span class="n s">Snack</span></li><li><span class="n s">Bumbu dapur</span></li></ul></li>
+                <li><span class="n">Keranjang</span></li>
+                <li><span class="n">Akun</span><ul><li><span class="n s">Pesanan</span></li><li><span class="n s">Alamat</span></li></ul></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <p class="foot a" style="--d:3">Menu yang bagus tidak bisa menyelamatkan struktur yang membingungkan.</p>
+      </div>
+    )}
+
+    {name === 'ia-pov' && (
+      <div class="pov">
+        <div class="pov-core a" style="--d:0"><span class="tag">Satu proses</span><strong>Pesanan app minimarket</strong></div>
+        <div class="pov-card a u" style="--d:1"><p class="pt">User</p><p class="pd">Apa yang saya lihat dan lakukan?</p><p class="pk">→ task flow, journey map</p></div>
+        <div class="pov-card a s" style="--d:2"><p class="pt">Sistem</p><p class="pd">Apa yang dicek dan disimpan?</p><p class="pk">→ flowchart, swimlane</p></div>
+        <div class="pov-card a b" style="--d:3"><p class="pt">Bisnis</p><p class="pd">Proses apa yang berjalan?</p><p class="pk">→ BPMN</p></div>
+        <div class="pov-card a o" style="--d:4"><p class="pt">Tim operasional</p><p class="pd">Siapa mengerjakan apa?</p><p class="pk">→ swimlane</p></div>
+        <p class="foot a" style="--d:5">Tentukan POV dulu, lalu pilih diagram.</p>
+      </div>
+    )}
+
+    {name === 'ia-map-vs-flow' && (
+      <div class="mvf">
+        <div class="half a" style="--d:0">
+          <p class="tag">Site map · <strong>apa</strong> yang ada</p>
+          <ul class="tree small">
+            <li><span class="n root">Beranda</span>
+              <ul>
+                <li><span class="n">Kategori</span><ul><li><span class="n s">Produk</span></li></ul></li>
+                <li><span class="n">Keranjang</span><ul><li><span class="n s">Checkout</span></li></ul></li>
+                <li><span class="n">Akun</span></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <div class="half a" style="--d:2">
+          <p class="tag">Flow · <strong>bagaimana</strong> user bergerak</p>
+          <ol class="path">
+            <li><b>1</b>Beranda</li><li><b>2</b>Kategori</li><li><b>3</b>Produk</li><li><b>4</b>Keranjang</li><li><b>5</b>Checkout</li>
+          </ol>
+        </div>
+        <div class="pair a" style="--d:3">
+          <span>Site map tanpa flow → tidak tahu <strong>urutan</strong></span>
+          <span>Flow tanpa site map → tidak tahu <strong>letak</strong></span>
+        </div>
+      </div>
+    )}
+
+    {name === 'ia-journey-vs-flow' && (
+      <div class="jvf">
+        <div class="journey a" style="--d:0">
+          <p class="tag">User journey · luas, banyak channel, hari sampai bulan</p>
+          <div class="jtrack">
+            <span>Lihat iklan<small>Instagram</small></span>
+            <span>Cari ulasan<small>Google</small></span>
+            <span>Install<small>App store</small></span>
+            <span class="hit">Pesan<small>App</small></span>
+            <span>Tunggu kurir<small>WhatsApp</small></span>
+            <span>Beri ulasan<small>App</small></span>
+          </div>
+          <svg class="emo" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 C60 20 100 18 150 28 S240 50 300 30 S380 8 420 40 S520 52 600 16" /></svg>
+          <p class="emo-l">pikiran dan emosi user</p>
+        </div>
+        <div class="zoom a" style="--d:2"><span>zoom ke satu tugas</span></div>
+        <div class="flow a" style="--d:3">
+          <p class="tag">User flow · sempit, satu tugas, satu produk</p>
+          <div class="ftrack">
+            <span>Keranjang</span><i>→</i><span>Isi alamat</span><i>→</i><span class="dec">Stok ada?</span><i>→</i><span>Bayar</span><i>→</i><span>Sukses</span>
+          </div>
+          <p class="cap">aksi user + respons sistem</p>
+        </div>
+      </div>
+    )}
+
+    {name === 'ia-swimlane' && (
+      <div class="lanes">
+        <div class="lane a" style="--d:0"><p class="lname">User</p>
+          <div class="lrow"><span class="n" style="--c:1"><b>1</b>Pilih barang</span><span class="n" style="--c:2"><b>2</b>Checkout</span><span class="n" style="--c:4"><b>4</b>Isi alamat</span><span class="n" style="--c:6"><b>6</b>Bayar</span></div>
+        </div>
+        <div class="lane sys a" style="--d:2"><p class="lname">Sistem</p>
+          <div class="lrow"><span class="n dec" style="--c:3"><b>3</b>Cek stok</span><span class="n dec" style="--c:5"><b>5</b>Cek jangkauan</span><span class="n" style="--c:7"><b>7</b>Proses bayar</span></div>
+        </div>
+        <ul class="gains a" style="--d:3">
+          <li><b>Developer</b> melihat pengecekan yang jadi tugas sistem</li>
+          <li><b>Desainer</b> melihat titik yang butuh layar atau pesan</li>
+          <li><b>Tim</b> selesai berdebat "ini tugas siapa?"</li>
+        </ul>
+      </div>
+    )}
+
+    {name === 'ia-annotation' && (
+      <div class="annot">
+        <div class="sketch a" style="--d:0">
+          <p class="sk-title">Checkout</p>
+          <div class="sk-line w70"></div>
+          <div class="sk-box"><span class="pin">2</span><div class="sk-line w50"></div><div class="sk-line w30"></div></div>
+          <div class="sk-box"><span class="pin">3</span>Alamat kirim<div class="sk-line w60"></div></div>
+          <div class="sk-btn"><span class="pin">1</span>Bayar</div>
+        </div>
+        <ol class="notes">
+          <li class="a" style="--d:1"><b>1</b>"Tombol nonaktif kalau stok habis."<small>→ decision: stok ada?</small></li>
+          <li class="a" style="--d:2"><b>2</b>"Gagal bayar → kembali ke layar ini, keranjang tidak hilang."<small>→ edge case: pembayaran gagal</small></li>
+          <li class="a" style="--d:3"><b>3</b>"Cek jangkauan di sini, sebelum user membayar."<small>→ decision: alamat terjangkau?</small></li>
+        </ol>
+        <p class="foot a" style="--d:4">Anotasi menjelaskan <strong>maksud</strong>, bukan tampilan.</p>
+      </div>
+    )}
+
+    {name === 'ia-handoff' && (
+      <div class="handoff">
+        <div class="hrow good a" style="--d:0">
+          <span class="chip">Flow</span><i>+</i><span class="chip">Sketsa</span><i>+</i><span class="chip">Anotasi</span><i>→</i>
+          <span class="out">AI / developer paham <strong>keputusannya</strong></span>
+        </div>
+        <div class="hrow bad a" style="--d:2">
+          <span class="chip grey">Kotak abu-abu rapi</span><i>→</i>
+          <span class="out">AI / developer harus <strong>menebak</strong></span>
+        </div>
+        <p class="foot a" style="--d:3">AI bisa merapikan tampilan. AI tidak bisa menebak keputusan yang tidak pernah kamu tulis.</p>
+      </div>
+    )}
+
+    {name === 'vds-ingredients' && (
+      <div class="ingr">
+        <div class="sketch mini a" style="--d:0"><p class="sk-title">Menu kantin</p><div class="sk-line w70"></div><div class="sk-box"><div class="sk-line w50"></div><div class="sk-line w30"></div></div><div class="sk-btn">Pesan</div><p class="cap">Sketsa dari sesi IA</p></div>
+        <div class="arrow a" style="--d:1">→</div>
+        <div class="bin a" style="--d:2">
+          <p class="tag">Bahan</p>
+          <span class="chip">Arah visual</span><span class="chip">Font</span><span class="chip">Warna</span><span class="chip">Spacing</span><span class="chip">Radius dan lainnya</span>
+        </div>
+        <div class="arrow a" style="--d:3">→</div>
+        <div class="sheet a" style="--d:4"><p class="tag">Template stylesheet</p><div class="sw-row"><i style="background:#E8590C"></i><i style="background:#1F2937"></i><i style="background:#F5F1EA"></i></div><p class="aa">Aa</p><span class="pill">Pesan</span></div>
+      </div>
+    )}
+
+    {name === 'vds-mistakes' && (
+      <div class="mist">
+        <div class="bad-card a" style="--d:0">
+          <p class="bc-t" style="text-align:center">Nasi ayam geprek</p>
+          <p class="bc-s" style="text-align:center">Sambal bawang · 13rb</p>
+          <div style="height:13px"></div>
+          <p class="bc-t" style="text-align:center">Es teh manis</p>
+          <p class="bc-s" style="text-align:center">Rp8000</p>
+          <div style="height:5px"></div>
+          <div class="bc-btns"><span style="background:#e11d48">Pesan</span><span style="background:#16a34a">Simpan</span><span style="background:#2563eb">Bagikan</span></div>
+        </div>
+        <ol class="notes">
+          <li class="a" style="--d:1"><b class="r">1</b>Semua sama besar<small>tidak ada titik mulai membaca</small></li>
+          <li class="a" style="--d:2"><b class="r">2</b>Jarak acak<small>13px di sini, 5px di sana</small></li>
+          <li class="a" style="--d:3"><b class="r">3</b>Terlalu banyak warna<small>tidak ada yang terasa penting</small></li>
+          <li class="a" style="--d:4"><b class="r">4</b>Format tidak konsisten<small>"13rb" dan "Rp8000"</small></li>
+          <li class="a" style="--d:5"><b class="r">5</b>Rata tengah semua<small>mata mencari awal setiap baris</small></li>
+        </ol>
+      </div>
+    )}
+
+    {name === 'vds-direction' && (
+      <div class="dir">
+        <div class="dstep a" style="--d:0"><span class="dn">1</span><p class="pt">Brand keyword</p><p class="pd">Tiga kata sifat</p><div class="kw"><em>cepat</em><em>ramah</em><em>murah</em></div></div>
+        <div class="arrow a" style="--d:1">→</div>
+        <div class="dstep a" style="--d:2"><span class="dn">2</span><p class="pt">Moodboard</p><p class="pd">"Rasanya seperti apa?"</p><div class="mini-mood"><i style="background:#E8590C"></i><i style="background:#FFD166"></i><i style="background:#2A9D8F"></i><i style="background:#F5F1EA"></i></div></div>
+        <div class="arrow a" style="--d:3">→</div>
+        <div class="dstep a" style="--d:4"><span class="dn">3</span><p class="pt">Style tile</p><p class="pd">"Bahannya apa?"</p><div class="mini-tile"><b>Aa</b><span class="pill">Pesan</span></div></div>
+        <p class="foot a" style="--d:5">Tanpa arah, keputusan visual jadi selera pribadi: "aku suka yang ini".</p>
+      </div>
+    )}
+
+    {name === 'vds-moodboard' && (
+      <div class="mood">
+        <div class="mgrid">
+          <figure class="tile a" style="--d:0;--bg:linear-gradient(135deg,#E8590C,#FFB347)"><span>Kemasan makanan</span><small>warna · cepat</small></figure>
+          <figure class="tile a" style="--d:1;--bg:repeating-linear-gradient(0deg,#1F2937 0 18px,#F5F1EA 18px 20px)"><span>Papan menu</span><small>bentuk · murah</small></figure>
+          <figure class="tile a" style="--d:2;--bg:radial-gradient(circle at 30% 30%,#FFD166,#B5651D)"><span>Interior kafe</span><small>suasana · ramah</small></figure>
+          <figure class="tile a" style="--d:3;--bg:linear-gradient(45deg,#2A9D8F 50%,#F5F1EA 50%)"><span>Poster</span><small>bentuk · ramah</small></figure>
+          <figure class="tile a" style="--d:4;--bg:linear-gradient(180deg,#264653,#E76F51)"><span>Foto jalanan</span><small>suasana · cepat</small></figure>
+          <figure class="tile a" style="--d:5;--bg:repeating-radial-gradient(circle,#E8590C 0 4px,#FFF3E6 4px 12px)"><span>Pola taplak</span><small>warna · ramah</small></figure>
+        </div>
+        <div class="rules a" style="--d:6"><span>Mulai dari keyword</span><span>Dari luar app sejenis</span><span>6–9 referensi</span><span>Tandai yang diambil</span></div>
+      </div>
+    )}
+
+    {name === 'vds-styletile' && (
+      <div class="tilewrap">
+        <div class="stile a" style="--d:0">
+          <div class="st-kw"><em>cepat</em><em>ramah</em><em>murah</em></div>
+          <div class="st-grid">
+            <div class="st-type"><p class="st-aa">Aa</p><p class="st-h">Nasi ayam geprek</p><p class="st-b">Sambal bawang, lalapan</p></div>
+            <div class="st-sw"><i style="background:#E8590C"></i><i style="background:#FFD166"></i><i style="background:#1F2937"></i><i style="background:#F5F1EA"></i></div>
+            <div class="st-ui"><span class="pill">Pesan</span><span class="badge">Siap diambil</span><span class="pill ghost">Simpan</span></div>
+          </div>
+        </div>
+        <div class="scale3 a" style="--d:2"><span>Moodboard<small>rasa</small></span><span class="on">Style tile<small>bahan</small></span><span>Comp<small>layar lengkap</small></span></div>
+      </div>
+    )}
+
+    {name === 'vds-font-criteria' && (
+      <div class="fc">
+        <div class="fcard a" style="--d:0"><p class="tag">1 · Readability</p><p class="spec" style="font-size:13px">Il1 O0 · 12px</p><p class="spec" style="font-size:18px">Il1 O0</p></div>
+        <div class="fcard a" style="--d:1"><p class="tag">2 · Dukungan bahasa</p><p class="spec">Rp 15.000 · “Pesan!” · é ñ</p></div>
+        <div class="fcard a" style="--d:2"><p class="tag">3 · Jumlah weight</p><p class="spec"><span style="font-weight:400">Regular</span> · <span style="font-weight:700">Bold</span></p></div>
+        <div class="fcard a" style="--d:3"><p class="tag">4 · Lisensi</p><p class="spec"><span class="lic">SIL OFL</span> boleh komersial</p></div>
+        <div class="fcard wide a" style="--d:4"><p class="tag">5 · Cocok dengan keyword</p>
+          <div class="pers"><span style="font-family:'Helvetica Neue',Arial,sans-serif;font-weight:700">Grotesk<small>modern, tegas</small></span><span style="font-family:'Trebuchet MS','Verdana',sans-serif">Humanist<small>ramah</small></span><span style="font-family:Georgia,'Times New Roman',serif">Serif<small>klasik, premium</small></span></div>
+        </div>
+      </div>
+    )}
+
+    {name === 'vds-readability' && (
+      <div class="rd">
+        <div class="rcol bad a" style="--d:0"><p class="tag">Baris terlalu panjang · line height 1.1</p><p class="txt" style="line-height:1.1">Pesanan kamu sedang disiapkan oleh stand Ayam Geprek Bu Sri dan akan siap diambil di meja kasir dalam waktu kurang lebih sepuluh menit dari sekarang, mohon tunggu notifikasi berikutnya.</p></div>
+        <div class="rcol good a" style="--d:2"><p class="tag">±66 karakter · line height 1.5</p><p class="txt" style="line-height:1.5;max-width:66ch">Pesanan kamu sedang disiapkan oleh stand Ayam Geprek Bu Sri. Pesanan siap diambil di kasir dalam sekitar sepuluh menit.</p></div>
+        <div class="ruler a" style="--d:3"><span>45</span><span class="ideal">66</span><span>75 karakter</span></div>
+      </div>
+    )}
+
+    {name === 'vds-palette' && (
+      <div class="pal">
+        <div class="pick a" style="--d:0"><div class="photo" style="--bg:linear-gradient(135deg,#E8590C,#FFB347)"><span class="drop">●</span></div><p class="cap">Referensi untuk keyword pertama</p></div>
+        <div class="arrow a" style="--d:1">→</div>
+        <div class="ramps">
+          <div class="ramp a" style="--d:2"><p class="tag">Brand</p><div class="rr">{[95,85,70,55,0,-20,-40,-60].map((m) => <i style={`background:${m >= 0 ? `color-mix(in srgb,#E8590C ${100 - m}%,white)` : `color-mix(in srgb,#E8590C ${100 + m}%,black)`}`}></i>)}</div><p class="rl"><span>50</span><span>500</span><span>900</span></p></div>
+          <div class="ramp a" style="--d:3"><p class="tag">Neutral</p><div class="rr">{[96,88,75,55,40,25,12,4].map((l) => <i style={`background:hsl(30 8% ${l}%)`}></i>)}</div><p class="rl"><span>50</span><span>500</span><span>900</span></p></div>
+        </div>
+      </div>
+    )}
+
+    {name === 'vds-primitive-semantic' && (
+      <div class="ps">
+        <div class="pcol a" style="--d:0"><p class="tag">Primitive · nilai</p>
+          <span class="tok"><i style="background:hsl(30 8% 96%)"></i>neutral-50</span>
+          <span class="tok"><i style="background:hsl(30 8% 88%)"></i>neutral-200</span>
+          <span class="tok"><i style="background:hsl(30 8% 40%)"></i>neutral-500</span>
+          <span class="tok"><i style="background:hsl(30 8% 10%)"></i>neutral-900</span>
+          <span class="tok"><i style="background:#E8590C"></i>brand-500</span>
+        </div>
+        <div class="links a" style="--d:2"><span>←</span><span>←</span><span>←</span><span>←</span><span>←</span></div>
+        <div class="pcol a" style="--d:1"><p class="tag">Semantic · peran</p>
+          <span class="tok sem">bg</span><span class="tok sem">border</span><span class="tok sem">text-secondary</span><span class="tok sem">text-primary</span><span class="tok sem">action-primary</span>
+        </div>
+        <div class="status a" style="--d:3"><span class="st ok">success · pesanan siap</span><span class="st warn">warning · antre lama</span><span class="st err">danger · menu habis</span></div>
+      </div>
+    )}
+
+    {name === 'vds-layers' && (
+      <div class="lay3">
+        <div class="lrow3 a" style="--d:0"><span class="ln">1 · Primitive</span><span class="tok"><i style="background:#E8590C"></i>brand-500 = #E8590C</span><span class="tok">radius-md = 8</span></div>
+        <div class="down a" style="--d:1">↓ ditunjuk oleh</div>
+        <div class="lrow3 a" style="--d:2"><span class="ln">2 · Semantic</span><span class="tok sem">action-primary</span><span class="tok sem">radius-control</span></div>
+        <div class="down a" style="--d:3">↓ dipakai oleh</div>
+        <div class="lrow3 a" style="--d:4"><span class="ln">3 · Komponen</span><span class="pill big">Pesan</span></div>
+        <p class="foot a" style="--d:5">Ganti satu primitive → semua komponen terkait ikut berubah.</p>
+      </div>
+    )}
+
+    {name === 'vds-figma-vars' && (
+      <div class="fv a" style="--d:0">
+        <div class="fv-side"><p class="tag">Collections</p><span class="on">Primitive</span><span>Semantic</span></div>
+        <div class="fv-main">
+          <div class="fv-row head"><span>Nama</span><span>Terang</span><span>Gelap</span></div>
+          <div class="fv-row"><span><b class="ty">◐</b>brand/500</span><span><i style="background:#E8590C"></i>E8590C</span><span><i style="background:#FF7A33"></i>FF7A33</span></div>
+          <div class="fv-row"><span><b class="ty">◐</b>neutral/900</span><span><i style="background:#1F1B16"></i>1F1B16</span><span><i style="background:#F5F1EA"></i>F5F1EA</span></div>
+          <div class="fv-row"><span><b class="ty">#</b>radius/md</span><span>8</span><span>8</span></div>
+          <div class="fv-row"><span><b class="ty">#</b>space/4</span><span>16</span><span>16</span></div>
+          <div class="fv-row"><span><b class="ty">T</b>font/heading</span><span>"Plus Jakarta Sans"</span><span>"Plus Jakarta Sans"</span></div>
+          <p class="cap">Tipe: ◐ color · # number · T string. Mode: terang dan gelap.</p>
+        </div>
+      </div>
+    )}
+
+    {name === 'ia-four-components' && (
+      <div class="four">
+        <div class="fhead a" style="--d:0"><span></span><span>Minimarket</span><span>App minimarket</span></div>
+        <div class="frow a" style="--d:1"><p class="fk">Organization</p>
+          <div class="scene"><div class="shelves"><i style="--h:#2A9D8F">Minuman</i><i style="--h:#E9C46A">Snack</i><i style="--h:#E76F51">Bumbu</i></div></div>
+          <div class="app"><div class="cats"><span>Minuman</span><span>Snack</span><span class="on">Bumbu dapur</span></div><div class="subs"><span>Kecap</span><span>Saus</span><span>Garam</span></div></div>
+        </div>
+        <div class="frow a" style="--d:2"><p class="fk">Labeling</p>
+          <div class="scene"><div class="sign">BUMBU DAPUR</div><div class="aisle"></div></div>
+          <div class="app"><div class="tabbar lab"><span class="on">Beranda</span><span>Kategori</span><span>Keranjang</span></div></div>
+        </div>
+        <div class="frow a" style="--d:3"><p class="fk">Navigation</p>
+          <div class="scene"><div class="map"><span class="you">●</span><span class="path"></span><span class="dest">Kasir</span></div></div>
+          <div class="app"><div class="crumbs">Beranda › Bumbu › <b>Kecap</b></div><div class="tabbar"><span class="on">⌂</span><span>▦</span><span>🛒</span><span>☺</span></div></div>
+        </div>
+        <div class="frow a" style="--d:4"><p class="fk">Search</p>
+          <div class="scene"><div class="bubble">"Kak, kecap di mana?"</div></div>
+          <div class="app"><div class="search">⌕ kecap<span>3 hasil</span></div></div>
+        </div>
+      </div>
+    )}
+
+    {name === 'vds-principles' && (
+      <div class="prin">
+        <div class="pcell a" style="--d:0"><p class="tag">Hierarchy</p>
+          <div class="mcard"><p style="font-size:17px;font-weight:700">Nasi ayam geprek</p><p class="ms">Stand Bu Sri</p><p class="ms">Rp 15.000</p></div>
+        </div>
+        <div class="pcell a" style="--d:1"><p class="tag">Contrast</p>
+          <div class="mcard row"><span class="gb">Simpan</span><span class="gb">Bagikan</span><span class="ob">Pesan</span></div>
+        </div>
+        <div class="pcell a" style="--d:2"><p class="tag">Alignment</p>
+          <div class="mcard guide"><p style="font-weight:700">Es teh manis</p><p class="ms">Stand Minuman</p><p class="ms">Rp 5.000</p><span class="ob sm">Pesan</span></div>
+        </div>
+        <div class="pcell a" style="--d:3"><p class="tag">Proximity</p>
+          <div class="mcard prox"><div class="grp"><p style="font-weight:700">Nasi ayam geprek</p><p class="ms">Rp 15.000</p></div><div class="grp"><p style="font-weight:700">Es teh manis</p><p class="ms">Rp 5.000</p></div></div>
+        </div>
+        <div class="pcell wide a" style="--d:4"><p class="tag">Consistency</p>
+          <div class="cons">{['Nasi ayam geprek|Rp 15.000', 'Mie goreng|Rp 12.000', 'Es teh manis|Rp 5.000'].map((x) => <div class="mcard"><p style="font-weight:700">{x.split('|')[0]}</p><p class="ms">{x.split('|')[1]}</p><span class="ob sm">Pesan</span></div>)}</div>
+        </div>
+      </div>
+    )}
+
+    {name === 'vds-stylesheet' && (
+      <div class="ss a" style="--d:0">
+        <div class="ss-sec"><p class="tag">Brief</p><div class="kw"><em>cepat</em><em>ramah</em><em>murah</em></div><div class="mini-mood six"><i style="background:#E8590C"></i><i style="background:#FFD166"></i><i style="background:#2A9D8F"></i><i style="background:#F5F1EA"></i><i style="background:#264653"></i><i style="background:#E76F51"></i></div></div>
+        <div class="ss-sec"><p class="tag">Color</p><div class="sw-line">{['#FFE3D1', '#E8590C', '#A33D06'].map((c) => <i style={`background:${c}`}></i>)}<b></b>{['#F7F5F2', '#E3DED6', '#8A8178', '#1F1B16'].map((c) => <i style={`background:${c}`}></i>)}<b></b>{['#2E9E5B', '#E0A100', '#D64545'].map((c) => <i style={`background:${c}`}></i>)}</div></div>
+        <div class="ss-sec"><p class="tag">Typography</p><div class="ladder"><span style="font-size:22px">Heading</span><span style="font-size:17px">Subheading</span><span style="font-size:14px">Body</span><span style="font-size:12px">Label</span><span style="font-size:10.5px">Caption</span></div></div>
+        <div class="ss-sec"><p class="tag">Spacing · Radius</p><div class="bars">{[4, 8, 16, 24, 32].map((n) => <span style={`width:${n * 2}px`}><small>{n}</small></span>)}</div><div class="radii"><span style="border-radius:4px">sm</span><span style="border-radius:10px">md</span><span style="border-radius:999px">full</span></div></div>
+        <div class="ss-sec wide"><p class="tag">Komponen · sudah terhubung</p><div class="comps"><span class="pill">Pesan</span><span class="inp">Cari menu…</span><span class="badge">Siap diambil</span><div class="mcard"><p style="font-weight:700">Nasi ayam geprek</p><p class="ms">Rp 15.000</p></div></div></div>
+        <p class="foot wide">Ganti nilai → preview komponen ikut berubah.</p>
+      </div>
+    )}
+
+    {name === 'ia-flow-intro' && (
+      <div class="fl">
+        <div class="flc a" style="--d:0"><span class="sh pill-sh">Mulai</span><i>→</i><span class="sh rect">Pilih menu</span><i>→</i><span class="sh dia"><b>Stok ada?</b></span><i>→</i><span class="sh rect">Bayar</span><i>→</i><span class="sh pill-sh">Selesai</span></div>
+        <div class="legend a" style="--d:2"><span><span class="sh pill-sh xs"></span>mulai / selesai</span><span><span class="sh rect xs"></span>langkah</span><span><span class="sh dia xs"><b></b></span>decision</span><span><i>→</i>arah</span></div>
+        <p class="foot a" style="--d:3">Empat bentuk sudah cukup untuk sebagian besar flow produk.</p>
+      </div>
+    )}
+
+    {name === 'ia-flow-to-sketch' && (
+      <div class="f2s">
+        <div class="f2s-flow a" style="--d:0"><span class="sh rect">Keranjang</span><span class="sh rect hl">Isi alamat</span><span class="sh rect">Bayar</span></div>
+        <div class="arrow a" style="--d:1">→</div>
+        <div class="sketch a" style="--d:2"><p class="sk-title">Isi alamat</p><div class="sk-box">Alamat<div class="sk-line w60"></div></div><div class="sk-box">Catatan kurir<div class="sk-line w50"></div></div><div class="sk-btn">Lanjut bayar</div></div>
+        <p class="foot a" style="--d:3">Satu kotak di flow → satu sketsa layar.</p>
+      </div>
+    )}
+
+    {name === 'vds-type-intro' && (
+      <div class="ti">
+        <div class="ti-spec a" style="--d:0"><span class="ti-aa">Aa</span><span class="ti-meta">Heading · 700<br />Body · 400</span></div>
+        <div class="mcard ti-card a" style="--d:1"><p style="font-size:20px;font-weight:700;line-height:1.2">Nasi ayam geprek</p><p class="ms" style="font-size:13px">Sambal bawang, lalapan, nasi hangat. Siap dalam 10 menit.</p><p style="font-weight:700;font-size:15px">Rp 15.000</p></div>
+        <div class="ti-tags a" style="--d:2"><span>mudah dibaca</span><span>membawa karakter</span></div>
+      </div>
+    )}
+
+    {name === 'vds-decision-name' && (
+      <div class="dn2">
+        <div class="dn-row a" style="--d:0"><span class="raw"><i style="background:#E8590C"></i>#E8590C</span><i class="ar">→</i><span class="tok sem">action-primary</span></div>
+        <div class="dn-row a" style="--d:1"><span class="raw">8px</span><i class="ar">→</i><span class="tok sem">radius-control</span></div>
+        <div class="dn-row a" style="--d:2"><span class="raw">16px</span><i class="ar">→</i><span class="tok sem">space-card</span></div>
+        <p class="foot a" style="--d:3">Nilai mentah sulit diingat. Nama menjelaskan <strong>keputusan</strong>.</p>
+      </div>
+    )}
+
+    {name === 'ia-brief' && (
+      <div class="brief">
+        <div class="phone a" style="--d:0">
+          <p class="ph-t">Kantin kampus</p>
+          <div class="stand"><b>Ayam geprek</b><span>buka</span></div>
+          <div class="stand"><b>Mie & bakso</b><span>buka</span></div>
+          <div class="stand off"><b>Jus buah</b><span>tutup</span></div>
+        </div>
+        <div class="task a" style="--d:2"><p class="tag">Satu tugas utama</p><div class="ftrack"><span>Pilih stand</span><i>→</i><span>Pesan menu</span><i>→</i><span>Tunggu</span><i>→</i><span class="ok">Ambil saat siap</span></div></div>
+      </div>
+    )}
+
+    {name === 'ia-deliverables' && (
+      <div class="deliv">
+        <div class="dv a" style="--d:0"><p class="tag">1 · FigJam</p><div class="mini-flow"><span class="sh rect xs2">Pesan</span><span class="sh dia xs2"><b>?</b></span><span class="sh rect xs2">Bayar</span><span class="sh rect xs2 edge">Menu habis</span></div><p class="cap">3–5 langkah, 1 decision, 1 edge case</p></div>
+        <div class="dv a" style="--d:1"><p class="tag">2 · Kertas</p><div class="sketch tiny"><div class="sk-line w70"></div><div class="sk-box"></div><div class="sk-btn">Pesan</div></div><p class="cap">1 screen utama + anotasi</p></div>
+        <div class="dv a" style="--d:2"><p class="tag">3 · Board</p><div class="board"><span class="mini-f"></span><span class="photo-s">📷</span></div><p class="cap">Foto sketsa di samping flow</p></div>
+      </div>
+    )}
+
+    {name === 'ia-review' && (
+      <div class="rv">
+        <div class="rv-flow a" style="--d:0">
+          <span class="sh rect">Pesan</span><i>→</i><span class="sh dia"><b>Stok?</b></span>
+          <div class="rv-branch"><span class="yes">ya → Bayar</span><span class="no">tidak → "Menu habis"</span></div>
+          <span class="chk" style="left:44%;top:-10px">1</span><span class="chk" style="right:6px;bottom:-10px">2</span>
+        </div>
+        <div class="rv-link a" style="--d:2"><span class="sh rect">Bayar</span><i>⇄</i><div class="sketch tiny"><div class="sk-btn">Bayar</div></div><span class="chk" style="right:-8px;top:-10px">3</span></div>
+        <p class="foot a" style="--d:3">Tiga titik yang dicek saat review.</p>
+      </div>
+    )}
+
+    {name === 'ia-recap' && (
+      <div class="recap3">
+        <div class="rc a" style="--d:0"><p class="tag">IA</p><ul class="tree small"><li><span class="n root">App</span><ul><li><span class="n">Menu</span></li><li><span class="n">Pesanan</span></li></ul></li></ul></div>
+        <div class="arrow a" style="--d:1">→</div>
+        <div class="rc a" style="--d:2"><p class="tag">Flow</p><div class="mini-flow v"><span class="sh rect xs2">Pesan</span><span class="sh dia xs2"><b>?</b></span><span class="sh rect xs2">Ambil</span></div></div>
+        <div class="arrow a" style="--d:3">→</div>
+        <div class="rc a" style="--d:4"><p class="tag">Wireframe</p><div class="sketch tiny"><div class="sk-line w70"></div><div class="sk-box"></div><div class="sk-btn">Pesan</div></div></div>
+        <p class="foot a" style="--d:5">Simpan flow dan sketsa: bahan untuk sesi visual design.</p>
+      </div>
+    )}
+
+    {name === 'ia-checklist' && (
+      <div class="ckf">
+        <div class="ck-canvas a" style="--d:0">
+          <span class="sh pill-sh" style="grid-area:a">Mulai<span class="chk">1</span></span>
+          <span class="sh rect" style="grid-area:b">Isi alamat<span class="chk">2</span></span>
+          <span class="sh dia" style="grid-area:c"><b>Terjangkau?</b><span class="chk">3</span></span>
+          <span class="sh rect" style="grid-area:d">Bayar</span>
+          <span class="sh rect edge" style="grid-area:e">"Di luar jangkauan"<span class="chk">4</span></span>
+          <span class="lbl" style="grid-area:f">ya ↓ · tidak →<span class="chk">5</span></span>
+        </div>
+        <p class="foot a" style="--d:2">Angka = nomor checklist di kanan. Lane untuk lebih dari satu aktor (6).</p>
+      </div>
+    )}
+
+    {name === 'vds-checklist' && (
+      <div class="ckv">
+        <div class="mcard ck-screen a" style="--d:0">
+          <p style="font-size:18px;font-weight:700">Nasi ayam geprek <span class="chk">3</span></p>
+          <p class="ms">Stand Bu Sri · Rp 15.000</p>
+          <div class="ck-sw"><i style="background:#E8590C"></i><i style="background:#8A8178"></i><i style="background:#2E9E5B"></i><span class="chk">4</span></div>
+          <span class="ob" style="align-self:flex-start;position:relative">Pesan<span class="chk">2</span></span>
+          <span class="badge" style="align-self:flex-start;position:relative">Siap diambil<span class="chk">5</span></span>
+          <span class="chk" style="left:-10px;top:-10px">1</span>
+        </div>
+        <ul class="ck-legend a" style="--d:2"><li><b>1</b>keyword</li><li><b>2</b>4.5:1 / 3:1</li><li><b>3</b>lisensi font</li><li><b>4</b>warna terbatas</li><li><b>5</b>komponen stylesheet</li></ul>
+      </div>
+    )}
+
+    {name === 'vds-recap' && (
+      <div class="vrec">
+        {[['Fundamentals', 'Aa ▮▯'], ['Arah visual', '◐◑◒'], ['Typography', 'Aa'], ['Color', '■■■'], ['Bahan lain', '⬚ ◯ ▭'], ['Token', '→ →']].map(([t, g], k) => (
+          <div class="vr a" style={`--d:${k}`}><span class="vr-n">{String(k + 1).padStart(2, '0')}</span><span class="vr-g">{g}</span><span class="vr-t">{t}</span></div>
+        ))}
+      </div>
+    )}
+
+    {name === 'vds-next' && (
+      <div class="nx">
+        <div class="nxc a" style="--d:0"><p class="tag">Auto Layout</p><div class="al"><span class="ob">Pesan</span><span class="ob">Pesan sekarang</span></div><p class="cap">ukuran ikut isi</p></div>
+        <div class="nxc a" style="--d:1"><p class="tag">Mode</p><div class="modes"><span class="mcard">Terang</span><span class="mcard dark">Gelap</span></div><p class="cap">satu variable, dua nilai</p></div>
+        <div class="nxc a" style="--d:2"><p class="tag">Variant dan state</p><div class="al"><span class="ob">Normal</span><span class="ob hov">Hover</span><span class="ob dis">Disabled</span></div><p class="cap">satu komponen, banyak state</p></div>
+      </div>
+    )}
+  </div>
+</figure>
+
+<style>
+  .art { --ink: var(--color-text); --line: var(--color-outline); --pop: 2px 3px 0 rgb(0 0 0 / 0.5); color: var(--ink); font-size: 14px; }
+  .art p { margin: 0; }
+  .a { animation: art-in 480ms cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--d, 0) * 110ms); }
+  @keyframes art-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .a { animation: none; } }
+  .tag { font-family: var(--font-label-md); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-secondary); margin-bottom: 10px !important; }
+  .foot { text-align: center; color: var(--color-muted); font-size: 13.5px; }
+  .foot strong { color: var(--ink); }
+  .cap { font-size: 12.5px; color: var(--color-muted); margin-top: 8px !important; }
+  .card, .pillar, .pov-card, .layer, .half, .journey, .flow, .lane, .sketch { background: var(--color-surface-raised); border: 1.5px solid var(--line); border-radius: 10px; box-shadow: var(--pop); }
+
+  /* UI vs IA */
+  .iceberg { display: flex; flex-direction: column; gap: 14px; }
+  .surface { align-self: center; text-align: center; }
+  .ui-mock { width: 220px; margin: 0 auto; padding: 12px; display: grid; gap: 8px; background: var(--color-surface-raised); border: 1.5px solid var(--line); border-radius: 12px; box-shadow: var(--pop); }
+  .ui-mock .bar { height: 10px; width: 60%; border-radius: 4px; background: var(--gradient-brand); }
+  .ui-mock .row { display: flex; gap: 8px; align-items: center; }
+  .ui-mock .row i { width: 22px; height: 22px; border-radius: 6px; background: var(--color-surface-overlay); }
+  .ui-mock .row b { flex: 1; height: 8px; border-radius: 4px; background: var(--line); }
+  .ui-mock .btn { height: 24px; border-radius: 6px; background: var(--color-primary); }
+  .cap em { font-style: normal; opacity: 0.8; }
+  .waterline { position: relative; text-align: center; border-top: 2px dashed var(--color-secondary); margin-top: 6px; }
+  .waterline span { position: relative; top: -10px; padding: 0 10px; background: var(--color-surface-raised); font-family: var(--font-label-md); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-secondary); }
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .pillar { padding: 14px; border-top: 3px solid var(--color-primary); }
+  .pillar:nth-child(2) { border-top-color: var(--color-secondary); }
+  .pillar:nth-child(3) { border-top-color: #ff6bcb; }
+  .ic { font-size: 20px; color: var(--color-muted); }
+  .pt { font-weight: 600; margin: 6px 0 4px !important; }
+  .pd { font-size: 12.5px; color: var(--color-muted); line-height: 1.4; }
+
+  /* Tree */
+  .tree, .tree ul { list-style: none; margin: 0; padding: 0; }
+  .tree ul { padding-left: 22px; position: relative; }
+  .tree li { position: relative; margin: 6px 0; }
+  .tree ul > li::before { content: ''; position: absolute; left: -14px; top: -6px; bottom: 50%; width: 12px; border-left: 1.5px solid var(--line); border-bottom: 1.5px solid var(--line); border-bottom-left-radius: 6px; }
+  .n { display: inline-block; padding: 5px 10px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--color-surface-raised); font-size: 13px; box-shadow: var(--pop); }
+  .n.root { border-color: var(--color-primary); font-weight: 600; }
+  .n.s { font-size: 12px; color: var(--color-muted); box-shadow: none; }
+  .tree.small .n { font-size: 12px; padding: 4px 8px; }
+
+  /* IA ≠ navigation */
+  .layers { display: flex; flex-direction: column; gap: 10px; }
+  .layer { padding: 14px 16px; }
+  .layer.deep .tree > li > ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 12px 0 0; }
+  .layer.deep .tree > li > ul > li::before { display: none; }
+  .layer.deep .tree > li > ul > li { margin: 0; padding-top: 10px; border-top: 1.5px solid var(--line); }
+  .layer.deep .tree ul ul { padding-left: 12px; }
+  .layer.deep { border-style: dashed; background: color-mix(in srgb, var(--color-bg) 50%, transparent); box-shadow: none; }
+  .tabs { display: flex; gap: 6px; }
+  .tabs span { flex: 1; text-align: center; padding: 8px 4px; border-radius: 8px; font-size: 12.5px; color: var(--color-muted); border: 1px solid var(--line); }
+  .tabs .on { color: var(--color-on-primary); background: var(--color-primary); border-color: var(--color-primary); font-weight: 600; }
+  .link { text-align: center; font-family: var(--font-label-md); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); }
+  .link span::before, .link span::after { content: '↓'; margin: 0 8px; color: var(--color-secondary); }
+
+  /* POV */
+  .pov { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: stretch; }
+  .pov-core { grid-column: 1 / -1; justify-self: center; display: flex; flex-direction: column; align-items: center; padding: 14px 22px; border-radius: 999px; border: 1.5px solid var(--color-primary); background: color-mix(in srgb, var(--color-primary) 12%, transparent); }
+  .pov-core .tag { margin-bottom: 2px !important; }
+  .pov-card { padding: 14px 16px; border-left: 4px solid var(--color-primary); }
+  .pov-card.s { border-left-color: var(--color-secondary); }
+  .pov-card.b { border-left-color: #ff6bcb; }
+  .pov-card.o { border-left-color: var(--color-warning); }
+  .pk { margin-top: 8px !important; font-family: var(--font-label-md); font-size: 11.5px; color: var(--color-secondary); }
+  .pov .foot { grid-column: 1 / -1; }
+
+  /* Site map vs flow */
+  .mvf { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .half { padding: 14px 16px; }
+  .path { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .path li { display: flex; align-items: center; gap: 10px; position: relative; font-size: 13px; }
+  .path b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 999px; background: var(--color-primary); color: var(--color-on-primary); font-family: var(--font-label-md); font-size: 11px; }
+  .path li:not(:last-child)::after { content: ''; position: absolute; left: 11px; top: 26px; height: 8px; width: 2px; background: var(--color-primary); }
+  .pair { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; font-size: 13px; color: var(--color-muted); }
+  .pair span { padding: 10px 12px; border: 1.5px dashed var(--line); border-radius: 8px; }
+  .pair strong { color: var(--ink); }
+
+  /* Journey vs flow */
+  .jvf { display: flex; flex-direction: column; gap: 10px; }
+  .journey, .flow { padding: 14px 16px; }
+  .jtrack { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .jtrack span { padding: 8px 6px; border: 1px solid var(--line); border-radius: 8px; font-size: 12px; text-align: center; line-height: 1.25; }
+  .jtrack small { display: block; font-family: var(--font-label-md); font-size: 10px; color: var(--color-muted); margin-top: 3px; }
+  .jtrack .hit { border: 1.5px solid var(--color-secondary); background: color-mix(in srgb, var(--color-secondary) 12%, transparent); }
+  .emo { width: 100%; height: 44px; margin-top: 8px; }
+  .emo path { fill: none; stroke: #ff6bcb; stroke-width: 2.5; stroke-dasharray: 900; stroke-dashoffset: 900; animation: draw 1.4s 0.3s ease-out forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .emo-l { font-family: var(--font-label-md); font-size: 10.5px; color: #ff6bcb; text-transform: uppercase; letter-spacing: 0.1em; }
+  .zoom { text-align: center; font-family: var(--font-label-md); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-secondary); }
+  .zoom span::before { content: '↓ '; } .zoom span::after { content: ' ↓'; }
+  .flow { border-color: var(--color-secondary); }
+  .ftrack { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .ftrack span { padding: 7px 10px; border: 1.5px solid var(--line); border-radius: 6px; font-size: 12.5px; background: var(--color-surface-overlay); }
+  .ftrack .dec { transform: none; border-color: var(--color-warning); color: var(--color-warning); border-radius: 2px; }
+  .ftrack i, .lrow i { font-style: normal; color: var(--color-muted); }
+
+  /* Swimlane */
+  .lanes { display: flex; flex-direction: column; gap: 0; }
+  .lane { display: grid; grid-template-columns: 70px 1fr; border-radius: 10px 10px 0 0; box-shadow: none; }
+  .lane.sys { border-top: 0; border-radius: 0 0 10px 10px; background: color-mix(in srgb, var(--color-secondary) 6%, var(--color-surface-raised)); }
+  .lname { display: grid; place-items: center; writing-mode: vertical-rl; transform: rotate(180deg); border-right: 1.5px solid var(--line); font-family: var(--font-label-md); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-secondary); }
+  .lrow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: center; gap: 6px; padding: 22px 10px; background-image: linear-gradient(90deg, transparent calc(50% - 1px), var(--line) calc(50% - 1px), var(--line) calc(50% + 1px), transparent calc(50% + 1px)); background-size: 100% 2px; background-repeat: no-repeat; background-position: center; }
+  .lrow .n { grid-column: var(--c); grid-row: 1; font-size: 11.5px; padding: 6px 4px; text-align: center; line-height: 1.25; }
+  .lrow .n b { display: block; font-family: var(--font-label-md); font-size: 10px; color: var(--color-muted); }
+  .lrow .dec { border-color: var(--color-warning); color: var(--color-warning); }
+  .gains { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .gains li { margin: 0; padding: 10px 12px; border: 1.5px dashed var(--line); border-radius: 8px; font-size: 12.5px; color: var(--color-muted); line-height: 1.4; }
+  .gains b { display: block; color: var(--ink); }
+
+  /* Anotasi */
+  .annot { display: grid; grid-template-columns: 200px 1fr; gap: 18px; align-items: center; }
+  .sketch { padding: 14px; display: grid; gap: 10px; border: 2px solid var(--ink); border-radius: 18px; background: transparent; box-shadow: none; transform: rotate(-1deg); }
+  .sk-title { font-weight: 700; }
+  .sk-line { height: 6px; border-radius: 4px; background: var(--line); margin-top: 6px; }
+  .w70 { width: 70%; } .w60 { width: 60%; } .w50 { width: 50%; } .w30 { width: 30%; }
+  .sk-box { position: relative; padding: 10px; border: 1.5px dashed var(--color-muted); border-radius: 8px; font-size: 12px; }
+  .sk-btn { position: relative; padding: 10px; text-align: center; border: 2px solid var(--ink); border-radius: 8px; font-weight: 600; }
+  .pin { position: absolute; top: -10px; right: -10px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 999px; background: var(--color-warning); color: #0A0B0F; font-family: var(--font-label-md); font-size: 11px; font-weight: 700; }
+  .notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .notes li { position: relative; margin: 0; padding: 10px 12px 10px 40px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--color-surface-raised); font-size: 13px; line-height: 1.4; box-shadow: var(--pop); }
+  .notes li b { position: absolute; left: 10px; top: 10px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 999px; background: var(--color-warning); color: #0A0B0F; font-family: var(--font-label-md); font-size: 11px; }
+  .notes small { display: block; margin-top: 4px; font-family: var(--font-label-md); font-size: 11px; color: var(--color-secondary); }
+  .annot .foot { grid-column: 1 / -1; }
+
+  /* Handoff */
+  .handoff { display: flex; flex-direction: column; gap: 16px; }
+  .hrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 18px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--color-surface-raised); box-shadow: var(--pop); }
+  .hrow.good { border-color: var(--color-success); }
+  .hrow.bad { border-style: dashed; border-color: var(--color-error); }
+  .hrow i { font-style: normal; color: var(--color-muted); font-size: 18px; }
+  .chip { padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--color-primary); font-family: var(--font-label-md); font-size: 12.5px; }
+  .chip.grey { border-color: var(--line); color: var(--color-muted); background: var(--color-surface-overlay); }
+  .out { font-size: 14px; }
+  .good .out strong { color: var(--color-success); }
+  .bad .out strong { color: var(--color-error); }
+
+
+  /* VDS */
+  .chip.r, .pin.r, b.r { background: var(--color-error) !important; color: #fff !important; }
+  .arrow { align-self: center; font-size: 22px; color: var(--color-secondary); }
+  .pill { display: inline-block; padding: 7px 16px; border-radius: 8px; background: #E8590C; color: #fff; font-weight: 600; font-size: 13px; }
+  .pill.ghost { background: transparent; color: #E8590C; border: 1.5px solid #E8590C; }
+  .pill.big { padding: 12px 28px; font-size: 15px; }
+  .ingr { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 10px; align-items: center; }
+  .sketch.mini { transform: rotate(-2deg); }
+  .bin { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+  .bin .chip { font-size: 11.5px; padding: 5px 10px; }
+  .sheet { padding: 14px; border-radius: 10px; background: #F5F1EA; color: #1F2937; border: 1.5px solid var(--line); box-shadow: var(--pop); display: grid; gap: 8px; justify-items: start; }
+  .sheet .tag { color: #6b5f4f; }
+  .sw-row { display: flex; gap: 6px; } .sw-row i { width: 26px; height: 26px; border-radius: 6px; border: 1px solid rgb(0 0 0 / 0.1); }
+  .aa { font-size: 30px; font-weight: 700; line-height: 1; }
+  .mist { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; }
+  .bad-card { position: relative; padding: 18px; border-radius: 6px; background: #FFFDF8; color: #222; box-shadow: var(--pop); }
+  .bad-card p { position: relative; }
+  .bc-t, .bc-s { font-size: 15px; font-weight: 400; }
+  .bad-card .pin { right: -10px; }
+  .bc-btns { position: relative; display: flex; gap: 6px; justify-content: center; margin-top: 10px; }
+  .bc-btns span { padding: 6px 10px; border-radius: 3px 12px 0 8px; color: #fff; font-size: 12px; }
+  .bc-btns span:nth-child(2) { border-radius: 999px; }
+  .dir { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 10px; align-items: stretch; }
+  .dstep { position: relative; padding: 16px 14px; background: var(--color-surface-raised); border: 1.5px solid var(--line); border-radius: 10px; box-shadow: var(--pop); display: flex; flex-direction: column; gap: 4px; }
+  .dn { font-family: var(--font-label-md); font-size: 11px; color: var(--color-primary); }
+  .kw, .st-kw { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+  .kw em, .st-kw em { font-style: normal; font-size: 11.5px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--color-primary); }
+  .mini-mood { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 8px; } .mini-mood i { height: 22px; border-radius: 4px; }
+  .mini-tile { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 8px; border-radius: 6px; background: #F5F1EA; color: #1F2937; } .mini-tile b { font-size: 20px; } .mini-tile .pill { padding: 4px 10px; font-size: 11px; }
+  .dir .foot { grid-column: 1 / -1; margin-top: 8px !important; }
+  .mood { display: flex; flex-direction: column; gap: 14px; }
+  .mgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .tile { margin: 0; aspect-ratio: 4 / 3; border-radius: 8px; background: var(--bg); position: relative; box-shadow: var(--pop); border: 1.5px solid var(--line); display: flex; flex-direction: column; justify-content: flex-end; padding: 8px; }
+  .tile:nth-child(odd) { transform: rotate(-1.2deg); } .tile:nth-child(even) { transform: rotate(1deg); }
+  .tile span, .tile small { align-self: flex-start; background: rgb(10 11 15 / 0.85); color: #fff; padding: 2px 6px; border-radius: 4px; font-size: 11.5px; }
+  .tile small { margin-top: 3px; font-family: var(--font-label-md); font-size: 10px; color: var(--color-secondary); }
+  .rules { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .rules span { padding: 8px; text-align: center; border: 1.5px dashed var(--line); border-radius: 8px; font-size: 12px; color: var(--color-muted); }
+  .tilewrap { display: flex; flex-direction: column; gap: 16px; }
+  .stile { padding: 18px; border-radius: 12px; background: #F5F1EA; color: #1F2937; box-shadow: var(--pop); }
+  .stile .st-kw em { border-color: #E8590C; color: #B5400A; }
+  .st-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; margin-top: 14px; }
+  .st-type { grid-row: span 2; } .st-aa { font-size: 54px; font-weight: 700; line-height: 1; } .st-h { font-weight: 700; font-size: 17px; margin-top: 8px !important; } .st-b { font-size: 13px; color: #6b5f4f; }
+  .st-sw { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; } .st-sw i { aspect-ratio: 1; border-radius: 8px; border: 1px solid rgb(0 0 0 / 0.1); }
+  .st-ui { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .badge { padding: 4px 10px; border-radius: 999px; background: #D8F3DC; color: #1B5E20; font-size: 12px; font-weight: 600; }
+  .scale3 { display: grid; grid-template-columns: repeat(3, 1fr); border: 1.5px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .scale3 span { text-align: center; padding: 8px; font-size: 13px; color: var(--color-muted); } .scale3 small { display: block; font-family: var(--font-label-md); font-size: 10px; }
+  .scale3 .on { background: var(--color-primary); color: var(--color-on-primary); font-weight: 600; }
+  .fc { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .fcard { padding: 12px 14px; background: var(--color-surface-raised); border: 1.5px solid var(--line); border-radius: 10px; box-shadow: var(--pop); }
+  .fcard.wide { grid-column: 1 / -1; }
+  .spec { font-size: 15px; }
+  .lic { padding: 2px 8px; border-radius: 4px; background: var(--color-success); color: #0A0B0F; font-family: var(--font-label-md); font-size: 12px; margin-right: 6px; }
+  .pers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .pers span { font-size: 22px; } .pers small { display: block; font-family: var(--font-label-md); font-size: 10.5px; color: var(--color-muted); font-weight: 400; }
+  .rd { display: flex; flex-direction: column; gap: 12px; }
+  .rcol { padding: 14px 16px; border-radius: 10px; background: #FFFDF8; color: #222; box-shadow: var(--pop); }
+  .rcol .tag { color: #6b5f4f; } .rcol.bad { border-left: 4px solid var(--color-error); } .rcol.good { border-left: 4px solid var(--color-success); }
+  .rcol .txt { font-size: 14px; }
+  .ruler { display: flex; justify-content: space-between; font-family: var(--font-label-md); font-size: 11px; color: var(--color-muted); border-top: 1.5px solid var(--line); padding-top: 6px; }
+  .ruler .ideal { color: var(--color-success); font-weight: 700; }
+  .pal { display: grid; grid-template-columns: 160px auto 1fr; gap: 14px; align-items: center; }
+  .photo { aspect-ratio: 1; border-radius: 10px; background: var(--bg); position: relative; box-shadow: var(--pop); }
+  .drop { position: absolute; left: 40%; top: 35%; color: #fff; font-size: 26px; text-shadow: 0 0 0 3px #000; filter: drop-shadow(0 0 2px #000); }
+  .ramps { display: grid; gap: 14px; }
+  .rr { display: grid; grid-template-columns: repeat(8, 1fr); border-radius: 8px; overflow: hidden; border: 1.5px solid var(--line); } .rr i { height: 40px; }
+  .rr i:nth-child(5) { outline: 2px solid #fff; outline-offset: -4px; }
+  .rl { display: flex; justify-content: space-between; font-family: var(--font-label-md); font-size: 10.5px; color: var(--color-muted); margin-top: 4px !important; }
+  .ps { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: start; }
+  .pcol { display: flex; flex-direction: column; gap: 8px; }
+  .tok { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--color-surface-raised); font-family: var(--font-label-md); font-size: 12px; box-shadow: var(--pop); height: 36px; box-sizing: border-box; }
+  .tok i { width: 18px; height: 18px; border-radius: 4px; border: 1px solid rgb(255 255 255 / 0.15); flex: none; }
+  .tok.sem { border-color: var(--color-secondary); color: var(--color-secondary); }
+  .links { display: flex; flex-direction: column; gap: 8px; padding-top: 27px; } .links span { height: 36px; display: grid; place-items: center; color: var(--color-secondary); }
+  .status { grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+  .st { padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .st.ok { background: #D8F3DC; color: #1B5E20; } .st.warn { background: #FFF1C2; color: #7A4B00; } .st.err { background: #FFE0E3; color: #9F1239; }
+  .lay3 { display: flex; flex-direction: column; gap: 8px; }
+  .lrow3 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 14px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--color-surface-raised); box-shadow: var(--pop); }
+  .ln { min-width: 110px; font-family: var(--font-label-md); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-secondary); }
+  .down { text-align: center; font-family: var(--font-label-md); font-size: 11px; color: var(--color-muted); }
+  .fv { display: grid; grid-template-columns: 130px 1fr; border: 1.5px solid var(--line); border-radius: 10px; overflow: hidden; background: #2C2C2C; color: #eee; box-shadow: var(--pop); font-size: 12.5px; }
+  .fv-side { padding: 12px; border-right: 1px solid #444; display: flex; flex-direction: column; gap: 4px; }
+  .fv-side span { padding: 5px 8px; border-radius: 4px; } .fv-side .on { background: #0D99FF33; color: #7cc4ff; }
+  .fv-main { padding: 8px 12px; }
+  .fv-row { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 8px; padding: 7px 0; border-bottom: 1px solid #3a3a3a; align-items: center; }
+  .fv-row.head { font-family: var(--font-label-md); font-size: 10.5px; color: #aaa; text-transform: uppercase; letter-spacing: 0.08em; }
+  .fv-row span { display: flex; align-items: center; gap: 6px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .fv-row i { width: 14px; height: 14px; border-radius: 3px; flex: none; }
+  .ty { width: 16px; color: #aaa; font-weight: 400; text-align: center; }
+
+
+  /* Empat komponen */
+  .four { display: grid; gap: 8px; }
+  .fhead, .frow { display: grid; grid-template-columns: 110px 1fr 1fr; gap: 10px; align-items: stretch; }
+  .fhead span { font-family: var(--font-label-md); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-secondary); }
+  .fk { align-self: center; font-weight: 600; font-size: 13.5px; }
+  .scene, .app { padding: 10px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--color-surface-raised); min-height: 62px; display: flex; flex-direction: column; justify-content: center; gap: 6px; box-shadow: var(--pop); font-size: 11.5px; }
+  .scene { background: color-mix(in srgb, #E9C46A 6%, var(--color-surface-raised)); }
+  .shelves { display: flex; gap: 6px; } .shelves i { flex: 1; font-style: normal; text-align: center; padding: 14px 2px 4px; border-radius: 4px; border-top: 4px solid var(--h); background: var(--color-surface-overlay); font-size: 10.5px; }
+  .cats, .subs { display: flex; gap: 4px; flex-wrap: wrap; } .cats span, .subs span { padding: 3px 7px; border-radius: 999px; border: 1px solid var(--line); font-size: 10.5px; }
+  .cats .on { background: var(--color-primary); color: var(--color-on-primary); border-color: var(--color-primary); } .subs span { color: var(--color-muted); }
+  .sign { align-self: center; padding: 4px 12px; background: #2A9D8F; color: #fff; font-weight: 700; font-size: 11px; letter-spacing: 0.08em; border-radius: 3px; }
+  .aisle { height: 14px; margin: 0 20%; border-left: 2px solid var(--line); border-right: 2px solid var(--line); }
+  .tabbar { display: flex; gap: 4px; } .tabbar span { flex: 1; text-align: center; padding: 6px 2px; border-radius: 6px; border: 1px solid var(--line); font-size: 10.5px; } .tabbar .on { border-color: var(--color-primary); color: var(--color-primary); }
+  .tabbar.lab span { font-weight: 600; }
+  .map { position: relative; height: 40px; } .map .you { position: absolute; left: 6px; bottom: 4px; color: var(--color-secondary); } .map .path { position: absolute; left: 14px; right: 40px; bottom: 10px; border-bottom: 2px dashed var(--color-secondary); } .map .dest { position: absolute; right: 0; bottom: 2px; padding: 2px 6px; border: 1px solid var(--line); border-radius: 4px; font-size: 10.5px; }
+  .crumbs { font-size: 10.5px; color: var(--color-muted); } .crumbs b { color: var(--ink); }
+  .bubble { align-self: center; padding: 6px 10px; border-radius: 12px 12px 12px 2px; background: var(--color-surface-overlay); border: 1px solid var(--line); font-size: 11.5px; }
+  .search { display: flex; justify-content: space-between; padding: 7px 10px; border-radius: 999px; border: 1.5px solid var(--color-primary); } .search span { color: var(--color-muted); font-size: 10.5px; }
+  /* Lima prinsip */
+  .prin { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .pcell { display: flex; flex-direction: column; } .pcell > .mcard { flex: 1; justify-content: center; } .pcell > .mcard.row { align-items: center; }
+  .pcell { padding: 16px 16px 18px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--color-surface-raised); box-shadow: var(--pop); }
+  .pcell.wide { grid-column: 1 / -1; }
+  .mcard { padding: 14px 16px; border-radius: 8px; background: #FFFDF8; color: #222; display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; position: relative; }
+  .mcard.row { flex-direction: row; gap: 6px; justify-content: flex-start; }
+  .ms { color: #6b6257; font-size: 11.5px; }
+  .gb { padding: 5px 10px; border-radius: 6px; background: #ECE7DF; color: #555; font-size: 11.5px; }
+  .ob { padding: 5px 12px; border-radius: 6px; background: #E8590C; color: #fff; font-weight: 600; font-size: 11.5px; }
+  .ob.sm { align-self: flex-start; margin-top: 4px; padding: 3px 10px; font-size: 11px; }
+  .mcard.guide::before { content: ""; position: absolute; left: 10px; top: 2px; bottom: 2px; border-left: 1.5px dashed var(--color-secondary); }
+  .mcard.prox { gap: 16px; }
+  .grp { display: flex; flex-direction: column; gap: 2px; padding-left: 10px; border-left: 2px solid #E8590C; }
+  .cons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; } .cons .mcard { justify-content: flex-start; }
+  /* Template stylesheet */
+  .ss { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px; border-radius: 12px; background: #2C2C2C; border: 1.5px solid var(--line); box-shadow: var(--pop); color: #eee; }
+  .ss .wide { grid-column: 1 / -1; }
+  .ss-sec { padding: 10px; border-radius: 8px; background: #F5F1EA; color: #1F2937; }
+  .ss-sec .tag { color: #6b5f4f; margin-bottom: 6px !important; }
+  .ss .kw em { border-color: #E8590C; color: #B5400A; }
+  .mini-mood.six { grid-template-columns: repeat(6, 1fr); } .mini-mood.six i { height: 16px; }
+  .sw-line { display: flex; gap: 3px; align-items: center; } .sw-line i { flex: 1; height: 22px; border-radius: 4px; border: 1px solid rgb(0 0 0 / 0.08); } .sw-line b { width: 6px; }
+  .ladder { display: flex; flex-direction: column; line-height: 1.15; } .ladder span:first-child { font-weight: 700; }
+  .bars { display: flex; flex-direction: column; gap: 3px; } .bars span { height: 6px; background: #E8590C; border-radius: 2px; position: relative; } .bars small { position: absolute; left: calc(100% + 6px); top: -4px; font-family: var(--font-label-md); font-size: 9.5px; color: #6b5f4f; }
+  .radii { display: flex; gap: 6px; margin-top: 8px; } .radii span { padding: 4px 10px; border: 1.5px solid #1F2937; font-size: 10.5px; }
+  .comps { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; } .inp { padding: 6px 10px; border: 1.5px solid #D6CFC4; border-radius: 8px; background: #fff; color: #8A8178; font-size: 12px; } .comps .mcard { box-shadow: 0 1px 0 rgb(0 0 0 / 0.1); border: 1px solid #E3DED6; }
+  .ss .foot { color: #bbb; }
+
+
+  /* Bentuk flowchart */
+  .sh { display: inline-grid; place-items: center; position: relative; padding: 8px 12px; font-size: 12.5px; border: 1.5px solid var(--ink); background: var(--color-surface-raised); text-align: center; }
+  .sh.pill-sh { border-radius: 999px; } .sh.rect { border-radius: 4px; }
+  .sh.dia { width: 78px; height: 78px; padding: 0; border: 0; background: none; }
+  .sh.dia::before { content: ''; position: absolute; inset: 12px; transform: rotate(45deg); border: 1.5px solid var(--color-warning); background: var(--color-surface-raised); }
+  .sh.dia b { position: relative; font-weight: 600; font-size: 11.5px; color: var(--color-warning); }
+  .sh.xs { width: 22px; height: 12px; padding: 0; vertical-align: middle; margin-right: 6px; } .sh.dia.xs { width: 20px; height: 20px; } .sh.dia.xs::before { inset: 4px; }
+  .sh.xs2 { padding: 4px 6px; font-size: 10.5px; } .sh.dia.xs2 { width: 40px; height: 40px; } .sh.dia.xs2::before { inset: 7px; }
+  .sh.edge { border-style: dashed; border-color: var(--color-error); color: var(--color-error); }
+  .sh.hl { border-color: var(--color-secondary); background: color-mix(in srgb, var(--color-secondary) 14%, var(--color-surface-raised)); }
+  .fl { display: flex; flex-direction: column; gap: 22px; }
+  .flc { display: flex; align-items: center; gap: 6px; justify-content: center; flex-wrap: wrap; }
+  .flc i, .rv i, .rv-link i { font-style: normal; color: var(--color-muted); }
+  .legend { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; font-size: 12px; color: var(--color-muted); } .legend > span { display: flex; align-items: center; }
+  .legend i { font-style: normal; margin-right: 6px; }
+  .f2s { display: grid; grid-template-columns: auto auto 220px; gap: 16px; align-items: center; justify-content: center; }
+  .f2s-flow { display: flex; flex-direction: column; gap: 10px; }
+  .f2s .foot { grid-column: 1 / -1; }
+  .ti { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; }
+  .ti-spec { display: flex; flex-direction: column; align-items: center; } .ti-aa { font-family: var(--font-heading); font-size: 96px; font-weight: 700; line-height: 1; background: var(--gradient-brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .ti-meta { font-family: var(--font-label-md); font-size: 11px; color: var(--color-muted); text-align: center; }
+  .ti-card { padding: 16px; gap: 6px; }
+  .ti-tags { grid-column: 1 / -1; display: flex; gap: 10px; justify-content: center; } .ti-tags span { padding: 6px 14px; border-radius: 999px; border: 1.5px solid var(--color-secondary); font-size: 12.5px; }
+  .dn2 { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+  .dn-row { display: grid; grid-template-columns: 150px 40px 180px; align-items: center; }
+  .raw { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1.5px dashed var(--line); border-radius: 8px; font-family: var(--font-label-md); font-size: 13px; color: var(--color-muted); } .raw i { width: 16px; height: 16px; border-radius: 4px; }
+  .ar { font-style: normal; text-align: center; color: var(--color-secondary); font-size: 18px; }
+  .brief { display: grid; grid-template-columns: 200px 1fr; gap: 18px; align-items: center; }
+  .phone { padding: 14px 12px; border: 2px solid var(--ink); border-radius: 22px; display: grid; gap: 8px; background: var(--color-surface-raised); box-shadow: var(--pop); }
+  .ph-t { font-weight: 700; } .stand { display: flex; justify-content: space-between; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); font-size: 12px; } .stand span { color: var(--color-success); font-size: 11px; } .stand.off { opacity: 0.5; } .stand.off span { color: var(--color-error); }
+  .task .ftrack span.ok { border-color: var(--color-success); color: var(--color-success); }
+  .deliv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .dv { padding: 12px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--color-surface-raised); box-shadow: var(--pop); display: flex; flex-direction: column; gap: 8px; }
+  .mini-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-height: 90px; align-content: center; } .mini-flow.v { flex-direction: column; }
+  .sketch.tiny { padding: 8px; gap: 6px; border-radius: 12px; min-height: 80px; } .sketch.tiny .sk-btn { padding: 4px; font-size: 11px; } .sketch.tiny .sk-box { min-height: 18px; padding: 4px; }
+  .board { position: relative; min-height: 90px; border-radius: 8px; background: color-mix(in srgb, var(--color-bg) 50%, transparent); border: 1px dashed var(--line); } .board .mini-f { position: absolute; left: 10px; top: 14px; width: 60px; height: 50px; border: 1.5px solid var(--line); border-radius: 4px; } .photo-s { position: absolute; right: 12px; top: 18px; padding: 10px; background: #FFFDF8; border-radius: 3px; transform: rotate(4deg); box-shadow: var(--pop); }
+  .rv { display: flex; flex-direction: column; gap: 22px; align-items: center; }
+  .rv-flow { position: relative; display: flex; align-items: center; gap: 8px; padding: 18px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--color-surface-raised); }
+  .rv-branch { display: flex; flex-direction: column; gap: 8px; font-size: 12px; } .rv-branch .yes { color: var(--color-success); } .rv-branch .no { color: var(--color-error); border: 1.5px dashed var(--color-error); padding: 3px 6px; border-radius: 4px; }
+  .rv-link { position: relative; display: flex; align-items: center; gap: 10px; }
+  .chk { position: absolute; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 999px; background: var(--color-success); color: #0A0B0F; font-family: var(--font-label-md); font-size: 11px; font-weight: 700; right: -10px; top: -10px; z-index: 2; }
+  .recap3 { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 10px; align-items: center; } .recap3 .foot { grid-column: 1 / -1; }
+  .rc { padding: 12px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--color-surface-raised); box-shadow: var(--pop); min-height: 150px; }
+  .ckf { display: flex; flex-direction: column; gap: 18px; }
+  .ck-canvas { display: grid; grid-template-areas: 'a b c d' '. . f e'; grid-template-columns: auto auto auto auto; gap: 26px 18px; align-items: center; justify-content: center; padding: 24px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--color-surface-raised); }
+  .ck-canvas .sh.dia { width: 96px; height: 96px; } .lbl { font-size: 11.5px; color: var(--color-muted); position: relative; padding: 4px 8px; }
+  .ckv { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; }
+  .ck-screen { gap: 8px; padding: 18px; } .ck-screen p { position: relative; } .ck-sw { position: relative; display: flex; gap: 6px; } .ck-sw i { width: 22px; height: 22px; border-radius: 5px; }
+  .ck-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 13px; } .ck-legend li { display: flex; gap: 8px; align-items: center; margin: 0; } .ck-legend b { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 999px; background: var(--color-success); color: #0A0B0F; font-family: var(--font-label-md); font-size: 11px; }
+  .vrec { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .vr { display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--color-surface-raised); box-shadow: var(--pop); min-height: 120px; }
+  .vr-n { font-family: var(--font-label-md); font-size: 11px; color: var(--color-secondary); } .vr-g { font-size: 26px; letter-spacing: 0.08em; color: var(--color-primary); flex: 1; display: grid; place-items: center; } .vr-t { font-weight: 600; font-size: 13.5px; }
+  .nx { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .nxc { padding: 12px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--color-surface-raised); box-shadow: var(--pop); display: flex; flex-direction: column; gap: 10px; }
+  .al { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; } .ob.hov { background: #C24A08; } .ob.dis { background: #D9D2C8; color: #8A8178; }
+  .modes { display: flex; gap: 6px; } .modes .mcard { flex: 1; text-align: center; padding: 14px 6px; } .modes .dark { background: #1F1B16; color: #F5F1EA; }
+
+  @media (max-width: 640px) {
+    .deliv, .brief, .ti, .ckv, .vrec, .nx, .recap3, .f2s, .prin, .ss, .cons, .pillars, .pov, .mvf, .pair, .gains, .annot, .ingr, .mist, .dir, .fc, .pal, .st-grid, .rules { grid-template-columns: 1fr; }
+    .arrow { transform: rotate(90deg); justify-self: center; }
+    .jtrack { grid-template-columns: repeat(3, 1fr); }
+    .lrow { grid-template-columns: repeat(3, auto); }
+  }
+</style>

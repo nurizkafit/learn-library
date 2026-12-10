@@ -12,6 +12,10 @@ const ui = {
     'lesson.next': 'Selanjutnya',
     'sources.title': 'Sumber',
     'draft': 'Draf',
+    'reader.onThisPage': 'Di halaman ini',
+    'reader.toggleNav': 'Buka/tutup navigasi',
+    'reader.allSources': 'Semua sumber materi',
+    'reader.chapter': 'Bab',
   },
   en: {
     'catalog.title': 'Courses',
@@ -24,6 +28,10 @@ const ui = {
     'lesson.next': 'Next',
     'sources.title': 'Sources',
     'draft': 'Draft',
+    'reader.onThisPage': 'On this page',
+    'reader.toggleNav': 'Toggle navigation',
+    'reader.allSources': 'All course sources',
+    'reader.chapter': 'Chapter',
   },
 } as const;
 

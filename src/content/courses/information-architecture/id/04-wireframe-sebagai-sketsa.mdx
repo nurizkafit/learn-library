@@ -1,0 +1,66 @@
+---
+title: Wireframe sebagai sketsa
+order: 4
+summary: Wireframe adalah sketsa dari satu langkah di flow, bukan desain yang dirapikan.
+---
+import ConceptArt from '@/components/art/ConceptArt.astro';
+import Callout from '@/components/ui/Callout.astro';
+import FlowToSketch from '@/components/motion/FlowToSketch';
+import FidelityMorph from '@/components/motion/FidelityMorph';
+
+Wireframe sering dipahami sebagai "kotak-kotak abu-abu yang rapi". Di sesi ini, wireframe punya arti yang lebih sederhana: **representasi sketsa dari satu langkah di flow**. Flow (flowchart atau BPMN) menjadi sumbernya. Sketsa hanya memperlihatkan langkah itu dalam bentuk layar.
+
+<ConceptArt name="ia-flow-to-sketch" title="Dari flow ke sketsa" />
+
+## Satu kotak di flow = satu sketsa screen
+
+Isi sketsa diturunkan dari flow. Untuk setiap langkah, tanyakan dua hal:
+
+1. **Data apa yang user perlu lihat** di langkah ini?
+2. **Aksi apa yang bisa user lakukan**, dan ke mana aksi itu membawa user?
+
+Klik langkah di flow (atau pakai tombol panah) untuk melihat sketsanya tergambar.
+
+<FlowToSketch client:visible title="Dari flow checkout ke sketsa" />
+
+Perhatikan sketsa untuk decision "Stok ada?". Jalur "tidak" di flow juga butuh layar. Edge case yang tidak pernah disketsa biasanya menjadi layar yang terlupa saat development.
+
+## Fidelity secara singkat
+
+**Fidelity** adalah seberapa mirip sebuah rancangan dengan produk akhir. Semakin tinggi fidelity, semakin mahal untuk diubah. Di sesi ini, sketsa sudah cukup.
+
+<FidelityMorph client:visible title="Satu screen, tiga fidelity" />
+
+| Fidelity | Isi | Cocok untuk |
+| --- | --- | --- |
+| **Sketsa** | Coretan tangan, teks seadanya | Menguji struktur dan alur, cepat dibuang |
+| **Lo-fi** | Kotak dan garis rapi, tanpa gaya | Menyepakati layout dasar |
+| **Mid-fi** | Teks asli, jarak dan perataan | Uji konten dan prioritas |
+| **Hi-fi** | Warna, font, komponen final | Dibahas di sesi visual design |
+
+## Anotasi intent
+
+Anotasi adalah catatan kecil di samping sketsa yang menjelaskan **maksud**, bukan tampilan. Contoh:
+
+- "Tombol nonaktif kalau stok habis."
+- "Gagal bayar → kembali ke layar ini, keranjang tidak hilang."
+- "Cek jangkauan di sini, sebelum user membayar."
+
+Setiap anotasi sebaiknya terhubung ke decision atau edge case di flow. Dengan begitu sketsa dan flow saling menjelaskan.
+
+<ConceptArt name="ia-annotation" title="Anotasi intent pada sketsa" />
+
+## Sketsa sebagai input AI dan handoff
+
+Flow + sketsa + anotasi adalah bahan yang jauh lebih berguna untuk prompt AI atau untuk handoff ke developer, dibandingkan kotak abu-abu yang rapi tanpa penjelasan. AI bisa merapikan tampilan dengan cepat. AI tidak bisa menebak keputusan yang tidak pernah kamu tulis.
+
+<Callout type="tip">Saat workshop, gambar sketsa di kertas dengan spidol. Spidol memaksa kamu fokus ke struktur, karena detail kecil tidak bisa digambar.</Callout>
+
+<ConceptArt name="ia-handoff" title="Bahan untuk AI dan handoff" />
+
+## Ringkasan
+
+- Wireframe = sketsa dari satu langkah di flow.
+- Isi sketsa: data yang tampil + aksi yang bisa dilakukan.
+- Fidelity naik = biaya perubahan naik. Mulai dari sketsa.
+- Anotasi menjelaskan intent dan menghubungkan sketsa ke edge case.

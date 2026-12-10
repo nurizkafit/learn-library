@@ -1,0 +1,58 @@
+---
+title: Workshop dan review
+order: 5
+summary: Brief app pesan makanan kantin. Flowchart 3–5 langkah dan satu sketsa screen dengan anotasi.
+---
+import ConceptArt from '@/components/art/ConceptArt.astro';
+import Callout from '@/components/ui/Callout.astro';
+import WorkshopTimer from '@/components/motion/WorkshopTimer';
+import { workshopPhases } from '../data';
+
+## Brief
+
+**App pesan makanan kantin kampus.** User memesan makanan dari salah satu stand di kantin, lalu mengambil makanannya saat sudah siap.
+
+Kamu tidak perlu merancang seluruh app. Pilih satu tugas utama, misalnya "pesan satu menu dan ambil saat siap".
+
+<ConceptArt name="ia-brief" title="App pesan makanan kantin" />
+
+## Yang perlu kamu hasilkan
+
+1. **Flowchart 3–5 langkah** di FigJam, dengan minimal **1 decision** dan **1 edge case**.
+2. **Sketsa 1 screen utama** di kertas, dengan **anotasi intent**.
+3. **Foto sketsa** dan unggah ke board, di samping flow kamu.
+
+<Callout type="tip">Contoh edge case untuk kantin: menu habis, stand tutup, pesanan belum siap saat user datang, user membatalkan pesanan. Pilih satu saja.</Callout>
+
+<ConceptArt name="ia-deliverables" title="Tiga hasil workshop" />
+
+## Timer
+
+<WorkshopTimer client:visible title="Workshop IA" phases={workshopPhases} />
+
+| Waktu | Aktivitas | Media |
+| --- | --- | --- |
+| 2' | Pemateri membacakan brief dan menunjukkan template | FigJam |
+| 10' | Flowchart 3–5 langkah, minimal 1 decision dan 1 edge case | FigJam |
+| 6' | Sketsa 1 screen utama di kertas, dengan anotasi | Kertas |
+| 2' | Foto sketsa, unggah ke board di samping flow | FigJam |
+
+## Review (5 menit)
+
+Pemateri memilih 1–2 hasil peserta dan membahasnya dengan tiga pertanyaan:
+
+1. **Apakah setiap decision punya dua jalur?**
+2. **Apakah ada edge case, dan apakah jalur itu berakhir dengan jelas?**
+3. **Apakah sketsa sesuai dengan langkah di flow?** Data dan aksi di sketsa harus bisa ditunjuk asalnya di flow.
+
+<ConceptArt name="ia-review" title="Yang dicek saat review" />
+
+## Penutup
+
+- **IA**: susun informasi menurut cara user berpikir.
+- **Flow**: pilih diagram sesuai POV. Flowchart adalah titik awal yang paling berguna.
+- **Wireframe**: sketsa dari satu langkah di flow, dengan anotasi intent.
+
+Simpan flow dan sketsa kamu. Di sesi visual design, sketsa ini menjadi bahan untuk membuat satu screen dengan stylesheet kamu sendiri.
+
+<ConceptArt name="ia-recap" title="IA → flow → wireframe" />

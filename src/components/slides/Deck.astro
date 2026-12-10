@@ -7,7 +7,7 @@ import { site } from '@/config/site';
 import RevealDeck from './engines/reveal/RevealDeck.astro';
 import NativeDeck from './engines/native/NativeDeck.astro';
 
-interface Props { title: string; locale: string }
+interface Props { title: string; locale: string; kicker?: string }
 const props = Astro.props;
 ---
 {site.slidesEngine === 'native'
