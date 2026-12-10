@@ -3,6 +3,7 @@ title: Wireframe sebagai sketsa
 order: 4
 summary: Wireframe adalah sketsa dari satu langkah di flow, bukan desain yang dirapikan.
 ---
+import ConceptArt from '@/components/art/ConceptArt.astro';
 import Callout from '@/components/ui/Callout.astro';
 import FlowToSketch from '@/components/motion/FlowToSketch';
 import FidelityMorph from '@/components/motion/FidelityMorph';
@@ -45,11 +46,15 @@ Anotasi adalah catatan kecil di samping sketsa yang menjelaskan **maksud**, buka
 
 Setiap anotasi sebaiknya terhubung ke decision atau edge case di flow. Dengan begitu sketsa dan flow saling menjelaskan.
 
+<ConceptArt name="ia-annotation" title="Anotasi intent pada sketsa" />
+
 ## Sketsa sebagai input AI dan handoff
 
 Flow + sketsa + anotasi adalah bahan yang jauh lebih berguna untuk prompt AI atau untuk handoff ke developer, dibandingkan kotak abu-abu yang rapi tanpa penjelasan. AI bisa merapikan tampilan dengan cepat. AI tidak bisa menebak keputusan yang tidak pernah kamu tulis.
 
 <Callout type="tip">Saat workshop, gambar sketsa di kertas dengan spidol. Spidol memaksa kamu fokus ke struktur, karena detail kecil tidak bisa digambar.</Callout>
+
+<ConceptArt name="ia-handoff" title="Bahan untuk AI dan handoff" />
 
 ## Ringkasan
 

@@ -406,7 +406,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .lesson-steps :global(.av-head) { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); padding: 14px var(--space-lg); border-bottom: 1px solid var(--color-border); font-family: var(--font-label-md); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
   .lesson-steps :global(.av-kicker) { color: var(--color-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .lesson-steps :global(.av-kind) { color: var(--color-muted); padding: 3px 10px; border: 1px solid var(--color-border); border-radius: 999px; flex: none; }
-  .lesson-steps :global(.av-body) { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: var(--space-lg); padding: var(--space-xl); overflow: auto; background-image: linear-gradient(var(--color-border) 1px, transparent 1px), linear-gradient(90deg, var(--color-border) 1px, transparent 1px); background-size: 32px 32px; background-position: -1px -1px; background-color: color-mix(in srgb, var(--color-bg) 55%, transparent); }
+  .lesson-steps :global(.av-body) { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: safe center; gap: var(--space-lg); padding: var(--space-xl); overflow: auto; background-image: linear-gradient(var(--color-border) 1px, transparent 1px), linear-gradient(90deg, var(--color-border) 1px, transparent 1px); background-size: 32px 32px; background-position: -1px -1px; background-color: color-mix(in srgb, var(--color-bg) 55%, transparent); }
   @keyframes av-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   .lesson-steps :global(.lstep-auto:not([hidden]) [style*='--d']) { animation: av-in 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--d) * 70ms); }
   @media (prefers-reduced-motion: reduce) { .lesson-steps :global(.lstep-auto [style*='--d']) { animation: none; } }
@@ -456,7 +456,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     .lesson-steps.is-ready > :global(*) { margin-bottom: 24px; zoom: 1 !important; }
     .lesson-steps :global(.lstep-text) { box-shadow: none; }
     .lnav, .lesson-foot { display: none; }
-    .lesson-steps :global(.lstep-auto) { display: none !important; }
+    .lesson-steps :global(.lstep-auto:not(.is-art)) { display: none !important; }
     .lesson-steps :global(.lstep-moved) { display: revert !important; }
   }
 </style>

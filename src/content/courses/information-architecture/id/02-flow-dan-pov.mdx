@@ -4,14 +4,19 @@ order: 2
 summary: Satu proses bisa digambar dengan banyak diagram. Tentukan dulu POV-nya, lalu pilih diagram.
 ---
 import Callout from '@/components/ui/Callout.astro';
+import ConceptArt from '@/components/art/ConceptArt.astro';
 import MorphDiagram from '@/components/motion/MorphDiagram';
 import { orderLabels, orderViews } from '../data';
 
 Di bab sebelumnya kita sudah menyusun informasi. Sekarang pertanyaannya berubah: **siapa yang memakai informasi itu, dan alur ini dilihat dari POV siapa?** User, sistem, bisnis, atau tim operasional? POV menentukan diagram yang paling berguna.
 
+<ConceptArt name="ia-pov" title="Satu proses, banyak POV" />
+
 ## Kenapa flow
 
 Site map menunjukkan **apa** yang ada. Flow menunjukkan **bagaimana** user bergerak untuk menyelesaikan tugas. Keduanya saling melengkapi: site map tanpa flow tidak tahu urutan, flow tanpa site map tidak tahu letak.
+
+<ConceptArt name="ia-map-vs-flow" title="Site map dan flow" />
 
 ## Journey vs flow
 
@@ -19,6 +24,9 @@ Nielsen Norman Group membedakan dua hal yang sering tertukar:
 
 - **User journey**: luas dan holistik. Mencakup banyak channel dan waktu yang panjang (hari sampai bulan), termasuk pikiran dan emosi user. Biasanya digambar sebagai journey map.
 - **User flow**: sempit dan detail. Satu tugas di satu produk, berisi aksi user dan respons sistem. Biasanya digambar sebagai wireflow, flowchart, atau task diagram.
+
+
+<ConceptArt name="ia-journey-vs-flow" title="Journey vs flow" />
 
 ## Satu flow, banyak cara menggambar
 
