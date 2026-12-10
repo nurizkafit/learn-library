@@ -1,4 +1,5 @@
-// Export PDF dari halaman materi (satu sumber). Satu halaman PDF per langkah, plus sampul tiap bab.
+// Export PDF dari halaman materi (satu sumber). Halaman perkenalan, sampul tiap bab, lalu satu halaman per langkah
+// (langkah dengan diagram bertahap: satu halaman per tahap; card sort: kosong dan versi toko).
 // Tampilan sama dengan mode presentasi: semua poin tampil, diagram di langkah akhir.
 // Jalankan setelah `npm run build`. Hasil: dist/<slug>/materi.pdf (dan dist/en/<slug>/materi.pdf).
 // Butuh Playwright + Chromium: `npm i -D playwright && npx playwright install chromium`.
@@ -63,6 +64,12 @@ try {
       const [p] = await merged.copyPages(doc, [0]);
       merged.addPage(p);
     };
+    // Halaman perkenalan pembicara di awal PDF.
+    if (existsSync(join(DIST, course, 'perkenalan', 'index.html'))) {
+      await page.goto(`http://localhost:${PORT}${course}/perkenalan/`, { waitUntil: 'networkidle' });
+      await page.waitForTimeout(1500);
+      await snap();
+    }
     for (let n = 1; existsSync(join(DIST, course, String(n), 'index.html')); n++) {
       await page.goto(`http://localhost:${PORT}${course}/${n}/?export=1`, { waitUntil: 'networkidle' });
       await page.waitForFunction(() => 'navigator' in window && window.__lessonExport, null, { timeout: 15000 });
@@ -71,8 +78,12 @@ try {
       await snap();
       const count = await page.evaluate(() => window.__lessonExport.count);
       for (let i = 0; i < count; i++) {
-        await page.evaluate((k) => window.__lessonExport.go(k), i);
-        await snap();
+        // Satu halaman per tahap diagram (tab) supaya isi tiap tab tetap ada di PDF.
+        const views = await page.evaluate((k) => window.__lessonExport.views(k), i);
+        for (let v = 0; v < views; v++) {
+          await page.evaluate(([k, t]) => window.__lessonExport.go(k, t), [i, views > 1 ? v : -1]);
+          await snap();
+        }
       }
     }
     await page.close();

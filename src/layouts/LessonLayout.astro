@@ -652,14 +652,24 @@ const pad = (n: number) => String(n).padStart(2, '0');
     (window as unknown as { __lessonExport: object }).__lessonExport = {
       count: steps.length,
       cover() { show(0, false); setCover(true); },
-      async go(i: number) {
+      // Jumlah snapshot untuk langkah i: satu per tahap diagram, atau 2 untuk card sort (kosong, versi toko).
+      async views(i: number) {
+        setCover(false);
+        show(i, false);
+        await new Promise((r) => setTimeout(r, 400));
+        if (csOf(i)) return 2;
+        const st = stageState(stageOf(i));
+        return st && st.total > 1 ? st.total : 1;
+      },
+      async go(i: number, k = -1) {
         setCover(false);
         show(i, false);
         shown = frags[i].length;
         applyFrags();
         await new Promise((r) => setTimeout(r, 400));
+        if (csOf(i)) csView(i, k === 0 ? 'empty' : 'store');
         const el = stageOf(i), st = stageState(el);
-        if (el && st && st.total > 1) el.dispatchEvent(new CustomEvent('mstage:go', { detail: { to: st.total - 1 } }));
+        if (el && st && st.total > 1) el.dispatchEvent(new CustomEvent('mstage:go', { detail: { to: k < 0 ? st.total - 1 : Math.min(k, st.total - 1) } }));
         await new Promise((r) => setTimeout(r, 1200));
         fit();
       },
