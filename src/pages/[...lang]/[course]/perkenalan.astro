@@ -32,9 +32,9 @@ const home = localePath(locale, `/${course.id}`);
         <h1 class="intro-name"><span class="intro-hi">Halo, saya</span> {speaker.name}</h1>
         <p class="intro-role">{speaker.role} · {speaker.location}</p>
         <p class="intro-lead">{speaker.lead}</p>
-        <dl class="intro-list">
-          {speaker.highlights.map((h) => (<div><dt>{h.k}</dt><dd>{h.v}</dd></div>))}
-        </dl>
+        <ul class="intro-list">
+          {speaker.highlights.map((h) => <li>{h}</li>)}
+        </ul>
         <p class="intro-focus">{speaker.focus.map((f) => <span>{f}</span>)}</p>
         <p class="intro-actions no-print">
           <a class="btn btn-primary" href={first}>Mulai materi →</a>
@@ -67,14 +67,15 @@ const home = localePath(locale, `/${course.id}`);
   .intro-hi { display: block; font-size: 0.45em; letter-spacing: -0.01em; color: var(--color-muted); font-weight: 500; margin-bottom: 0.2em; }
   .intro-role { margin: var(--space-md) 0 0; font-family: var(--font-label-md); font-size: 13px; letter-spacing: 0.04em; color: var(--color-primary); }
   .intro-lead { margin: var(--space-lg) 0 0; font-size: 1.2rem; line-height: 1.55; color: var(--color-text); max-width: 56ch; }
-  .intro-list { margin: var(--space-lg) 0 0; display: grid; gap: 10px; }
-  .intro-list div { display: grid; grid-template-columns: 8.5em 1fr; gap: var(--space-md); padding-top: 10px; border-top: 1px solid var(--color-border); }
-  .intro-list dt { font-family: var(--font-label-md); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-muted); padding-top: 3px; }
-  .intro-list dd { margin: 0; line-height: 1.5; }
+  .intro-list { list-style: none; margin: var(--space-lg) 0 0; padding: 0; display: grid; gap: 10px; }
+  .intro-list li { display: flex; gap: 12px; align-items: baseline; padding-top: 10px; border-top: 1px solid var(--color-border); font-size: 1.1rem; line-height: 1.45; white-space: nowrap; }
+  .intro-list li::before { content: '▸'; color: var(--color-secondary); font-family: var(--font-label-md); }
+  /* Tidak ada kata yang jatuh sendirian di baris baru */
+  .intro-name, .intro-role, .intro-lead { text-wrap: balance; }
   .intro-focus { display: flex; flex-wrap: wrap; gap: 8px; margin: var(--space-lg) 0 0; }
   .intro-focus span { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--color-outline); font-size: 13px; color: var(--color-muted); }
   .intro-actions { display: flex; align-items: center; gap: var(--space-lg); margin: var(--space-xl) 0 0; }
   .intro-web { font-family: var(--font-label-md); font-size: 13px; color: var(--color-secondary); text-decoration: none; }
-  @media (max-width: 820px) { .intro-in { grid-template-columns: 1fr; } .intro-photo { max-width: 280px; } .intro-list div { grid-template-columns: 1fr; gap: 2px; } }
+  @media (max-width: 820px) { .intro-in { grid-template-columns: 1fr; } .intro-photo { max-width: 280px; } .intro-list li { white-space: normal; } }
   @media (prefers-reduced-motion: reduce) { .intro-in { animation: none; } }
 </style>
