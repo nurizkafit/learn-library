@@ -473,6 +473,17 @@ const pad = (n: number) => String(n).padStart(2, '0');
       f.classList.toggle('is-pending', on && k >= shown);
       f.classList.toggle('is-focus', on && k === shown - 1 && shown < list.length + 1);
     }));
+    // Poin aktif selalu terlihat: panel ikut menggulir saat poin berikutnya muncul.
+    const focus = present() && !exporting ? frags[cur][shown - 1] : null;
+    if (focus) {
+      const panel = steps[cur].panel;
+      const pr = panel.getBoundingClientRect(), fr = focus.getBoundingClientRect();
+      const pad = 24;
+      if (fr.bottom > pr.bottom - pad || fr.top < pr.top + pad) {
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        panel.scrollTo({ top: panel.scrollTop + (fr.top - pr.top) - pad * 3, behavior: reduce ? 'auto' : 'smooth' });
+      }
+    }
   }
   function setWide(on: boolean) {
     wideOn = on;
