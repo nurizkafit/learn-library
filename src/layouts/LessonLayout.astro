@@ -236,7 +236,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       table.after(ul);
     });
     // Daftar di panel: istilah → kartu (2 istilah → perbandingan berdampingan), lainnya → penanda khusus.
-    panel.querySelectorAll<HTMLElement>(':scope > ul, :scope > ol').forEach((list) => {
+    panel.querySelectorAll<HTMLElement>(':scope > ul:not(.lterms), :scope > ol:not(.lterms)').forEach((list) => {
       const items = [...list.children] as HTMLElement[];
       const lead = (li: HTMLElement) => { const f = li.firstChild; return f instanceof HTMLElement && (f.tagName === 'STRONG' || f.tagName === 'B') ? f : null; };
       if (items.length >= 2 && items.every(lead)) {
@@ -468,11 +468,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .lesson-steps :global(.ltable-cards .lt-desc) { display: grid; gap: 4px; }
   .lesson-steps :global(.lt-row) { display: grid; grid-template-columns: 8.5em 1fr; gap: 10px; color: var(--color-text); }
   .lesson-steps :global(.lt-k) { font-family: var(--font-label-md); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); padding-top: 3px; }
-  .lesson-steps :global(.lstep-text ul.ltable-cards li) { flex-direction: column !important; gap: 8px; }
+  .lesson-steps :global(.lstep-text ul.ltable-cards li) { flex-direction: column !important; gap: 6px; }
+  .lesson-steps :global(.lstep-text ul.ltable-cards) { gap: 8px; }
   .lesson-steps :global(.lstep-text .lterms) { list-style: none; padding: 0; margin: var(--space-md) 0; display: grid; gap: 10px; }
   .lesson-steps :global(.lstep-text .lterms.is-vs) { grid-template-columns: 1fr 1fr; gap: 26px; position: relative; }
   .lesson-steps :global(.lstep-text .lterms.is-vs)::after { content: 'vs'; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 999px; background: var(--color-bg); border: 1.5px solid var(--color-outline); font-family: var(--font-label-md); font-size: 11px; color: var(--color-muted); }
-  .lesson-steps :global(.lstep-text .lterms li) { margin: 0; padding: 14px 16px; border: 1.5px solid var(--color-outline); border-top: 3px solid var(--color-primary); border-radius: 10px; background: color-mix(in srgb, var(--color-bg) 45%, transparent); box-shadow: 2px 3px 0 rgb(0 0 0 / 0.45); display: flex; flex-direction: column; gap: 6px; }
+  .lesson-steps :global(.lstep-text .lterms li) { margin: 0; padding: 12px 16px; border: 1.5px solid var(--color-outline); border-top: 3px solid var(--color-primary); border-radius: 10px; background: color-mix(in srgb, var(--color-bg) 45%, transparent); box-shadow: 2px 3px 0 rgb(0 0 0 / 0.45); display: flex; flex-direction: column; gap: 6px; }
   .lesson-steps :global(.lstep-text .lterms li:nth-child(3n+2)) { border-top-color: var(--color-secondary); }
   .lesson-steps :global(.lstep-text .lterms li:nth-child(3n)) { border-top-color: #ff6bcb; }
   .lesson-steps :global(.lstep-text .lterms:not(.is-vs) li) { flex-direction: row; align-items: baseline; gap: 12px; border-top-width: 1.5px; border-left: 3px solid var(--color-primary); }
