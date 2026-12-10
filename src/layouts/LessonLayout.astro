@@ -721,7 +721,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .lesson-steps.is-ready > :global(.lstep-text) { grid-column: 2; }
   .lesson-steps.is-ready > :global(.lstep-text) { align-self: stretch; }
   .lesson-steps :global(.lstep-text) {
-    min-height: 0; max-height: 100%; overflow-y: auto; display: flex; flex-direction: column;
+    min-height: 0; max-height: 100%; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column;
     padding: var(--space-lg); border: 1.5px solid var(--color-outline); border-radius: 14px;
     background: var(--color-surface-raised); box-shadow: 3px 4px 0 rgb(0 0 0 / 0.55);
   }
