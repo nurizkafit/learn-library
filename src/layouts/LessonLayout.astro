@@ -426,6 +426,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
       root.classList.add('has-side');
     }
     [...side.querySelectorAll('li')].forEach((li, k) => li.classList.toggle('is-active', k === st.step));
+    const on = side.querySelectorAll('li')[st.step] as HTMLElement | undefined;
+    if (on) requestAnimationFrame(() => { const sr = side!.getBoundingClientRect(), r = on.getBoundingClientRect(); if (r.bottom > sr.bottom || r.top < sr.top) side!.scrollTo({ top: side!.scrollTop + r.top - sr.top - 12, behavior: 'smooth' }); });
     const terms = [...steps[cur].panel.querySelectorAll<HTMLElement>('.lterms > li')];
     const act = side.querySelectorAll('li')[st.step] as HTMLElement | undefined;
     terms.forEach((t, k) => t.classList.toggle('is-current', act?.dataset.term === String(k)));
@@ -760,17 +762,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .lesson-steps :global(.is-frag.is-focus) { opacity: 1; position: relative; }
   .lesson-steps :global(.lterms > li.is-frag.is-focus) { border-color: var(--color-primary) !important; box-shadow: 0 0 0 3px rgb(139 124 255 / 0.18); }
 
-  /* Daftar langkah diagram di kiri (mode, POV, kegunaan) */
+  /* Daftar langkah diagram: di dalam kartu visual, kolom kiri di bawah header kartu */
   @media (min-width: 961px) {
-    .lesson-steps.is-ready.has-side { grid-template-columns: minmax(210px, 260px) minmax(0, 1fr) minmax(0, 0.85fr); }
-    .reader[data-present='on'] .lesson-steps.is-ready.has-side { grid-template-columns: minmax(230px, 290px) minmax(0, 1.5fr) minmax(0, 0.85fr); }
-    .lesson-steps.has-side > :global(.lstep-visual:not([hidden])) { grid-column: 2 !important; }
-    .lesson-steps.has-side > :global(.lstep-text) { grid-column: 3; }
     .lesson-steps.has-side :global(.lstep-sub) { display: none; }
     .lesson-steps.has-side :global(.is-in-side) { display: none !important; }
+    .lesson-steps.has-side > :global(.lstep-visual:not([hidden]) .mstage-main) { padding-left: var(--side-w); }
   }
-  .lesson-steps :global(.lside) { grid-column: 1; min-height: 0; overflow-y: auto; align-self: stretch; scrollbar-width: thin; }
-  .lesson-steps :global(.lside[hidden]) { display: none !important; }
+  .lesson-steps { --side-w: clamp(200px, 22%, 270px); }
+  .lesson-steps :global(.lside) { grid-column: 1; z-index: 2; position: relative; align-self: stretch; width: var(--side-w); margin: 58px 0 2px 2px; padding: 12px 10px 12px 12px; border-right: 1px solid var(--color-border); border-radius: 0 0 0 12px; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
   .lesson-steps :global(.lside ol) { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; position: relative; }
   .lesson-steps :global(.lside li) { border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface-raised); transition: border-color var(--duration-quick) var(--ease-out), background-color var(--duration-quick) var(--ease-out); }
   .lesson-steps :global(.lside li.is-active) { border-color: var(--color-primary); background: color-mix(in srgb, var(--color-primary) 9%, var(--color-surface-raised)); box-shadow: 2px 3px 0 rgb(0 0 0 / 0.5); }
