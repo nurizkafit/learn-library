@@ -5,6 +5,8 @@ import react from '@astrojs/react';
 import { locales, defaultLocale } from './src/config/site.ts';
 
 export default defineConfig({
+  // Toolbar dev Astro (ikon di bawah layar) disembunyikan; tidak tampil saat presentasi.
+  devToolbar: { enabled: false },
   site: 'https://learn.nurizka.com',
   // Output statis: Cloudflare Pages cukup menyajikan folder dist/.
   output: 'static',
