@@ -55,6 +55,8 @@ const lessons = defineCollection({
     summary: z.string().optional(),
     // Bahan pendukung (mis. cheat sheet): tidak masuk daftar bab, dibuka lewat tombol di topbar.
     resource: z.boolean().default(false),
+    // Label pendek per judul h2 untuk stepper bawah, maks. ~3 kata.
+    stepLabels: z.record(z.string(), z.string()).optional(),
     path: z.string().optional(), // bukan "slug": glob loader memakai slug sebagai id entri
   }),
 });
