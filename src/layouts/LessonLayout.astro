@@ -505,10 +505,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
       const panel = steps[cur].panel;
       const pr = panel.getBoundingClientRect(), fr = focus.getBoundingClientRect();
       const pad = 24;
-      if (fr.bottom > pr.bottom - pad || fr.top < pr.top + pad) {
-        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        panel.scrollTo({ top: panel.scrollTop + (fr.top - pr.top) - pad * 3, behavior: reduce ? 'auto' : 'smooth' });
-      }
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // Gulir seperlunya saja: poin pertama = kembali ke atas; poin lain hanya digeser sampai bagian bawahnya terlihat,
+      // tanpa menggeser bagian atasnya keluar dari panel.
+      let top = panel.scrollTop;
+      if (shown <= 1) top = 0;
+      else if (fr.bottom > pr.bottom - pad) top += Math.min(fr.bottom - (pr.bottom - pad), fr.top - (pr.top + pad));
+      else if (fr.top < pr.top + pad) top += fr.top - (pr.top + pad);
+      if (Math.abs(top - panel.scrollTop) > 2) panel.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' });
     }
   }
   function setWide(on: boolean) {
