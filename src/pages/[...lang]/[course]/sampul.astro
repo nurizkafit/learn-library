@@ -24,10 +24,10 @@ const lessons = await getLessons(course.id, locale);
   <main class="cv">
     <div class="cv-in">
       <div class="cv-main">
-        <p class="label cv-k">Materi kelas{course.data.duration ? ` · ${course.data.duration}` : ''}</p>
+        <p class="label cv-k">Academya Arkavidia</p>
         <h1 class="cv-title">{title}</h1>
         {description && <p class="cv-desc">{description}</p>}
-        <p class="cv-by"><span>Pengajar</span>{speaker.name}, {speaker.title}</p>
+        <p class="cv-by"><span>Speaker</span>{speaker.name}, {speaker.title}</p>
       </div>
       <ol class="cv-toc">
         {lessons.map((l, i) => <li><span class="cv-n">{String(i + 1).padStart(2, '0')}</span>{l.data.title}</li>)}
