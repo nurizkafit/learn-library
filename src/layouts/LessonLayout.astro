@@ -580,6 +580,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
   addEventListener('keydown', (e) => {
     const t = e.target as HTMLElement;
     if (t?.closest?.('input, textarea, select, [contenteditable]')) return;
+    // Tombol topbar yang masih fokus tidak boleh ikut tertekan oleh spasi/Enter.
+    if ((e.key === ' ' || e.key === 'Enter') && t?.closest?.('.present-toggle, .nav-toggle')) { e.preventDefault(); (t as HTMLElement).blur(); if (e.key === ' ' && present()) next(); return; }
     if (readDlg.open) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     // Panah, spasi, dan PageDown/PageUp (clicker presentasi) untuk maju/mundur.
@@ -621,7 +623,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
     requestAnimationFrame(fit);
     setTimeout(fit, 400);
   }
-  toggleBtn.addEventListener('click', () => setPresent(!present()));
+  // Lepas fokus dari tombol supaya spasi/Enter dari clicker tidak menekan tombol ini lagi.
+  toggleBtn.addEventListener('click', () => { setPresent(!present()); toggleBtn.blur(); });
   const url = new URL(location.href);
   const startPresent = url.searchParams.has('present') || sessionStorage.getItem('present') === '1';
   if (url.searchParams.has('present')) { url.searchParams.delete('present'); history.replaceState(null, '', url); }
@@ -653,7 +656,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     if (location.hash === '#akhir') { shown = frags[cur].length; applyFrags(); renderSub(); }
     else if (startAt === 0) setCover(true);
   }
-  addEventListener('hashchange', () => show(fromHash(), false));
+  addEventListener('hashchange', () => { const i = fromHash(); if (i !== cur) show(i, false); });
 </script>
 
 <style>
