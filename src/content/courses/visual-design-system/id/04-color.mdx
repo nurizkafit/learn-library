@@ -3,12 +3,15 @@ title: Color
 order: 4
 summary: Palet dari moodboard, color role, semantic color, dan contrast.
 ---
+import ConceptArt from '@/components/art/ConceptArt.astro';
 import Callout from '@/components/ui/Callout.astro';
 import ContrastLab from '@/components/motion/ContrastLab';
 
 ## Ambil palet dari moodboard
 
 Warna tidak perlu dicari dari nol. Ambil dari moodboard: pilih **satu warna brand** dari referensi yang paling mewakili keyword pertama, lalu buat beberapa tingkat terang-gelapnya. Tambahkan **neutral** (abu-abu yang sedikit hangat atau dingin) untuk latar, teks, dan garis.
+
+<ConceptArt name="vds-palette" title="Dari moodboard ke palet" />
 
 ## Palet (primitive) vs peran (semantic)
 
@@ -29,6 +32,8 @@ Semantic menunjuk ke primitive. Contoh: `action-primary → brand-500`. Kalau su
 | action-primary | brand-500 | Tombol utama, link |
 
 **Status color** juga semantic: *success* (pesanan siap), *warning* (antre lama), *danger* (menu habis, pembayaran gagal). Jangan pakai warna brand untuk status, supaya artinya tidak tertukar.
+
+<ConceptArt name="vds-primitive-semantic" title="Semantic menunjuk ke primitive" />
 
 ## Contrast
 

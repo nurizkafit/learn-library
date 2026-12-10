@@ -3,6 +3,7 @@ title: Typography
 order: 3
 summary: Memilih font, menjaga readability, dan menyusun type scale dengan rasio.
 ---
+import ConceptArt from '@/components/art/ConceptArt.astro';
 import Callout from '@/components/ui/Callout.astro';
 import TypeScale from '@/components/motion/TypeScale';
 
@@ -18,11 +19,15 @@ Sebagian besar isi app adalah teks. Typography yang baik membuat teks mudah diba
 
 <Callout type="tip">Dua font sudah cukup: satu untuk heading, satu untuk body. Satu font dengan beberapa weight juga sering cukup.</Callout>
 
+<ConceptArt name="vds-font-criteria" title="Lima kriteria memilih font" />
+
 ## Readability dasar
 
 - **Panjang baris** yang nyaman sekitar 45–75 karakter, dengan 66 sebagai angka ideal menurut Robert Bringhurst (dikutip web.dev).
 - **Line height** untuk body text sekitar 1.5. Pakai nilai tanpa satuan (misalnya `1.5`) agar ikut ukuran font.
 - **Kontras warna teks** harus cukup. Dibahas di bagian Color.
+
+<ConceptArt name="vds-readability" title="Panjang baris dan line height" />
 
 ## Type scale
 

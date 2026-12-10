@@ -3,6 +3,7 @@ title: Dari bahan ke design system
 order: 6
 summary: Token adalah keputusan visual yang diberi nama. Satu perubahan nilai menyebar ke semua komponen.
 ---
+import ConceptArt from '@/components/art/ConceptArt.astro';
 import Callout from '@/components/ui/Callout.astro';
 import TokenCascade from '@/components/motion/TokenCascade';
 
@@ -24,6 +25,8 @@ Di sesi ini kita hanya membahas **konsepnya**, tidak sampai kode.
 
 Karena komponen tidak memakai nilai mentah, mengganti satu primitive cukup untuk mengubah semua komponen yang terkait.
 
+<ConceptArt name="vds-layers" title="Tiga lapisan token" />
+
 ## Di Figma: variables
 
 Di Figma, token dibuat sebagai **variables**. Figma mendukung beberapa tipe variable, antara lain color, number, dan string. Number dipakai untuk radius, padding, gap, dan ukuran font. String dipakai untuk nama font. Variable dikelompokkan dalam **collection**, dan satu collection bisa punya beberapa **mode** (misalnya terang dan gelap).
@@ -31,3 +34,5 @@ Di Figma, token dibuat sebagai **variables**. Figma mendukung beberapa tipe vari
 Template stylesheet di workshop sudah berisi collection *Primitive* dan *Semantic*, dan komponen yang sudah terhubung ke variable. Kamu cukup mengganti nilainya.
 
 <Callout type="info">Membuat variable sendiri, Auto Layout, dan variant komponen dibahas di sesi berikutnya. Di sesi ini fokus ke keputusan nilainya.</Callout>
+
+<ConceptArt name="vds-figma-vars" title="Variables di Figma" />

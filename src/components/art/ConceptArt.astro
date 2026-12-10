@@ -7,7 +7,9 @@
 interface Props {
   name:
     | 'ia-ui-vs-ia' | 'ia-not-nav' | 'ia-pov' | 'ia-map-vs-flow' | 'ia-journey-vs-flow'
-    | 'ia-swimlane' | 'ia-annotation' | 'ia-handoff';
+    | 'ia-swimlane' | 'ia-annotation' | 'ia-handoff'
+    | 'vds-ingredients' | 'vds-mistakes' | 'vds-direction' | 'vds-moodboard' | 'vds-styletile'
+    | 'vds-font-criteria' | 'vds-readability' | 'vds-palette' | 'vds-primitive-semantic' | 'vds-layers' | 'vds-figma-vars';
   title: string;
   kind?: string;
 }
@@ -175,6 +177,153 @@ const { name, title, kind = 'Ilustrasi' } = Astro.props;
         <p class="foot a" style="--d:3">AI bisa merapikan tampilan. AI tidak bisa menebak keputusan yang tidak pernah kamu tulis.</p>
       </div>
     )}
+
+    {name === 'vds-ingredients' && (
+      <div class="ingr">
+        <div class="sketch mini a" style="--d:0"><p class="sk-title">Menu kantin</p><div class="sk-line w70"></div><div class="sk-box"><div class="sk-line w50"></div><div class="sk-line w30"></div></div><div class="sk-btn">Pesan</div><p class="cap">Sketsa dari sesi IA</p></div>
+        <div class="arrow a" style="--d:1">→</div>
+        <div class="bin a" style="--d:2">
+          <p class="tag">Bahan</p>
+          <span class="chip">Arah visual</span><span class="chip">Font</span><span class="chip">Warna</span><span class="chip">Spacing</span><span class="chip">Radius dan lainnya</span>
+        </div>
+        <div class="arrow a" style="--d:3">→</div>
+        <div class="sheet a" style="--d:4"><p class="tag">Template stylesheet</p><div class="sw-row"><i style="background:#E8590C"></i><i style="background:#1F2937"></i><i style="background:#F5F1EA"></i></div><p class="aa">Aa</p><span class="pill">Pesan</span></div>
+      </div>
+    )}
+
+    {name === 'vds-mistakes' && (
+      <div class="mist">
+        <div class="bad-card a" style="--d:0">
+          <p class="bc-t" style="text-align:center">Nasi ayam geprek <span class="pin r">1</span><span class="pin r" style="right:-10px;top:40px">5</span></p>
+          <p class="bc-s" style="text-align:center">Sambal bawang · 13rb <span class="pin r" style="top:6px">4</span></p>
+          <div style="height:13px"></div>
+          <p class="bc-t" style="text-align:center">Es teh manis</p>
+          <p class="bc-s" style="text-align:center">Rp8000</p>
+          <div style="height:5px"><span class="pin r" style="top:-8px">2</span></div>
+          <div class="bc-btns"><span style="background:#e11d48">Pesan</span><span style="background:#16a34a">Simpan</span><span style="background:#2563eb">Bagikan</span><span class="pin r" style="top:-12px">3</span></div>
+        </div>
+        <ol class="notes">
+          <li class="a" style="--d:1"><b class="r">1</b>Semua sama besar<small>tidak ada titik mulai membaca</small></li>
+          <li class="a" style="--d:2"><b class="r">2</b>Jarak acak<small>13px di sini, 5px di sana</small></li>
+          <li class="a" style="--d:3"><b class="r">3</b>Terlalu banyak warna<small>tidak ada yang terasa penting</small></li>
+          <li class="a" style="--d:4"><b class="r">4</b>Format tidak konsisten<small>"13rb" dan "Rp8000"</small></li>
+          <li class="a" style="--d:5"><b class="r">5</b>Rata tengah semua<small>mata mencari awal setiap baris</small></li>
+        </ol>
+      </div>
+    )}
+
+    {name === 'vds-direction' && (
+      <div class="dir">
+        <div class="dstep a" style="--d:0"><span class="dn">1</span><p class="pt">Brand keyword</p><p class="pd">Tiga kata sifat</p><div class="kw"><em>cepat</em><em>ramah</em><em>murah</em></div></div>
+        <div class="arrow a" style="--d:1">→</div>
+        <div class="dstep a" style="--d:2"><span class="dn">2</span><p class="pt">Moodboard</p><p class="pd">"Rasanya seperti apa?"</p><div class="mini-mood"><i style="background:#E8590C"></i><i style="background:#FFD166"></i><i style="background:#2A9D8F"></i><i style="background:#F5F1EA"></i></div></div>
+        <div class="arrow a" style="--d:3">→</div>
+        <div class="dstep a" style="--d:4"><span class="dn">3</span><p class="pt">Style tile</p><p class="pd">"Bahannya apa?"</p><div class="mini-tile"><b>Aa</b><span class="pill">Pesan</span></div></div>
+        <p class="foot a" style="--d:5">Tanpa arah, keputusan visual jadi selera pribadi: "aku suka yang ini".</p>
+      </div>
+    )}
+
+    {name === 'vds-moodboard' && (
+      <div class="mood">
+        <div class="mgrid">
+          <figure class="tile a" style="--d:0;--bg:linear-gradient(135deg,#E8590C,#FFB347)"><span>Kemasan makanan</span><small>warna · cepat</small></figure>
+          <figure class="tile a" style="--d:1;--bg:repeating-linear-gradient(0deg,#1F2937 0 18px,#F5F1EA 18px 20px)"><span>Papan menu</span><small>bentuk · murah</small></figure>
+          <figure class="tile a" style="--d:2;--bg:radial-gradient(circle at 30% 30%,#FFD166,#B5651D)"><span>Interior kafe</span><small>suasana · ramah</small></figure>
+          <figure class="tile a" style="--d:3;--bg:linear-gradient(45deg,#2A9D8F 50%,#F5F1EA 50%)"><span>Poster</span><small>bentuk · ramah</small></figure>
+          <figure class="tile a" style="--d:4;--bg:linear-gradient(180deg,#264653,#E76F51)"><span>Foto jalanan</span><small>suasana · cepat</small></figure>
+          <figure class="tile a" style="--d:5;--bg:repeating-radial-gradient(circle,#E8590C 0 4px,#FFF3E6 4px 12px)"><span>Pola taplak</span><small>warna · ramah</small></figure>
+        </div>
+        <div class="rules a" style="--d:6"><span>Mulai dari keyword</span><span>Dari luar app sejenis</span><span>6–9 referensi</span><span>Tandai yang diambil</span></div>
+      </div>
+    )}
+
+    {name === 'vds-styletile' && (
+      <div class="tilewrap">
+        <div class="stile a" style="--d:0">
+          <div class="st-kw"><em>cepat</em><em>ramah</em><em>murah</em></div>
+          <div class="st-grid">
+            <div class="st-type"><p class="st-aa">Aa</p><p class="st-h">Nasi ayam geprek</p><p class="st-b">Sambal bawang, lalapan</p></div>
+            <div class="st-sw"><i style="background:#E8590C"></i><i style="background:#FFD166"></i><i style="background:#1F2937"></i><i style="background:#F5F1EA"></i></div>
+            <div class="st-ui"><span class="pill">Pesan</span><span class="badge">Siap diambil</span><span class="pill ghost">Simpan</span></div>
+          </div>
+        </div>
+        <div class="scale3 a" style="--d:2"><span>Moodboard<small>rasa</small></span><span class="on">Style tile<small>bahan</small></span><span>Comp<small>layar lengkap</small></span></div>
+      </div>
+    )}
+
+    {name === 'vds-font-criteria' && (
+      <div class="fc">
+        <div class="fcard a" style="--d:0"><p class="tag">1 · Readability</p><p class="spec" style="font-size:13px">Il1 O0 · 12px</p><p class="spec" style="font-size:18px">Il1 O0</p></div>
+        <div class="fcard a" style="--d:1"><p class="tag">2 · Dukungan bahasa</p><p class="spec">Rp 15.000 · “Pesan!” · é ñ</p></div>
+        <div class="fcard a" style="--d:2"><p class="tag">3 · Jumlah weight</p><p class="spec"><span style="font-weight:400">Regular</span> · <span style="font-weight:700">Bold</span></p></div>
+        <div class="fcard a" style="--d:3"><p class="tag">4 · Lisensi</p><p class="spec"><span class="lic">SIL OFL</span> boleh komersial</p></div>
+        <div class="fcard wide a" style="--d:4"><p class="tag">5 · Cocok dengan keyword</p>
+          <div class="pers"><span style="font-family:'Helvetica Neue',Arial,sans-serif;font-weight:700">Grotesk<small>modern, tegas</small></span><span style="font-family:'Trebuchet MS','Verdana',sans-serif">Humanist<small>ramah</small></span><span style="font-family:Georgia,'Times New Roman',serif">Serif<small>klasik, premium</small></span></div>
+        </div>
+      </div>
+    )}
+
+    {name === 'vds-readability' && (
+      <div class="rd">
+        <div class="rcol bad a" style="--d:0"><p class="tag">Baris terlalu panjang · line height 1.1</p><p class="txt" style="line-height:1.1">Pesanan kamu sedang disiapkan oleh stand Ayam Geprek Bu Sri dan akan siap diambil di meja kasir dalam waktu kurang lebih sepuluh menit dari sekarang, mohon tunggu notifikasi berikutnya.</p></div>
+        <div class="rcol good a" style="--d:2"><p class="tag">±66 karakter · line height 1.5</p><p class="txt" style="line-height:1.5;max-width:66ch">Pesanan kamu sedang disiapkan oleh stand Ayam Geprek Bu Sri. Pesanan siap diambil di kasir dalam sekitar sepuluh menit.</p></div>
+        <div class="ruler a" style="--d:3"><span>45</span><span class="ideal">66</span><span>75 karakter</span></div>
+      </div>
+    )}
+
+    {name === 'vds-palette' && (
+      <div class="pal">
+        <div class="pick a" style="--d:0"><div class="photo" style="--bg:linear-gradient(135deg,#E8590C,#FFB347)"><span class="drop">●</span></div><p class="cap">Referensi untuk keyword pertama</p></div>
+        <div class="arrow a" style="--d:1">→</div>
+        <div class="ramps">
+          <div class="ramp a" style="--d:2"><p class="tag">Brand</p><div class="rr">{[95,85,70,55,0,-20,-40,-60].map((m) => <i style={`background:${m >= 0 ? `color-mix(in srgb,#E8590C ${100 - m}%,white)` : `color-mix(in srgb,#E8590C ${100 + m}%,black)`}`}></i>)}</div><p class="rl"><span>50</span><span>500</span><span>900</span></p></div>
+          <div class="ramp a" style="--d:3"><p class="tag">Neutral</p><div class="rr">{[96,88,75,55,40,25,12,4].map((l) => <i style={`background:hsl(30 8% ${l}%)`}></i>)}</div><p class="rl"><span>50</span><span>500</span><span>900</span></p></div>
+        </div>
+      </div>
+    )}
+
+    {name === 'vds-primitive-semantic' && (
+      <div class="ps">
+        <div class="pcol a" style="--d:0"><p class="tag">Primitive · nilai</p>
+          <span class="tok"><i style="background:hsl(30 8% 96%)"></i>neutral-50</span>
+          <span class="tok"><i style="background:hsl(30 8% 88%)"></i>neutral-200</span>
+          <span class="tok"><i style="background:hsl(30 8% 40%)"></i>neutral-500</span>
+          <span class="tok"><i style="background:hsl(30 8% 10%)"></i>neutral-900</span>
+          <span class="tok"><i style="background:#E8590C"></i>brand-500</span>
+        </div>
+        <div class="links a" style="--d:2"><span>←</span><span>←</span><span>←</span><span>←</span><span>←</span></div>
+        <div class="pcol a" style="--d:1"><p class="tag">Semantic · peran</p>
+          <span class="tok sem">bg</span><span class="tok sem">border</span><span class="tok sem">text-secondary</span><span class="tok sem">text-primary</span><span class="tok sem">action-primary</span>
+        </div>
+        <div class="status a" style="--d:3"><span class="st ok">success · pesanan siap</span><span class="st warn">warning · antre lama</span><span class="st err">danger · menu habis</span></div>
+      </div>
+    )}
+
+    {name === 'vds-layers' && (
+      <div class="lay3">
+        <div class="lrow3 a" style="--d:0"><span class="ln">1 · Primitive</span><span class="tok"><i style="background:#E8590C"></i>brand-500 = #E8590C</span><span class="tok">radius-md = 8</span></div>
+        <div class="down a" style="--d:1">↓ ditunjuk oleh</div>
+        <div class="lrow3 a" style="--d:2"><span class="ln">2 · Semantic</span><span class="tok sem">action-primary</span><span class="tok sem">radius-control</span></div>
+        <div class="down a" style="--d:3">↓ dipakai oleh</div>
+        <div class="lrow3 a" style="--d:4"><span class="ln">3 · Komponen</span><span class="pill big">Pesan</span></div>
+        <p class="foot a" style="--d:5">Ganti satu primitive → semua komponen terkait ikut berubah.</p>
+      </div>
+    )}
+
+    {name === 'vds-figma-vars' && (
+      <div class="fv a" style="--d:0">
+        <div class="fv-side"><p class="tag">Collections</p><span class="on">Primitive</span><span>Semantic</span></div>
+        <div class="fv-main">
+          <div class="fv-row head"><span>Nama</span><span>Terang</span><span>Gelap</span></div>
+          <div class="fv-row"><span><b class="ty">◐</b>brand/500</span><span><i style="background:#E8590C"></i>E8590C</span><span><i style="background:#FF7A33"></i>FF7A33</span></div>
+          <div class="fv-row"><span><b class="ty">◐</b>neutral/900</span><span><i style="background:#1F1B16"></i>1F1B16</span><span><i style="background:#F5F1EA"></i>F5F1EA</span></div>
+          <div class="fv-row"><span><b class="ty">#</b>radius/md</span><span>8</span><span>8</span></div>
+          <div class="fv-row"><span><b class="ty">#</b>space/4</span><span>16</span><span>16</span></div>
+          <div class="fv-row"><span><b class="ty">T</b>font/heading</span><span>"Plus Jakarta Sans"</span><span>"Plus Jakarta Sans"</span></div>
+          <p class="cap">Tipe: ◐ color · # number · T string. Mode: terang dan gelap.</p>
+        </div>
+      </div>
+    )}
   </div>
 </figure>
 
@@ -315,8 +464,101 @@ const { name, title, kind = 'Ilustrasi' } = Astro.props;
   .good .out strong { color: var(--color-success); }
   .bad .out strong { color: var(--color-error); }
 
+
+  /* VDS */
+  .chip.r, .pin.r, b.r { background: var(--color-error) !important; color: #fff !important; }
+  .arrow { align-self: center; font-size: 22px; color: var(--color-secondary); }
+  .pill { display: inline-block; padding: 7px 16px; border-radius: 8px; background: #E8590C; color: #fff; font-weight: 600; font-size: 13px; }
+  .pill.ghost { background: transparent; color: #E8590C; border: 1.5px solid #E8590C; }
+  .pill.big { padding: 12px 28px; font-size: 15px; }
+  .ingr { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 10px; align-items: center; }
+  .sketch.mini { transform: rotate(-2deg); }
+  .bin { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+  .bin .chip { font-size: 11.5px; padding: 5px 10px; }
+  .sheet { padding: 14px; border-radius: 10px; background: #F5F1EA; color: #1F2937; border: 1.5px solid var(--line); box-shadow: var(--pop); display: grid; gap: 8px; justify-items: start; }
+  .sheet .tag { color: #6b5f4f; }
+  .sw-row { display: flex; gap: 6px; } .sw-row i { width: 26px; height: 26px; border-radius: 6px; border: 1px solid rgb(0 0 0 / 0.1); }
+  .aa { font-size: 30px; font-weight: 700; line-height: 1; }
+  .mist { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; }
+  .bad-card { position: relative; padding: 18px; border-radius: 6px; background: #FFFDF8; color: #222; box-shadow: var(--pop); }
+  .bad-card p { position: relative; }
+  .bc-t, .bc-s { font-size: 15px; font-weight: 400; }
+  .bad-card .pin { right: -10px; }
+  .bc-btns { position: relative; display: flex; gap: 6px; justify-content: center; margin-top: 10px; }
+  .bc-btns span { padding: 6px 10px; border-radius: 3px 12px 0 8px; color: #fff; font-size: 12px; }
+  .bc-btns span:nth-child(2) { border-radius: 999px; }
+  .dir { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 10px; align-items: stretch; }
+  .dstep { position: relative; padding: 16px 14px; background: var(--color-surface-raised); border: 1.5px solid var(--line); border-radius: 10px; box-shadow: var(--pop); display: flex; flex-direction: column; gap: 4px; }
+  .dn { font-family: var(--font-label-md); font-size: 11px; color: var(--color-primary); }
+  .kw, .st-kw { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+  .kw em, .st-kw em { font-style: normal; font-size: 11.5px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--color-primary); }
+  .mini-mood { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 8px; } .mini-mood i { height: 22px; border-radius: 4px; }
+  .mini-tile { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 8px; border-radius: 6px; background: #F5F1EA; color: #1F2937; } .mini-tile b { font-size: 20px; } .mini-tile .pill { padding: 4px 10px; font-size: 11px; }
+  .dir .foot { grid-column: 1 / -1; margin-top: 8px !important; }
+  .mood { display: flex; flex-direction: column; gap: 14px; }
+  .mgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .tile { margin: 0; aspect-ratio: 4 / 3; border-radius: 8px; background: var(--bg); position: relative; box-shadow: var(--pop); border: 1.5px solid var(--line); display: flex; flex-direction: column; justify-content: flex-end; padding: 8px; }
+  .tile:nth-child(odd) { transform: rotate(-1.2deg); } .tile:nth-child(even) { transform: rotate(1deg); }
+  .tile span, .tile small { align-self: flex-start; background: rgb(10 11 15 / 0.85); color: #fff; padding: 2px 6px; border-radius: 4px; font-size: 11.5px; }
+  .tile small { margin-top: 3px; font-family: var(--font-label-md); font-size: 10px; color: var(--color-secondary); }
+  .rules { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .rules span { padding: 8px; text-align: center; border: 1.5px dashed var(--line); border-radius: 8px; font-size: 12px; color: var(--color-muted); }
+  .tilewrap { display: flex; flex-direction: column; gap: 16px; }
+  .stile { padding: 18px; border-radius: 12px; background: #F5F1EA; color: #1F2937; box-shadow: var(--pop); }
+  .stile .st-kw em { border-color: #E8590C; color: #B5400A; }
+  .st-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; margin-top: 14px; }
+  .st-type { grid-row: span 2; } .st-aa { font-size: 54px; font-weight: 700; line-height: 1; } .st-h { font-weight: 700; font-size: 17px; margin-top: 8px !important; } .st-b { font-size: 13px; color: #6b5f4f; }
+  .st-sw { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; } .st-sw i { aspect-ratio: 1; border-radius: 8px; border: 1px solid rgb(0 0 0 / 0.1); }
+  .st-ui { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .badge { padding: 4px 10px; border-radius: 999px; background: #D8F3DC; color: #1B5E20; font-size: 12px; font-weight: 600; }
+  .scale3 { display: grid; grid-template-columns: repeat(3, 1fr); border: 1.5px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .scale3 span { text-align: center; padding: 8px; font-size: 13px; color: var(--color-muted); } .scale3 small { display: block; font-family: var(--font-label-md); font-size: 10px; }
+  .scale3 .on { background: var(--color-primary); color: var(--color-on-primary); font-weight: 600; }
+  .fc { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .fcard { padding: 12px 14px; background: var(--color-surface-raised); border: 1.5px solid var(--line); border-radius: 10px; box-shadow: var(--pop); }
+  .fcard.wide { grid-column: 1 / -1; }
+  .spec { font-size: 15px; }
+  .lic { padding: 2px 8px; border-radius: 4px; background: var(--color-success); color: #0A0B0F; font-family: var(--font-label-md); font-size: 12px; margin-right: 6px; }
+  .pers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .pers span { font-size: 22px; } .pers small { display: block; font-family: var(--font-label-md); font-size: 10.5px; color: var(--color-muted); font-weight: 400; }
+  .rd { display: flex; flex-direction: column; gap: 12px; }
+  .rcol { padding: 14px 16px; border-radius: 10px; background: #FFFDF8; color: #222; box-shadow: var(--pop); }
+  .rcol .tag { color: #6b5f4f; } .rcol.bad { border-left: 4px solid var(--color-error); } .rcol.good { border-left: 4px solid var(--color-success); }
+  .rcol .txt { font-size: 14px; }
+  .ruler { display: flex; justify-content: space-between; font-family: var(--font-label-md); font-size: 11px; color: var(--color-muted); border-top: 1.5px solid var(--line); padding-top: 6px; }
+  .ruler .ideal { color: var(--color-success); font-weight: 700; }
+  .pal { display: grid; grid-template-columns: 160px auto 1fr; gap: 14px; align-items: center; }
+  .photo { aspect-ratio: 1; border-radius: 10px; background: var(--bg); position: relative; box-shadow: var(--pop); }
+  .drop { position: absolute; left: 40%; top: 35%; color: #fff; font-size: 26px; text-shadow: 0 0 0 3px #000; filter: drop-shadow(0 0 2px #000); }
+  .ramps { display: grid; gap: 14px; }
+  .rr { display: grid; grid-template-columns: repeat(8, 1fr); border-radius: 8px; overflow: hidden; border: 1.5px solid var(--line); } .rr i { height: 40px; }
+  .rr i:nth-child(5) { outline: 2px solid #fff; outline-offset: -4px; }
+  .rl { display: flex; justify-content: space-between; font-family: var(--font-label-md); font-size: 10.5px; color: var(--color-muted); margin-top: 4px !important; }
+  .ps { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: start; }
+  .pcol { display: flex; flex-direction: column; gap: 8px; }
+  .tok { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--color-surface-raised); font-family: var(--font-label-md); font-size: 12px; box-shadow: var(--pop); height: 36px; box-sizing: border-box; }
+  .tok i { width: 18px; height: 18px; border-radius: 4px; border: 1px solid rgb(255 255 255 / 0.15); flex: none; }
+  .tok.sem { border-color: var(--color-secondary); color: var(--color-secondary); }
+  .links { display: flex; flex-direction: column; gap: 8px; padding-top: 27px; } .links span { height: 36px; display: grid; place-items: center; color: var(--color-secondary); }
+  .status { grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+  .st { padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .st.ok { background: #D8F3DC; color: #1B5E20; } .st.warn { background: #FFF1C2; color: #7A4B00; } .st.err { background: #FFE0E3; color: #9F1239; }
+  .lay3 { display: flex; flex-direction: column; gap: 8px; }
+  .lrow3 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 14px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--color-surface-raised); box-shadow: var(--pop); }
+  .ln { min-width: 110px; font-family: var(--font-label-md); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-secondary); }
+  .down { text-align: center; font-family: var(--font-label-md); font-size: 11px; color: var(--color-muted); }
+  .fv { display: grid; grid-template-columns: 130px 1fr; border: 1.5px solid var(--line); border-radius: 10px; overflow: hidden; background: #2C2C2C; color: #eee; box-shadow: var(--pop); font-size: 12.5px; }
+  .fv-side { padding: 12px; border-right: 1px solid #444; display: flex; flex-direction: column; gap: 4px; }
+  .fv-side span { padding: 5px 8px; border-radius: 4px; } .fv-side .on { background: #0D99FF33; color: #7cc4ff; }
+  .fv-main { padding: 8px 12px; }
+  .fv-row { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 8px; padding: 7px 0; border-bottom: 1px solid #3a3a3a; align-items: center; }
+  .fv-row.head { font-family: var(--font-label-md); font-size: 10.5px; color: #aaa; text-transform: uppercase; letter-spacing: 0.08em; }
+  .fv-row span { display: flex; align-items: center; gap: 6px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .fv-row i { width: 14px; height: 14px; border-radius: 3px; flex: none; }
+  .ty { width: 16px; color: #aaa; font-weight: 400; text-align: center; }
+
   @media (max-width: 640px) {
-    .pillars, .pov, .mvf, .pair, .gains, .annot { grid-template-columns: 1fr; }
+    .pillars, .pov, .mvf, .pair, .gains, .annot, .ingr, .mist, .dir, .fc, .pal, .st-grid, .rules { grid-template-columns: 1fr; }
+    .arrow { transform: rotate(90deg); justify-self: center; }
     .jtrack { grid-template-columns: repeat(3, 1fr); }
     .lrow { grid-template-columns: repeat(3, auto); }
   }
