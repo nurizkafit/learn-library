@@ -137,7 +137,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   };
   function autoVisual(st: Step, i: number): HTMLElement | null {
     const p = st.panel;
-    const table = p.querySelector(':scope > table');
+    const table = p.querySelector(':scope > table:not(.lstep-print-only)') ?? p.querySelector(':scope > table');
     const list = p.querySelector(':scope > ul, :scope > ol');
     const aside = p.querySelector(':scope > aside, :scope > blockquote');
     const hasProse = p.querySelectorAll(':scope > p').length > 0;
@@ -150,7 +150,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
         const c = [...tr.children].map((td) => td.innerHTML);
         return `<div class="av-card" style="--d:${r}"><p class="av-card-t">${c[0]}</p>` + c.slice(1).map((v, k) => `<p class="av-card-k">${esc(heads[k + 1] ?? '')}</p><p class="av-card-v">${v}</p>`).join('') + '</div>';
       }).join('') + '</div>';
-      if (hasProse) table.classList.add('lstep-moved');
     } else if (list) {
       const items = [...list.children].map(splitItem);
       const ordered = list.tagName === 'OL';
@@ -169,10 +168,39 @@ const pad = (n: number) => String(n).padStart(2, '0');
     el.innerHTML = `<figcaption class="av-head"><span class="av-kicker">${esc(titles0[i])}</span><span class="av-kind">${kind}</span></figcaption><div class="av-body">${body}</div>`;
     return el;
   }
+  // Ringkasan: kolase visual dari langkah lain di bab ini (bukan teks).
+  function recapVisual(i: number): HTMLElement | null {
+    const src = steps.flatMap((st, j) => (j === i ? [] : st.visuals.filter((v) => v.classList.contains('is-art')).map((v) => ({ v, j })))).slice(0, 4);
+    if (src.length < 2) return null;
+    const el = document.createElement('figure');
+    el.className = 'lstep-auto is-recap';
+    el.innerHTML = `<figcaption class="av-head"><span class="av-kicker">Bab ini dalam gambar</span><span class="av-kind">Ringkasan</span></figcaption><div class="av-body"><div class="rc-grid"></div></div>`;
+    const grid = el.querySelector('.rc-grid')!;
+    src.forEach(({ v, j }, k) => {
+      const tile = document.createElement('button');
+      tile.type = 'button';
+      tile.className = 'rc-tile';
+      tile.style.setProperty('--d', String(k));
+      const view = document.createElement('div');
+      view.className = 'rc-view';
+      const clone = v.cloneNode(true) as HTMLElement;
+      clone.removeAttribute('hidden'); clone.removeAttribute('data-step'); clone.removeAttribute('style');
+      clone.classList.remove('lstep-visual');
+      clone.querySelectorAll('[hidden]').forEach((h) => h.removeAttribute('hidden'));
+      view.append(clone);
+      const cap = document.createElement('span');
+      cap.className = 'rc-cap';
+      cap.textContent = `${String(j + 1).padStart(2, '0')} · ${titles0[j]}`;
+      tile.append(view, cap);
+      tile.addEventListener('click', () => show(j));
+      grid.append(tile);
+    });
+    return el;
+  }
   const titles0 = groups.map((s, i) => s.title || (i === 0 ? 'Pengantar' : `Langkah ${i + 1}`));
   steps.forEach((st, i) => {
     if (st.visuals.length || st.panel.querySelector('.ltext-block')) return;
-    const v = autoVisual(st, i);
+    const v = recapVisual(i) ?? autoVisual(st, i);
     if (!v) return;
     v.dataset.step = String(i);
     v.classList.add('lstep-visual');
@@ -192,6 +220,21 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   steps.forEach((s, i) => {
     const panel = s.panel;
+    // Tabel di panel → kartu per baris (tabel asli disimpan untuk print).
+    panel.querySelectorAll<HTMLTableElement>(':scope > table:not(.lstep-moved)').forEach((table) => {
+      const heads = [...table.querySelectorAll('thead th')].map((th) => th.textContent!.trim());
+      const ul = document.createElement('ul');
+      ul.className = 'lterms ltable-cards';
+      table.querySelectorAll('tbody tr').forEach((tr) => {
+        const c = [...tr.children].map((td) => td.innerHTML);
+        const li = document.createElement('li');
+        li.innerHTML = `<span class="lt-term">${c[0]}</span><span class="lt-desc">` + c.slice(1).map((v, k) => `<span class="lt-row"><span class="lt-k"></span>${v}</span>`).join('') + '</span>';
+        li.querySelectorAll('.lt-k').forEach((k, idx) => { k.textContent = heads[idx + 1] ?? ''; });
+        ul.append(li);
+      });
+      table.classList.add('lstep-print-only');
+      table.after(ul);
+    });
     // Daftar di panel: istilah → kartu (2 istilah → perbandingan berdampingan), lainnya → penanda khusus.
     panel.querySelectorAll<HTMLElement>(':scope > ul, :scope > ol').forEach((list) => {
       const items = [...list.children] as HTMLElement[];
@@ -421,27 +464,45 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 
   /* Daftar di panel teks */
-  .lesson-steps :global(.lstep-text ul.lterms) { list-style: none; padding: 0; margin: var(--space-md) 0; display: grid; gap: 10px; }
-  .lesson-steps :global(.lstep-text ul.lterms.is-vs) { grid-template-columns: 1fr 1fr; gap: 26px; position: relative; }
-  .lesson-steps :global(.lstep-text ul.lterms.is-vs)::after { content: 'vs'; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 999px; background: var(--color-bg); border: 1.5px solid var(--color-outline); font-family: var(--font-label-md); font-size: 11px; color: var(--color-muted); }
-  .lesson-steps :global(.lstep-text ul.lterms li) { margin: 0; padding: 14px 16px; border: 1.5px solid var(--color-outline); border-top: 3px solid var(--color-primary); border-radius: 10px; background: color-mix(in srgb, var(--color-bg) 45%, transparent); box-shadow: 2px 3px 0 rgb(0 0 0 / 0.45); display: flex; flex-direction: column; gap: 6px; }
-  .lesson-steps :global(.lstep-text ul.lterms li:nth-child(3n+2)) { border-top-color: var(--color-secondary); }
-  .lesson-steps :global(.lstep-text ul.lterms li:nth-child(3n)) { border-top-color: #ff6bcb; }
-  .lesson-steps :global(.lstep-text ul.lterms:not(.is-vs) li) { flex-direction: row; align-items: baseline; gap: 12px; border-top-width: 1.5px; border-left: 3px solid var(--color-primary); }
-  .lesson-steps :global(.lstep-text ul.lterms:not(.is-vs) li:nth-child(3n+2)) { border-left-color: var(--color-secondary); }
-  .lesson-steps :global(.lstep-text ul.lterms:not(.is-vs) li:nth-child(3n)) { border-left-color: #ff6bcb; }
+  .lesson-steps :global(.lstep-print-only) { display: none !important; }
+  .lesson-steps :global(.ltable-cards .lt-desc) { display: grid; gap: 4px; }
+  .lesson-steps :global(.lt-row) { display: grid; grid-template-columns: 8.5em 1fr; gap: 10px; color: var(--color-text); }
+  .lesson-steps :global(.lt-k) { font-family: var(--font-label-md); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); padding-top: 3px; }
+  .lesson-steps :global(.lstep-text ul.ltable-cards li) { flex-direction: column !important; gap: 8px; }
+  .lesson-steps :global(.lstep-text .lterms) { list-style: none; padding: 0; margin: var(--space-md) 0; display: grid; gap: 10px; }
+  .lesson-steps :global(.lstep-text .lterms.is-vs) { grid-template-columns: 1fr 1fr; gap: 26px; position: relative; }
+  .lesson-steps :global(.lstep-text .lterms.is-vs)::after { content: 'vs'; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 999px; background: var(--color-bg); border: 1.5px solid var(--color-outline); font-family: var(--font-label-md); font-size: 11px; color: var(--color-muted); }
+  .lesson-steps :global(.lstep-text .lterms li) { margin: 0; padding: 14px 16px; border: 1.5px solid var(--color-outline); border-top: 3px solid var(--color-primary); border-radius: 10px; background: color-mix(in srgb, var(--color-bg) 45%, transparent); box-shadow: 2px 3px 0 rgb(0 0 0 / 0.45); display: flex; flex-direction: column; gap: 6px; }
+  .lesson-steps :global(.lstep-text .lterms li:nth-child(3n+2)) { border-top-color: var(--color-secondary); }
+  .lesson-steps :global(.lstep-text .lterms li:nth-child(3n)) { border-top-color: #ff6bcb; }
+  .lesson-steps :global(.lstep-text .lterms:not(.is-vs) li) { flex-direction: row; align-items: baseline; gap: 12px; border-top-width: 1.5px; border-left: 3px solid var(--color-primary); }
+  .lesson-steps :global(.lstep-text .lterms:not(.is-vs) li:nth-child(3n+2)) { border-left-color: var(--color-secondary); }
+  .lesson-steps :global(.lstep-text .lterms:not(.is-vs) li:nth-child(3n)) { border-left-color: #ff6bcb; }
   .lesson-steps :global(.lt-term) { font-family: var(--font-heading); font-weight: 600; font-size: 1.05rem; line-height: 1.25; flex: none; }
-  .lesson-steps :global(ul.lterms:not(.is-vs) .lt-term) { font-size: 0.95rem; min-width: 9.5em; max-width: 11em; }
+  .lesson-steps :global(.lterms:not(.is-vs) .lt-term) { font-size: 0.95rem; min-width: 9.5em; max-width: 11em; }
   .lesson-steps :global(.lt-desc) { font-size: 0.92rem; line-height: 1.55; color: var(--color-muted); }
   .lesson-steps :global(.lstep-text ul.ldot-list) { list-style: none; padding: 0; display: grid; gap: 8px; }
   .lesson-steps :global(.lstep-text ul.ldot-list li) { position: relative; margin: 0; padding: 10px 14px 10px 36px; border-radius: 8px; background: color-mix(in srgb, var(--color-bg) 45%, transparent); border: 1px solid var(--color-outline); }
+  .lesson-steps :global(.lstep-text ul.ldot-list li:has(> input[type=checkbox])) { padding-left: 14px; }
+  .lesson-steps :global(.lstep-text ul.ldot-list li:has(> input[type=checkbox]))::before { display: none; }
+  .lesson-steps :global(.lstep-text ul.ldot-list li > input[type=checkbox]) { margin-right: 8px; accent-color: var(--color-primary); }
   .lesson-steps :global(.lstep-text ul.ldot-list li)::before { content: ''; position: absolute; left: 14px; top: 1.15em; width: 9px; height: 9px; border-radius: 2px; background: var(--gradient-brand); transform: rotate(45deg); }
   .lesson-steps :global(.lstep-text ol.lnum-list) { list-style: none; padding: 0; counter-reset: ln; display: grid; gap: 8px; }
   .lesson-steps :global(.lstep-text ol.lnum-list li) { counter-increment: ln; position: relative; margin: 0; padding: 10px 14px 10px 50px; border-radius: 8px; background: color-mix(in srgb, var(--color-bg) 45%, transparent); border: 1px solid var(--color-outline); }
   .lesson-steps :global(.lstep-text ol.lnum-list li)::before { content: counter(ln, decimal-leading-zero); position: absolute; left: 12px; top: 10px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 999px; border: 1.5px solid var(--color-primary); color: var(--color-primary); font-family: var(--font-label-md); font-size: 11px; }
-  @media (max-width: 640px) { .lesson-steps :global(.lstep-text ul.lterms.is-vs) { grid-template-columns: 1fr; } .lesson-steps :global(ul.lterms:not(.is-vs) li) { flex-direction: column !important; } }
+  @media (max-width: 640px) { .lesson-steps :global(.lstep-text .lterms.is-vs) { grid-template-columns: 1fr; } .lesson-steps :global(.lterms:not(.is-vs) li) { flex-direction: column !important; } }
 
   /* ---------- Visual otomatis untuk langkah konsep ---------- */
+  .lesson-steps :global(.rc-grid) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .lesson-steps :global(.rc-tile) { min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; animation: av-in 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--d) * 80ms); }
+  .lesson-steps :global(.rc-view) { height: 190px; overflow: hidden; border-radius: 10px; border: 1.5px solid var(--color-outline); background: var(--color-surface-raised); pointer-events: none; position: relative; }
+  .lesson-steps :global(.rc-view > *) { width: 250%; height: 475px; transform: scale(0.4); transform-origin: 0 0; margin: 0 !important; display: flex !important; flex-direction: column; box-shadow: none !important; border: 0 !important; }
+  .lesson-steps :global(.rc-view .av-body) { justify-content: center; overflow: hidden; background: none; padding: 24px; }
+  .lesson-steps :global(.rc-view .a) { opacity: 1 !important; transform: none !important; }
+  .lesson-steps :global(.rc-view .av-head), .lesson-steps :global(.rc-view .mstage-head), .lesson-steps :global(.rc-view .mstage-stepper), .lesson-steps :global(.rc-view .mstage-panel) { display: none !important; }
+  .lesson-steps :global(.rc-view .a) { animation: none !important; }
+  .lesson-steps :global(.rc-tile:hover .rc-view) { border-color: var(--color-primary); }
+  .lesson-steps :global(.rc-cap) { font-family: var(--font-label-md); font-size: 11.5px; color: var(--color-muted); }
   .lesson-steps :global(.lstep-moved) { display: none !important; }
   .lesson-steps.is-ready > :global(.lstep-auto:not([hidden])) { margin: 0; display: flex !important; flex-direction: column; align-self: stretch !important; background: var(--color-surface-raised); border: 1.5px solid var(--color-outline); border-radius: 14px; box-shadow: 3px 4px 0 rgb(0 0 0 / 0.55); overflow: hidden; min-height: 0; }
   .lesson-steps :global(.av-head) { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); padding: 14px var(--space-lg); border-bottom: 1px solid var(--color-border); font-family: var(--font-label-md); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
@@ -498,6 +559,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     .lesson-steps :global(.lstep-text) { box-shadow: none; }
     .lnav, .lesson-foot { display: none; }
     .lesson-steps :global(.lstep-auto:not(.is-art)) { display: none !important; }
-    .lesson-steps :global(.lstep-moved) { display: revert !important; }
+    .lesson-steps :global(.lstep-moved), .lesson-steps :global(.lstep-print-only) { display: revert !important; }
+    .lesson-steps :global(.ltable-cards) { display: none !important; }
   }
 </style>
