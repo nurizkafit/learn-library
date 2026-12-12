@@ -1,56 +1,79 @@
 ---
 title: Workshop
 order: 7
-summary: Keyword, moodboard, apply ke template stylesheet, lalu satu screen dari sketsa sesi IA.
+summary: Isi moodboard sheet, export ke PDF, lalu minta AI membuat DESIGN.md dan UI kit DESIGN.html.
 # Label pendek untuk stepper bawah (judul langkah di panel tetap lengkap).
 stepLabels:
-  "Isi template stylesheet": "Isi stylesheet"
-  "Checklist sebelum review": "Checklist review"
+  "Isi moodboard sheet": "Isi sheet"
+  "Contoh pilihan di sheet": "Contoh pilihan"
+  "Prompt ke AI": "Prompt ke AI"
+  "Cek hasil AI": "Cek hasil"
 ---
 import Notes from '@/components/ui/Notes.astro';
-import ConceptArt from '@/components/art/ConceptArt.astro';
 import Callout from '@/components/ui/Callout.astro';
 import WorkshopTimer from '@/components/motion/WorkshopTimer';
-import { workshopPhases } from '../data';
+import SheetExamples from '@/components/motion/SheetExamples';
+import CopyPrompt from '@/components/motion/CopyPrompt';
+import { workshopPhases, designPrompt } from '../data';
 import OpenLink from '@/components/ui/OpenLink.astro';
 
 ## Brief
 
-Lanjutkan **app pesan makanan kantin kampus** dari sesi IA. Hasil akhir workshop:
+<Notes>15 menit. 10 menit isi sheet, 5 menit export dan prompt. Peserta memakai AI apa saja yang bisa membaca PDF.</Notes>
 
-1. **Template stylesheet yang sudah terisi** dari moodboard kamu.
-2. **Satu screen** dari sketsa wireframe sesi IA, yang disusun dengan komponen dan style dari stylesheet itu.
+Lanjutkan **app pesan makanan kantin kampus** dari sesi IA. Kamu mengisi satu **moodboard sheet**, lalu AI mengubahnya menjadi design system. Hasil akhir workshop:
 
-<OpenLink href="https://www.figma.com/design/i6f1ftjDekFspCnnxnPlfV" label="Buka template stylesheet" />
+1. **Moodboard sheet** yang terisi di Figma, lalu di-export ke PDF.
+2. **DESIGN.md**: token dan aturan design system dalam format DESIGN.md dari Google.
+3. **DESIGN.html**: UI kit yang bisa dibuka di browser.
+
+<OpenLink href="https://www.figma.com/design/i6f1ftjDekFspCnnxnPlfV" label="Buka moodboard sheet" />
 
 <WorkshopTimer client:visible title="Workshop visual design" phases={workshopPhases} />
 
-## Isi template stylesheet
+## Isi moodboard sheet
 
-<Notes>Peserta hanya mengganti nilai variable. Tidak membuat variable baru.</Notes>
+<Notes>Satu area per peserta. Tulis nama di judul area. Semua keputusan harus bisa dijelaskan dengan keyword.</Notes>
 
-Kamu tidak membuat variable baru. Kamu hanya **mengganti nilai**. Komponen preview berubah sendiri, jadi kamu langsung melihat akibat keputusanmu.
+Pilih area dengan nomormu di file Figma. Isi setiap kotak di sheet. Bab 2 sampai 6 menjelaskan cara memilih isinya.
 
-| Bagian | Yang kamu ganti |
+| Bagian | Yang kamu isi |
 | --- | --- |
-| Brief & moodboard | 3 brand keyword, frame untuk 6–9 referensi |
-| Primitive color | brand 100/500/700, neutral 50/200/500/900, success, warning, danger |
-| Semantic color | bg, surface, text-primary, text-secondary, border, action-primary |
-| Typography | Font heading, font body, 5 ukuran (heading, subheading, body, label, caption) |
-| Spacing | 4, 8, 16, 24, 32 |
-| Radius | sm, md, full |
-| Komponen | Button, input, kartu menu, badge status pesanan (sudah terhubung) |
+| Keyword | 3 kata sifat, urut dari yang paling penting |
+| Moodboard | 6–9 gambar referensi dari luar app sejenis |
+| Font | 1 font heading dan 1 font body, dengan lisensi jelas |
+| Warna | 1 brand color, 2–3 neutral color, 1–2 accent color (hex) |
+| Visual style | 1 gaya, dengan alasan |
+| Shape | Bentuk sudut, gaya ikon, tebal garis |
+| Layout | Pola layar utama |
+| Scale | Rasio type scale dan dasar spacing |
 
-<ConceptArt name="vds-stylesheet" title="Template stylesheet workshop" />
+## Contoh pilihan di sheet
 
-## Checklist sebelum review
+<Notes>Klik tab untuk menunjukkan contoh. Ini contoh, bukan daftar wajib. Peserta boleh memilih yang lain asal bisa menjelaskan.</Notes>
 
-- [ ] Setiap warna dan font bisa dijelaskan dengan salah satu keyword.
+Kalau bingung, pilih dari contoh ini. Kamu boleh memilih yang lain, asal bisa menjelaskan hubungannya dengan keyword.
+
+<SheetExamples client:visible title="Contoh isi moodboard sheet" />
+
+## Prompt ke AI
+
+<Notes>Contoh export: pilih frame area peserta, lalu File → Export frames to PDF. Bisa juga export PNG kalau AI tidak menerima PDF.</Notes>
+
+1. Pilih frame area kamu di Figma, lalu **export ke PDF**.
+2. Buka AI yang bisa membaca PDF, misalnya Claude, Gemini, atau ChatGPT.
+3. Upload PDF, lalu tempel prompt di samping.
+4. Simpan kedua blok kode sebagai file **DESIGN.md** dan **DESIGN.html**.
+
+<CopyPrompt client:visible title="Prompt: moodboard sheet → DESIGN.md" text={designPrompt} />
+
+## Cek hasil AI
+
+- [ ] Hex di DESIGN.md sama dengan warna di sheet, atau perubahannya punya alasan.
+- [ ] Nama warna memakai role (primary, on-primary, surface), bukan nama warna seperti "orange".
 - [ ] Teks memenuhi contrast **4.5:1**, komponen **3:1**.
-- [ ] Font punya lisensi yang jelas (misalnya OFL).
-- [ ] Jumlah warna terbatas: 1 brand, neutral, dan status.
-- [ ] Screen memakai komponen dari stylesheet, bukan elemen baru.
+- [ ] Ukuran font mengikuti rasio scale yang kamu pilih.
+- [ ] Komponen memakai referensi token, misalnya `{colors.primary}`, bukan hex langsung.
+- [ ] DESIGN.html terbuka di browser dan layar contoh memakai komponen dari UI kit.
 
-<Callout type="tip">Kalau waktu screen tidak cukup, selesaikan setelah sesi. Yang penting stylesheet sudah terisi dan bisa dijelaskan.</Callout>
-
-<ConceptArt name="vds-checklist" title="Checklist pada satu screen" />
+<Callout type="tip">AI bisa salah. Baca bagian asumsi di Overview. Kalau ada yang tidak sesuai, minta AI memperbaiki satu bagian saja, misalnya "ganti primary jadi #E8590C dan hitung ulang contrast".</Callout>

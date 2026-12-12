@@ -67,9 +67,38 @@ Pastikan contrast teks minimal 4.5:1 dan komponen minimal 3:1.`;
 
 /* ---------- Bagian 7: workshop ---------- */
 export const workshopPhases = [
-  { label: 'Keyword', minutes: 2, detail: 'Tulis 3 brand keyword untuk app kantin, dengan alasannya.' },
-  { label: 'Moodboard', minutes: 4, detail: 'Kumpulkan 6–9 referensi yang sesuai keyword.' },
-  { label: 'Apply ke stylesheet', minutes: 6, detail: 'Pilih font, ambil palet dari moodboard, ganti nilai variable. Cek contrast.' },
-  { label: 'Screen', minutes: 7, detail: 'Pilih satu sketsa dari sesi IA, susun screen dengan komponen dari stylesheet.' },
-  { label: 'Quick review', minutes: 1, detail: '1–2 peserta menunjukkan screen.' },
+  { label: 'Keyword', minutes: 2, detail: 'Tulis 3 brand keyword untuk app kantin.' },
+  { label: 'Moodboard', minutes: 3, detail: 'Tempel 6–9 referensi yang sesuai keyword.' },
+  { label: 'Font dan warna', minutes: 3, detail: 'Pilih font, brand color, neutral color, accent color.' },
+  { label: 'Style, shape, layout, scale', minutes: 2, detail: 'Pilih satu di setiap baris contoh.' },
+  { label: 'Export PDF', minutes: 1, detail: 'Export frame sheet kamu ke PDF.' },
+  { label: 'Prompt ke AI', minutes: 3, detail: 'Upload PDF dan tempel prompt. Simpan DESIGN.md dan DESIGN.html.' },
+  { label: 'Cek hasil', minutes: 1, detail: 'Buka DESIGN.html, cek dengan checklist.' },
 ];
+
+/* ---------- Bagian 7: workshop moodboard sheet → DESIGN.md ---------- */
+export const designPrompt = `Kamu adalah design system engineer. PDF terlampir adalah moodboard sheet untuk app pesan makanan kantin kampus. Isinya: 3 brand keyword, moodboard, font pilihan, brand color, neutral color, accent color, visual style, shape, layout, dan scale.
+
+Buat dua file dari sheet itu.
+
+1. DESIGN.md, mengikuti spesifikasi DESIGN.md dari Google Labs (github.com/google-labs-code/design.md).
+- YAML front matter: version: alpha, name, description, colors, typography, rounded, spacing, components.
+- colors memakai nama role, bukan nama warna: primary, on-primary, primary-container, on-primary-container, secondary, on-secondary, tertiary, on-tertiary, neutral, surface, surface-container, on-surface, on-surface-variant, outline, error, on-error.
+  Brand color → primary. Accent color → secondary dan tertiary. Neutral color → neutral, surface, on-surface, outline.
+- Setiap pasangan on-X di atas X harus lolos contrast WCAG 4.5:1. Kalau warna dari sheet tidak lolos, geser lightness-nya dan tulis alasannya.
+- typography: level display, headline-lg, headline-md, title, body-lg, body-md, body-sm, label-lg, label-md, label-sm. Setiap level punya fontFamily, fontSize, fontWeight, lineHeight, letterSpacing. Pakai font dari sheet. Ukuran mengikuti rasio type scale dari sheet, dengan body-md 16px.
+- spacing mengikuti dasar spacing dari sheet (xs, sm, md, lg, xl, 2xl).
+- rounded mengikuti shape dari sheet (none, sm, md, lg, full).
+- components memakai referensi token, misalnya {colors.primary}: button-primary, button-primary-hover, button-secondary, input, card, chip, badge, list-item, navigation-bar.
+- Bagian markdown, dengan urutan ini: Overview, Colors, Typography, Layout, Elevation & Depth, Shapes, Components, Do's and Don'ts.
+  Di Overview, jelaskan hubungan 3 keyword dengan visual style. Di Layout, jelaskan pola layout dari sheet. Tulis alasan singkat untuk setiap keputusan.
+
+2. DESIGN.html: satu file HTML mandiri berisi UI kit dari DESIGN.md.
+- Semua CSS di dalam file. Font boleh dari Google Fonts. Tanpa library lain.
+- Token menjadi CSS custom properties dengan nama yang sama, misalnya --colors-primary dan --rounded-md.
+- Isi halaman: palet warna (hex dan rasio contrast tiap pasangan), skala tipografi, spacing dan rounded, semua komponen dalam state default, hover, dan disabled, lalu satu contoh layar daftar menu kantin dengan layout dari sheet. Layar itu hanya memakai komponen dari UI kit.
+
+Aturan:
+- Jangan menambah warna di luar sheet, kecuali tint/shade turunan dan error.
+- Kalau ada yang tidak jelas di sheet, tulis asumsinya di bagian Overview.
+- Berikan DESIGN.md dan DESIGN.html sebagai dua blok kode terpisah.`;

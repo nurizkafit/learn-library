@@ -3,7 +3,7 @@ title:
   id: Visual Design & Design System
   en: Visual Design & Design System
 description:
-  id: Menyiapkan bahan visual (keyword, moodboard, font, warna, spacing), lalu mengisinya ke template stylesheet dan membuat satu screen.
+  id: Menyiapkan bahan visual (keyword, moodboard, font, warna, spacing), lalu mengubahnya menjadi DESIGN.md dan UI kit dengan bantuan AI.
 order: 2              # urutan di katalog
 status: draft         # draft = hanya tampil di `npm run dev`; published = tampil di situs
 tags: [visual-design, typography, color, design-token]
