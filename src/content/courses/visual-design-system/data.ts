@@ -84,7 +84,7 @@ Buat dua file dari sheet itu.
 1. DESIGN.md, mengikuti spesifikasi DESIGN.md dari Google Labs (github.com/google-labs-code/design.md).
 - YAML front matter: version: alpha, name, description, colors, typography, rounded, spacing, components.
 - colors memakai nama role, bukan nama warna: primary, on-primary, primary-container, on-primary-container, secondary, on-secondary, tertiary, on-tertiary, neutral, surface, surface-container, on-surface, on-surface-variant, outline, error, on-error.
-  Brand color → primary. Accent color → secondary dan tertiary. Neutral color → neutral, surface, on-surface, outline.
+  Brand color 1 → primary, brand color 2 → primary-container atau varian primary. Accent color → secondary dan tertiary. Neutral color → neutral, surface, on-surface, outline.
 - Setiap pasangan on-X di atas X harus lolos contrast WCAG 4.5:1. Kalau warna dari sheet tidak lolos, geser lightness-nya dan tulis alasannya.
 - typography: level display, headline-lg, headline-md, title, body-lg, body-md, body-sm, label-lg, label-md, label-sm. Setiap level punya fontFamily, fontSize, fontWeight, lineHeight, letterSpacing. Pakai font dari sheet. Ukuran mengikuti rasio type scale dari sheet, dengan body-md 16px.
 - spacing mengikuti dasar spacing dari sheet (xs, sm, md, lg, xl, 2xl).
