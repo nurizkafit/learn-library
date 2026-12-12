@@ -1,15 +1,17 @@
 ---
-title: Typography & type scale
+title: Typography, scale, layout & spacing
 order: 4
-summary: Pilih dua font yang cocok dengan keyword, lalu satu rasio type scale.
+summary: Dua font, satu rasio type scale, satu pola layout, dan satu dasar spacing.
 stepLabels:
   "Memilih font": "Memilih font"
   "Type scale": "Type scale"
+  "Layout & spacing": "Layout & spacing"
 ---
 import Notes from '@/components/ui/Notes.astro';
 import ConceptArt from '@/components/art/ConceptArt.astro';
 import Hint from '@/components/ui/Hint.astro';
 import TypeScale from '@/components/motion/TypeScale';
+import SheetExamples from '@/components/motion/SheetExamples';
 
 ## Memilih font
 
@@ -32,7 +34,14 @@ Sebagian besar isi app adalah teks. Pilih **dua font**: satu untuk heading, satu
 | 1.125 | Rapat dan tenang |
 | 1.25 | Seimbang |
 | 1.333 | Berani, kontras jelas |
+| 1.618 | Golden ratio: dramatis, cocok untuk landing page |
 
 <Hint>Geser rasio di bawah. Perhatikan perubahan kartu menu kantin.</Hint>
 
 <TypeScale client:visible />
+
+## Layout & spacing
+
+**Layout** adalah pola susunan layar utama. **Spacing** adalah jarak antar elemen. Dasar 4px terasa rapat dan memuat banyak info. Dasar 8px terasa lega dan tenang. Pilih satu pola dan satu dasar spacing.
+
+<SheetExamples client:visible only={['layout', 'scale']} title="Pola layout dan skala" />

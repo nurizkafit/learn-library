@@ -9,15 +9,16 @@ const STEPS = [
   { key: 'style', caption: 'Visual style: Pilih satu gaya yang paling cocok dengan keyword. Tulis alasannya di sheet.' },
   { key: 'shape', caption: 'Shape: Pilih bentuk sudut, ikon, dan garis. Bentuk ikut membawa kesan.' },
   { key: 'layout', caption: 'Layout: Pilih cara konten disusun di layar utama. AI memakai pilihan ini untuk contoh screen.' },
-  { key: 'scale', caption: 'Scale: Pilih rasio type scale dan dasar spacing. Rasio kecil terasa tenang, rasio besar terasa berani.' },
+  { key: 'scale', caption: 'Scale: Pilih rasio type scale dan dasar spacing. Rasio kecil terasa tenang, rasio besar terasa berani. Golden ratio sangat kontras, lebih cocok untuk landing page daripada app padat.' },
   { key: 'imagery', caption: 'Imagery: Pilih jenis gambar yang dipakai di app. Satu jenis saja supaya app terasa konsisten.' },
 ];
 
 const IMAGERY = [
-  { n: 'Foto asli', d: 'nyata, menggugah selera', bg: 'radial-gradient(circle at 40% 45%, #F4A259 0 22%, #B5651D 23% 30%, #6B3E1D 31% 36%, #2B1A10 60%)' },
-  { n: 'Ilustrasi flat', d: 'ramah, ringan', bg: 'radial-gradient(circle at 50% 58%, #E8590C 0 24%, transparent 25%), linear-gradient(#FFD166 0 0) 50% 78%/70% 10% no-repeat, #FFF3E6' },
-  { n: 'Ilustrasi 3D', d: 'playful, modern', bg: 'radial-gradient(circle at 38% 35%, #FFE0C2 0 6%, #FF9F5A 20%, #C2410C 45%, transparent 47%), #FFE8D6' },
-  { n: 'Ikon saja', d: 'cepat, rapi', icon: true, bg: '#F5F1EA' },
+  { n: 'Photo-realism', d: 'nyata, meyakinkan', bg: 'radial-gradient(circle at 70% 30%, #FFE9C7 0 10%, transparent 30%), linear-gradient(160deg, #8DA9C4 0%, #4A6A8A 45%, #2E3B2F 46%, #1E2A1F 100%)' },
+  { n: 'Flat', d: 'ramah, ringan', bg: 'radial-gradient(circle at 50% 45%, #E8590C 0 24%, transparent 25%), linear-gradient(#FFD166 0 0) 50% 80%/70% 10% no-repeat, #FFF3E6' },
+  { n: 'Illustrative', d: 'hangat, punya karakter', bg: 'radial-gradient(ellipse at 30% 70%, #F4A6B8 0 22%, transparent 23%), radial-gradient(ellipse at 68% 40%, #7CC6B6 0 20%, transparent 21%), radial-gradient(circle at 45% 30%, #FFD166 0 10%, transparent 11%), #FDF1E7' },
+  { n: '3D', d: 'playful, modern', bg: 'radial-gradient(circle at 42% 40%, #FFE0C2 0 4%, #FF9F5A 14%, #C2410C 30%, transparent 31%), #FFE8D6' },
+  { n: 'Line art', d: 'rapi, minimal', line: true, bg: '#F7F5F0' },
 ];
 
 const LAYOUTS = [
@@ -32,6 +33,7 @@ const SCALES = [
   { n: '1.125', d: 'Major second · rapat, tenang' },
   { n: '1.25', d: 'Major third · seimbang' },
   { n: '1.333', d: 'Perfect fourth · berani' },
+  { n: '1.618', d: 'Golden ratio · dramatis' },
 ];
 
 const KEYWORDS = [
@@ -99,13 +101,16 @@ export default function SheetExamples({ title, height = 420, mode, only }: { tit
           </div>
         )}
         {cur === 'imagery' && (
-          <div className="sx-row four">
+          <div className="sx-scale">
+          <div className="sx-row five">
             {IMAGERY.map((m) => (
               <figure key={m.n} className="sx-sh">
-                <div className="sx-img" style={{ background: m.bg }}>{m.icon && <svg viewBox="0 0 24 24" width="40" height="40"><path d="M4 11h16a8 8 0 0 1-16 0zM3 11h18M9 4c0 2 2 2 2 4M14 4c0 2 2 2 2 4" fill="none" stroke="#1F2937" strokeWidth="1.8" strokeLinecap="round" /></svg>}</div>
+                <div className="sx-img" style={{ background: m.bg }}>{m.line && <svg viewBox="0 0 48 36" width="72" height="54"><path d="M4 30l12-14 8 9 6-6 14 11M4 30h40" fill="none" stroke="#1F2937" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /><circle cx="35" cy="9" r="4" fill="none" stroke="#1F2937" strokeWidth="1.6" /></svg>}</div>
                 <figcaption><b>{m.n}</b><span>{m.d}</span></figcaption>
               </figure>
             ))}
+          </div>
+          <p className="sx-note">Pilih Photo-realism? Tentukan juga gaya fotonya: <b>lifestyle · studio · flat lay · close-up · candid · hitam putih</b></p>
           </div>
         )}
         {cur === 'layout' && (
@@ -120,12 +125,12 @@ export default function SheetExamples({ title, height = 420, mode, only }: { tit
         )}
         {cur === 'scale' && (
           <div className="sx-scale">
-            <div className="sx-row">
+            <div className="sx-row four">
               {SCALES.map((sc) => {
                 const r = Number(sc.n);
                 return (
                   <figure key={sc.n} className="sx-sh">
-                    <div className="sx-ts">{[3, 2, 1, 0].map((k) => <span key={k} style={{ fontSize: Math.round(14 * r ** k) }}>Aa</span>)}</div>
+                    <div className="sx-ts">{[2, 1, 0].map((k) => <span key={k} style={{ fontSize: Math.round(14 * r ** k) }}>Aa</span>)}</div>
                     <figcaption><b>Rasio {sc.n}</b><span>{sc.d}</span></figcaption>
                   </figure>
                 );

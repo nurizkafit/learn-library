@@ -12,6 +12,7 @@ const RATIOS = [
   { v: 1.25, name: 'Major third' },
   { v: 1.333, name: 'Perfect fourth' },
   { v: 1.5, name: 'Perfect fifth' },
+  { v: 1.618, name: 'Golden ratio' },
 ];
 const PAIRS = [
   { name: 'Host Grotesk + Figtree', head: 'var(--font-headline-md)', body: 'var(--font-body-md)' },

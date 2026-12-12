@@ -70,8 +70,8 @@ export const workshopPhases = [
   { label: 'Produk dan keyword', minutes: 2, detail: 'Tulis deskripsi produk dan 3 brand keyword.' },
   { label: 'Moodboard', minutes: 3, detail: 'Tempel 6–9 referensi di area bebas.' },
   { label: 'Font dan warna', minutes: 3, detail: 'Ubah kartu di template Figma Design, lalu tempel ke FigJam.' },
-  { label: 'Style, shape, imagery, layout, scale', minutes: 2, detail: 'Centang satu pilihan di setiap kotak.' },
-  { label: 'Export PDF', minutes: 1, detail: 'Klik kanan sheet → Export selection → PDF.' },
+  { label: 'Style, shape, imagery, layout, scale', minutes: 2, detail: 'Tandai satu chip di setiap section dengan stamp ✓ atau ganti warna chip.' },
+  { label: 'Export PDF', minutes: 1, detail: 'Klik kanan section Peserta → Export selection → PDF.' },
   { label: 'Prompt ke AI', minutes: 3, detail: 'Upload PDF dan tempel prompt. Simpan DESIGN.md dan DESIGN.html.' },
   { label: 'Cek hasil', minutes: 1, detail: 'Buka DESIGN.html, cek dengan checklist.' },
 ];

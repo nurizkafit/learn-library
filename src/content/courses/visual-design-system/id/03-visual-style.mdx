@@ -1,10 +1,19 @@
 ---
-title: Visual style, shape, imagery
+title: Visual style, shape, imagery, color
 order: 3
-summary: Gaya visual, bentuk, dan jenis gambar membawa rasa yang sama dengan keyword.
+summary: Gaya visual, bentuk, jenis gambar, dan warna membawa rasa yang sama dengan keyword.
+stepLabels:
+  "Visual style": "Visual style"
+  "Shape": "Shape"
+  "Imagery style": "Imagery"
+  "Palet dari moodboard": "Palet"
+  "Contrast": "Contrast"
 ---
 import Notes from '@/components/ui/Notes.astro';
 import SheetExamples from '@/components/motion/SheetExamples';
+import ConceptArt from '@/components/art/ConceptArt.astro';
+import Callout from '@/components/ui/Callout.astro';
+import ContrastLab from '@/components/motion/ContrastLab';
 
 ## Visual style
 
@@ -22,6 +31,30 @@ import SheetExamples from '@/components/motion/SheetExamples';
 
 ## Imagery style
 
-**Imagery** adalah jenis gambar di app: foto, ilustrasi, atau ikon saja. Pilih satu jenis supaya app terasa konsisten. Untuk app makanan, foto close-up membuat menu menggugah selera. Ilustrasi terasa lebih ringan dan ramah.
+**Imagery** adalah jenis gambar di app: photo-realism, flat, illustrative, 3D, atau line art. Pilih satu jenis supaya app terasa konsisten. Foto terasa nyata. Flat dan line art terasa ringan dan rapi. 3D terasa playful. Kalau memilih foto, tentukan juga gaya fotonya, misalnya lifestyle, studio, atau flat lay.
 
 <SheetExamples client:visible only={['imagery']} title="Jenis gambar" />
+
+## Palet dari moodboard
+
+<Notes>Peserta cukup memilih hex. Tingkat terang-gelap dan nama semantic dibuat AI.</Notes>
+
+Warna tidak perlu dicari dari nol. Ambil dari moodboard, lalu isi kartu warna di template:
+
+- **Brand color**: 1–2 warna dari referensi yang paling mewakili keyword pertama.
+- **Neutral color**: 2–3 abu-abu yang sedikit hangat atau dingin, untuk latar, teks, dan garis.
+- **Accent color**: 1–2 warna pendukung untuk sorotan.
+
+Tingkat terang-gelap dan nama peran (primary, surface, on-surface) dibuat AI.
+
+<ConceptArt name="vds-palette" title="Dari moodboard ke palet" />
+
+## Contrast
+
+<Notes>Teks 4.5:1, komponen 3:1 (WCAG 2.2 SC 1.4.3 dan 1.4.11). AI menghitungnya, kamu memeriksa.</Notes>
+
+Warna yang indah belum tentu terbaca. Batas minimum WCAG 2.2: **teks 4.5:1**, **komponen UI 3:1**. AI menghitung rasio ini di DESIGN.md. Kamu tetap perlu tahu angkanya untuk memeriksa.
+
+<ContrastLab client:visible />
+
+<Callout type="warning">Oranye, kuning, dan hijau muda dengan teks putih hampir selalu gagal 4.5:1.</Callout>
