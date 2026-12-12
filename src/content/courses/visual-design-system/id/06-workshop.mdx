@@ -23,37 +23,39 @@ import OpenLink from '@/components/ui/OpenLink.astro';
 
 Lanjutkan **app pesan makanan kantin kampus** dari sesi IA. Kamu mengisi satu **moodboard sheet**, lalu AI mengubahnya menjadi design system. Hasil akhir workshop:
 
-1. **Moodboard sheet** yang terisi di Figma, lalu di-export ke PDF.
+1. **Moodboard sheet** yang terisi di FigJam, lalu di-export ke PDF.
 2. **DESIGN.md**: token dan aturan design system dalam format DESIGN.md dari Google.
 3. **DESIGN.html**: UI kit yang bisa dibuka di browser.
 
-<OpenLink href="https://www.figma.com/design/i6f1ftjDekFspCnnxnPlfV" label="Buka moodboard sheet" />
+<OpenLink href="https://www.figma.com/board/jNVBDCWkrlCkXKFARro4NN" label="Buka moodboard sheet (FigJam)" />
+<OpenLink href="https://www.figma.com/design/i6f1ftjDekFspCnnxnPlfV" label="Buka template font & warna" />
 
 <WorkshopTimer client:visible title="Workshop visual design" phases={workshopPhases} />
 
 ## Isi moodboard sheet
 
-<Notes>Satu area per peserta. Tulis nama di judul area. Semua keputusan harus bisa dijelaskan dengan keyword.</Notes>
+<Notes>Satu section per peserta di FigJam. Font dan warna dibuat di template Figma Design, lalu di-copy ke FigJam supaya font dan warnanya asli.</Notes>
 
-Pilih area dengan nomormu di file Figma. Isi setiap kotak di sheet. Bab 2 sampai 5 menjelaskan cara memilih isinya.
+Cari section dengan nomormu di FigJam, lalu isi setiap kotak. Untuk font dan warna, ubah kartu milikmu di template Figma Design, lalu copy dan tempel ke sheet. Bab 2 sampai 5 menjelaskan cara memilih isinya.
 
 | Bagian | Yang kamu isi |
 | --- | --- |
+| Deskripsi produk | Untuk siapa, masalah, fitur utama |
 | Keyword | 3 kata sifat, urut dari yang paling penting |
-| Moodboard | 6–9 gambar referensi dari luar app sejenis |
-| Font | 1 font heading dan 1 font body, dengan lisensi jelas |
-| Warna | 1 brand color, 2–3 neutral color, 1–2 accent color (hex) |
+| Moodboard | 6–9 gambar dari luar app sejenis, ditata bebas |
+| Font | Kartu font dari template: heading dan body |
+| Warna | Kartu warna dari template: brand, neutral, accent |
 | Visual style | 1 gaya, dengan alasan |
 | Shape | Bentuk sudut, gaya ikon, tebal garis |
-| Layout | Pola layar utama |
+| Layout | Grid, bento, asimetris, split, atau satu kolom |
 | Scale & spacing | Rasio type scale dan dasar spacing |
 | Imagery style | Jenis dan gaya gambar |
 
 ## Prompt ke AI
 
-<Notes>Contoh export: pilih frame area peserta, lalu File → Export frames to PDF. Bisa juga export PNG kalau AI tidak menerima PDF.</Notes>
+<Notes>Export di FigJam: klik kanan frame sheet → Export selection → PDF. PNG juga bisa kalau AI tidak menerima PDF.</Notes>
 
-1. Pilih frame area kamu di Figma, lalu **export ke PDF**.
+1. Di FigJam, klik kanan frame sheet kamu → **Export selection** → **PDF**.
 2. Buka AI yang bisa membaca PDF, misalnya Claude, Gemini, atau ChatGPT.
 3. Upload PDF, lalu tempel prompt di samping.
 4. Simpan kedua blok kode sebagai file **DESIGN.md** dan **DESIGN.html**.

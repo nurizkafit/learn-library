@@ -67,17 +67,17 @@ Pastikan contrast teks minimal 4.5:1 dan komponen minimal 3:1.`;
 
 /* ---------- Bagian 7: workshop ---------- */
 export const workshopPhases = [
-  { label: 'Keyword', minutes: 2, detail: 'Tulis 3 brand keyword untuk app kantin.' },
-  { label: 'Moodboard', minutes: 3, detail: 'Tempel 6–9 referensi yang sesuai keyword.' },
-  { label: 'Font dan warna', minutes: 3, detail: 'Pilih font, brand color, neutral color, accent color.' },
+  { label: 'Produk dan keyword', minutes: 2, detail: 'Tulis deskripsi produk dan 3 brand keyword.' },
+  { label: 'Moodboard', minutes: 3, detail: 'Tempel 6–9 referensi di area bebas.' },
+  { label: 'Font dan warna', minutes: 3, detail: 'Ubah kartu di template Figma Design, lalu tempel ke FigJam.' },
   { label: 'Style, shape, imagery, layout, scale', minutes: 2, detail: 'Centang satu pilihan di setiap kotak.' },
-  { label: 'Export PDF', minutes: 1, detail: 'Export frame sheet kamu ke PDF.' },
+  { label: 'Export PDF', minutes: 1, detail: 'Klik kanan sheet → Export selection → PDF.' },
   { label: 'Prompt ke AI', minutes: 3, detail: 'Upload PDF dan tempel prompt. Simpan DESIGN.md dan DESIGN.html.' },
   { label: 'Cek hasil', minutes: 1, detail: 'Buka DESIGN.html, cek dengan checklist.' },
 ];
 
 /* ---------- Bagian 7: workshop moodboard sheet → DESIGN.md ---------- */
-export const designPrompt = `Kamu adalah design system engineer. PDF terlampir adalah moodboard sheet untuk app pesan makanan kantin kampus. Isinya: 3 brand keyword, moodboard, font pilihan, brand color, neutral color, accent color, visual style, shape, imagery style, layout, dan scale.
+export const designPrompt = `Kamu adalah design system engineer. PDF terlampir adalah moodboard sheet untuk sebuah produk digital. Isinya: deskripsi produk, 3 brand keyword, moodboard, font pilihan, brand color, neutral color, accent color, visual style, shape, imagery style, layout, dan scale.
 
 Buat dua file dari sheet itu.
 
@@ -96,7 +96,7 @@ Buat dua file dari sheet itu.
 2. DESIGN.html: satu file HTML mandiri berisi UI kit dari DESIGN.md.
 - Semua CSS di dalam file. Font boleh dari Google Fonts. Tanpa library lain.
 - Token menjadi CSS custom properties dengan nama yang sama, misalnya --colors-primary dan --rounded-md.
-- Isi halaman: palet warna (hex dan rasio contrast tiap pasangan), skala tipografi, spacing dan rounded, semua komponen dalam state default, hover, dan disabled, lalu satu contoh layar daftar menu kantin dengan layout dari sheet. Layar itu hanya memakai komponen dari UI kit.
+- Isi halaman: palet warna (hex dan rasio contrast tiap pasangan), skala tipografi, spacing dan rounded, semua komponen dalam state default, hover, dan disabled, lalu satu contoh layar utama produk (sesuai deskripsi produk) dengan layout dari sheet. Layar itu hanya memakai komponen dari UI kit.
 
 Aturan:
 - Jangan menambah warna di luar sheet, kecuali tint/shade turunan dan error.

@@ -21,10 +21,11 @@ const IMAGERY = [
 ];
 
 const LAYOUTS = [
-  { n: 'List', d: 'cepat dipindai', cells: 'list' },
-  { n: 'Grid kartu', d: 'banyak gambar', cells: 'grid' },
+  { n: 'Grid', d: 'rapi, setara', cells: 'grid' },
   { n: 'Bento', d: 'campur prioritas', cells: 'bento' },
-  { n: 'Hero + list', d: 'satu sorotan', cells: 'hero' },
+  { n: 'Asimetris', d: 'dinamis, berani', cells: 'asym' },
+  { n: 'Split', d: 'dua fokus', cells: 'split' },
+  { n: 'Satu kolom', d: 'tenang, fokus', cells: 'single' },
 ];
 
 const SCALES = [
@@ -108,10 +109,10 @@ export default function SheetExamples({ title, height = 420, mode, only }: { tit
           </div>
         )}
         {cur === 'layout' && (
-          <div className="sx-row four">
+          <div className="sx-row five">
             {LAYOUTS.map((l) => (
               <figure key={l.n} className="sx-sh">
-                <div className={`sx-phone ${l.cells}`}>{Array.from({ length: l.cells === 'list' ? 5 : l.cells === 'grid' ? 6 : l.cells === 'bento' ? 4 : 4 }).map((_, i) => <i key={i} />)}</div>
+                <div className={`sx-phone ${l.cells}`}>{Array.from({ length: ({ grid: 6, bento: 4, asym: 3, split: 4, single: 3 } as Record<string, number>)[l.cells] }).map((_, i) => <i key={i} />)}</div>
                 <figcaption><b>{l.n}</b><span>{l.d}</span></figcaption>
               </figure>
             ))}
@@ -143,17 +144,21 @@ export default function SheetExamples({ title, height = 420, mode, only }: { tit
       </div>
       <style>{`
         .sx-row.four { grid-template-columns: repeat(4, 1fr); width: 100%; max-width: 600px; }
+        .sx-row.five { grid-template-columns: repeat(5, 1fr); width: 100%; max-width: 620px; }
         .sx-img { height: 130px; border-radius: 10px; display: grid; place-items: center; }
         .sx-row.two { grid-template-columns: 1fr 1fr; }
-        .sx-phone { height: 150px; border-radius: 12px; border: 3px solid #2a2d36; background: #F5F1EA; padding: 8px; box-sizing: border-box; display: grid; gap: 5px; }
-        .sx-phone i { background: #D9CDBD; border-radius: 4px; }
-        .sx-phone.list { grid-template-rows: repeat(5, 1fr); }
-        .sx-phone.grid { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); }
-        .sx-phone.bento { grid-template-columns: 1fr 1fr; grid-template-rows: 1.4fr 1fr 1fr; }
-        .sx-phone.bento i:first-child { grid-column: span 2; background: #E8590C; }
-        .sx-phone.bento i:last-child { grid-column: span 2; }
-        .sx-phone.hero { grid-template-rows: 2fr 1fr 1fr 1fr; }
-        .sx-phone.hero i:first-child { background: #E8590C; }
+        .sx-phone { height: 84px; border-radius: 10px; border: 3px solid #2a2d36; background: #F5F1EA; padding: 6px; box-sizing: border-box; display: grid; gap: 4px; }
+        .sx-phone i { background: #D9CDBD; border-radius: 3px; }
+        .sx-phone.grid { grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; }
+        .sx-phone.bento { grid-template-columns: 2fr 1fr; grid-template-rows: 1.4fr 1fr; }
+        .sx-phone.bento i:first-child { background: #E8590C; }
+        .sx-phone.bento i:nth-child(3) { grid-column: 1; } .sx-phone.bento i:nth-child(4) { grid-column: 2; }
+        .sx-phone.asym { grid-template-columns: 2.4fr 1fr; grid-template-rows: 1fr 1.5fr; }
+        .sx-phone.asym i:first-child { grid-row: span 2; background: #E8590C; }
+        .sx-phone.split { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); }
+        .sx-phone.split i:first-child { grid-row: span 3; background: #E8590C; }
+        .sx-phone.single { grid-template-rows: 2fr 1fr 1fr; padding: 6px 18%; }
+        .sx-phone.single i:first-child { background: #E8590C; }
         .sx-scale { display: flex; flex-direction: column; gap: 22px; width: 100%; max-width: 580px; }
         .sx-ts { height: 96px; border-radius: 10px; background: #F5F1EA; color: #1F2937; display: flex; align-items: baseline; justify-content: center; gap: 8px; padding-bottom: 18px; box-sizing: border-box; align-content: end; flex-wrap: nowrap; }
         .sx-ts span { font-weight: 700; line-height: 1; align-self: flex-end; }
