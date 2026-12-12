@@ -56,7 +56,7 @@ export default function ContrastLab({ title = 'Contrast checker: tombol “Pesan
 
   return (
     <div className="mstage cl">
-      <p className="mstage-title">{title}</p>
+      <div className="mstage-head"><p className="mstage-title">{title}</p></div>
       <div className="cl-body">
         <div className="cl-controls">
           {sw(BUTTONS, btn, setBtn, 'Tombol')}

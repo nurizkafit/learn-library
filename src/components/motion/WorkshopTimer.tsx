@@ -35,7 +35,7 @@ export default function WorkshopTimer({ phases, title = 'Timer workshop' }: { ph
 
   return (
     <div className="mstage wtimer">
-      <p className="mstage-title">{title} · {sum} menit</p>
+      <div className="mstage-head"><p className="mstage-title">{title} · {sum} menit</p></div>
       <div className="wt-body">
         <div className="wt-ring">
           <svg viewBox="0 0 200 200" width="200" height="200">

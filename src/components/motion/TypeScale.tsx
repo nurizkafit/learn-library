@@ -37,7 +37,7 @@ export default function TypeScale({ title = 'Type scale playground' }: { title?:
 
   return (
     <div className="mstage tsc">
-      <p className="mstage-title">{title}</p>
+      <div className="mstage-head"><p className="mstage-title">{title}</p></div>
       <div className="tsc-controls">
         <label>Base <b>{base}px</b>
           <input type="range" min={14} max={20} step={1} value={base} onChange={(e) => setBase(+e.target.value)} />

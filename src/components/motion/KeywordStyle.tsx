@@ -59,7 +59,7 @@ export default function KeywordStyle({ initial = ['cepat', 'ramah', 'murah'], ti
 
   return (
     <div className="mstage kws">
-      <p className="mstage-title">{title}</p>
+      <div className="mstage-head"><p className="mstage-title">{title}</p></div>
       <div className="kws-chips" role="group" aria-label="Brand keyword">
         {Object.keys(KEYWORDS).map((k) => {
           const i = picked.indexOf(k);

@@ -310,7 +310,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       const lead = (li: HTMLElement) => { const f = li.firstChild; return f instanceof HTMLElement && (f.tagName === 'STRONG' || f.tagName === 'B') ? f : null; };
       if (items.length >= 2 && items.every(lead)) {
         list.classList.add('lterms');
-        if (items.length === 2) list.classList.add('is-vs');
+        if (items.length === 2 && list.tagName === 'UL') list.classList.add('is-vs');
         items.forEach((li, k) => {
           const t = lead(li)!; t.remove();
           const first = li.firstChild;
