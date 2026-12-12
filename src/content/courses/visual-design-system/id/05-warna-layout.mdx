@@ -1,0 +1,44 @@
+---
+title: Warna, layout & spacing
+order: 5
+summary: Palet dari moodboard, contrast yang terbaca, lalu pola layout dan jarak.
+stepLabels:
+  "Palet dari moodboard": "Palet"
+  "Contrast": "Contrast"
+  "Layout & spacing": "Layout & spacing"
+---
+import Notes from '@/components/ui/Notes.astro';
+import ConceptArt from '@/components/art/ConceptArt.astro';
+import Callout from '@/components/ui/Callout.astro';
+import ContrastLab from '@/components/motion/ContrastLab';
+import SheetExamples from '@/components/motion/SheetExamples';
+
+## Palet dari moodboard
+
+<Notes>Peserta cukup memilih hex. Tingkat terang-gelap dan nama semantic dibuat AI.</Notes>
+
+Warna tidak perlu dicari dari nol. Ambil dari moodboard dan tulis hex-nya di sheet:
+
+- **Brand color**: 1 warna dari referensi yang paling mewakili keyword pertama.
+- **Neutral color**: 2–3 abu-abu yang sedikit hangat atau dingin, untuk latar, teks, dan garis.
+- **Accent color**: 1–2 warna pendukung untuk sorotan.
+
+Tingkat terang-gelap dan nama peran (primary, surface, on-surface) dibuat AI.
+
+<ConceptArt name="vds-palette" title="Dari moodboard ke palet" />
+
+## Contrast
+
+<Notes>Teks 4.5:1, komponen 3:1 (WCAG 2.2 SC 1.4.3 dan 1.4.11). AI menghitungnya, kamu memeriksa.</Notes>
+
+Warna yang indah belum tentu terbaca. Batas minimum WCAG 2.2: **teks 4.5:1**, **komponen UI 3:1**. AI menghitung rasio ini di DESIGN.md. Kamu tetap perlu tahu angkanya untuk memeriksa.
+
+<ContrastLab client:visible />
+
+<Callout type="warning">Oranye, kuning, dan hijau muda dengan teks putih hampir selalu gagal 4.5:1.</Callout>
+
+## Layout & spacing
+
+**Layout** adalah pola susunan layar utama. **Spacing** adalah jarak antar elemen. Dasar 4px terasa rapat dan memuat banyak info. Dasar 8px terasa lega dan tenang. Pilih satu pola dan satu dasar spacing.
+
+<SheetExamples client:visible only={['layout', 'scale']} title="Pola layout dan skala" />

@@ -12,7 +12,7 @@ interface Props {
     | 'vds-font-criteria' | 'vds-readability' | 'vds-palette' | 'vds-primitive-semantic' | 'vds-layers' | 'vds-figma-vars'
     | 'ia-four-components' | 'vds-principles' | 'vds-stylesheet'
     | 'ia-flow-intro' | 'ia-flow-to-sketch' | 'vds-type-intro' | 'vds-decision-name' | 'ia-brief' | 'ia-deliverables'
-    | 'ia-review' | 'ia-recap' | 'ia-checklist' | 'vds-checklist' | 'vds-recap' | 'vds-next';
+    | 'ia-review' | 'ia-recap' | 'ia-checklist' | 'vds-checklist' | 'vds-recap' | 'vds-next' | 'vds-taste';
   title: string;
   kind?: string;
 }
@@ -178,6 +178,22 @@ const { name, title, kind = 'Ilustrasi' } = Astro.props;
           <span class="out">AI / developer harus <strong>menebak</strong></span>
         </div>
         <p class="foot a" style="--d:3">AI bisa merapikan tampilan. AI tidak bisa menebak keputusan yang tidak pernah kamu tulis.</p>
+      </div>
+    )}
+
+    {name === 'vds-taste' && (
+      <div class="taste">
+        <div class="tcol you a" style="--d:0">
+          <p class="tag">Kamu · taste &amp; direction</p>
+          <div class="tchips">{['Keyword', 'Moodboard', 'Visual style', 'Shape', 'Imagery', 'Font', 'Type scale', 'Warna', 'Layout & spacing'].map((x) => <span>{x}</span>)}</div>
+          <p class="cap">Keputusan rasa. Tidak bisa diserahkan ke AI.</p>
+        </div>
+        <div class="tmid a" style="--d:1"><span>moodboard sheet</span><b>→</b></div>
+        <div class="tcol ai a" style="--d:2">
+          <p class="tag">AI · detail design system</p>
+          <div class="tchips">{['Primitive & semantic token', 'Skala tipografi lengkap', 'State komponen', 'Cek contrast', 'DESIGN.md', 'UI kit DESIGN.html'].map((x) => <span>{x}</span>)}</div>
+          <p class="cap">Pekerjaan rinci dan berulang. Kamu memeriksa hasilnya.</p>
+        </div>
       </div>
     )}
 
@@ -648,6 +664,15 @@ const { name, title, kind = 'Ilustrasi' } = Astro.props;
   .pill { display: inline-block; padding: 7px 16px; border-radius: 8px; background: #E8590C; color: #fff; font-weight: 600; font-size: 13px; }
   .pill.ghost { background: transparent; color: #E8590C; border: 1.5px solid #E8590C; }
   .pill.big { padding: 12px 28px; font-size: 15px; }
+  .taste { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: stretch; }
+  .taste .tcol { border: 1.5px solid var(--color-outline); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px; background: color-mix(in srgb, var(--color-bg) 60%, transparent); }
+  .taste .you { border-top: 3px solid var(--color-primary); }
+  .taste .ai { border-top: 3px solid var(--color-secondary); }
+  .taste .tchips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .taste .tchips span { padding: 5px 10px; border-radius: 999px; border: 1px solid var(--color-outline); font-size: 12.5px; }
+  .taste .you .tchips span { border-color: var(--color-primary); }
+  .taste .tmid { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-family: var(--font-label-md); font-size: 10.5px; color: var(--color-muted); }
+  .taste .tmid b { font-size: 22px; color: var(--color-secondary); }
   .ingr { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 10px; align-items: center; }
   .sketch.mini { transform: rotate(-2deg); }
   .bin { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
@@ -840,7 +865,7 @@ const { name, title, kind = 'Ilustrasi' } = Astro.props;
   .modes { display: flex; gap: 6px; } .modes .mcard { flex: 1; text-align: center; padding: 14px 6px; } .modes .dark { background: #1F1B16; color: #F5F1EA; }
 
   @media (max-width: 640px) {
-    .deliv, .brief, .ti, .ckv, .vrec, .nx, .recap3, .f2s, .prin, .ss, .cons, .pillars, .pov, .mvf, .pair, .gains, .annot, .ingr, .mist, .dir, .fc, .pal, .st-grid, .rules { grid-template-columns: 1fr; }
+    .taste, .deliv, .brief, .ti, .ckv, .vrec, .nx, .recap3, .f2s, .prin, .ss, .cons, .pillars, .pov, .mvf, .pair, .gains, .annot, .ingr, .mist, .dir, .fc, .pal, .st-grid, .rules { grid-template-columns: 1fr; }
     .arrow { transform: rotate(90deg); justify-self: center; }
     .jtrack { grid-template-columns: repeat(3, 1fr); }
     .lrow { grid-template-columns: repeat(3, auto); }

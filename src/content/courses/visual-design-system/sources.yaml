@@ -75,3 +75,8 @@ items:
     url: https://help.figma.com/hc/en-us/articles/32132100833559-Guide-to-the-Dev-Mode-MCP-Server
     type: guideline
     note: Kemampuan baca/tulis dan batas plan.
+  - title: "DESIGN.md format specification"
+    author: Google Labs
+    url: https://github.com/google-labs-code/design.md/blob/main/docs/spec.md
+    type: guideline
+    note: Format token dan urutan bagian DESIGN.md yang dipakai di prompt workshop.

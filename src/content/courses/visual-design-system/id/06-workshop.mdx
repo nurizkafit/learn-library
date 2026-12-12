@@ -1,18 +1,18 @@
 ---
-title: Workshop
-order: 7
+title: Workshop dan penutup
+order: 6
 summary: Isi moodboard sheet, export ke PDF, lalu minta AI membuat DESIGN.md dan UI kit DESIGN.html.
 # Label pendek untuk stepper bawah (judul langkah di panel tetap lengkap).
 stepLabels:
   "Isi moodboard sheet": "Isi sheet"
-  "Contoh pilihan di sheet": "Contoh pilihan"
   "Prompt ke AI": "Prompt ke AI"
+  "Yang dibuat AI": "Yang dibuat AI"
   "Cek hasil AI": "Cek hasil"
 ---
 import Notes from '@/components/ui/Notes.astro';
 import Callout from '@/components/ui/Callout.astro';
 import WorkshopTimer from '@/components/motion/WorkshopTimer';
-import SheetExamples from '@/components/motion/SheetExamples';
+import TokenCascade from '@/components/motion/TokenCascade';
 import CopyPrompt from '@/components/motion/CopyPrompt';
 import { workshopPhases, designPrompt } from '../data';
 import OpenLink from '@/components/ui/OpenLink.astro';
@@ -35,7 +35,7 @@ Lanjutkan **app pesan makanan kantin kampus** dari sesi IA. Kamu mengisi satu **
 
 <Notes>Satu area per peserta. Tulis nama di judul area. Semua keputusan harus bisa dijelaskan dengan keyword.</Notes>
 
-Pilih area dengan nomormu di file Figma. Isi setiap kotak di sheet. Bab 2 sampai 6 menjelaskan cara memilih isinya.
+Pilih area dengan nomormu di file Figma. Isi setiap kotak di sheet. Bab 2 sampai 5 menjelaskan cara memilih isinya.
 
 | Bagian | Yang kamu isi |
 | --- | --- |
@@ -46,15 +46,8 @@ Pilih area dengan nomormu di file Figma. Isi setiap kotak di sheet. Bab 2 sampai
 | Visual style | 1 gaya, dengan alasan |
 | Shape | Bentuk sudut, gaya ikon, tebal garis |
 | Layout | Pola layar utama |
-| Scale | Rasio type scale dan dasar spacing |
-
-## Contoh pilihan di sheet
-
-<Notes>Klik tab untuk menunjukkan contoh. Ini contoh, bukan daftar wajib. Peserta boleh memilih yang lain asal bisa menjelaskan.</Notes>
-
-Kalau bingung, pilih dari contoh ini. Kamu boleh memilih yang lain, asal bisa menjelaskan hubungannya dengan keyword.
-
-<SheetExamples client:visible title="Contoh isi moodboard sheet" />
+| Scale & spacing | Rasio type scale dan dasar spacing |
+| Imagery style | Jenis dan gaya gambar |
 
 ## Prompt ke AI
 
@@ -67,6 +60,20 @@ Kalau bingung, pilih dari contoh ini. Kamu boleh memilih yang lain, asal bisa me
 
 <CopyPrompt client:visible title="Prompt: moodboard sheet → DESIGN.md" text={designPrompt} />
 
+## Yang dibuat AI
+
+<Notes>Konsep saja: primitive → semantic → komponen. Peserta tidak perlu menulisnya sendiri, cukup bisa membaca dan memeriksa.</Notes>
+
+AI memecah sheet kamu menjadi **design token**: keputusan desain yang diberi nama.
+
+1. **Primitive**: nilai mentah, misalnya oranye `#E8590C`.
+2. **Semantic**: peran, misalnya `primary`, `on-primary`, `surface`. Nama ini menjelaskan kegunaan, bukan warnanya.
+3. **Komponen**: memakai semantic, misalnya `button-primary` memakai `{colors.primary}`.
+
+Kalau warna brand berubah, cukup ubah satu nilai. Semua komponen ikut berubah.
+
+<TokenCascade client:visible title="Primitive → semantic → komponen" />
+
 ## Cek hasil AI
 
 - [ ] Hex di DESIGN.md sama dengan warna di sheet, atau perubahannya punya alasan.
@@ -77,3 +84,5 @@ Kalau bingung, pilih dari contoh ini. Kamu boleh memilih yang lain, asal bisa me
 - [ ] DESIGN.html terbuka di browser dan layar contoh memakai komponen dari UI kit.
 
 <Callout type="tip">AI bisa salah. Baca bagian asumsi di Overview. Kalau ada yang tidak sesuai, minta AI memperbaiki satu bagian saja, misalnya "ganti primary jadi #E8590C dan hitung ulang contrast".</Callout>
+
+Langkah berikutnya: masukkan DESIGN.md ke file Figma sebagai variables dan komponen. AI dengan **Figma MCP server** bisa membantu langkah ini.

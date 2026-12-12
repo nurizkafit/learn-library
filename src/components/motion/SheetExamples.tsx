@@ -10,6 +10,14 @@ const STEPS = [
   { key: 'shape', caption: 'Shape: Pilih bentuk sudut, ikon, dan garis. Bentuk ikut membawa kesan.' },
   { key: 'layout', caption: 'Layout: Pilih cara konten disusun di layar utama. AI memakai pilihan ini untuk contoh screen.' },
   { key: 'scale', caption: 'Scale: Pilih rasio type scale dan dasar spacing. Rasio kecil terasa tenang, rasio besar terasa berani.' },
+  { key: 'imagery', caption: 'Imagery: Pilih jenis gambar yang dipakai di app. Satu jenis saja supaya app terasa konsisten.' },
+];
+
+const IMAGERY = [
+  { n: 'Foto asli', d: 'nyata, menggugah selera', bg: 'radial-gradient(circle at 40% 45%, #F4A259 0 22%, #B5651D 23% 30%, #6B3E1D 31% 36%, #2B1A10 60%)' },
+  { n: 'Ilustrasi flat', d: 'ramah, ringan', bg: 'radial-gradient(circle at 50% 58%, #E8590C 0 24%, transparent 25%), linear-gradient(#FFD166 0 0) 50% 78%/70% 10% no-repeat, #FFF3E6' },
+  { n: 'Ilustrasi 3D', d: 'playful, modern', bg: 'radial-gradient(circle at 38% 35%, #FFE0C2 0 6%, #FF9F5A 20%, #C2410C 45%, transparent 47%), #FFE8D6' },
+  { n: 'Ikon saja', d: 'cepat, rapi', icon: true, bg: '#F5F1EA' },
 ];
 
 const LAYOUTS = [
@@ -46,11 +54,12 @@ const SHAPES = [
   { n: 'Pill', d: 'radius penuh · playful, santai', r: 999 },
 ];
 
-export default function SheetExamples({ title, height = 420, mode }: { title?: string; height?: number; mode?: StepMode }) {
-  const stepper = useStepper(STEPS.length, mode);
-  const cur = STEPS[stepper.step].key;
+export default function SheetExamples({ title, height = 420, mode, only }: { title?: string; height?: number; mode?: StepMode; only?: string[] }) {
+  const list = only ? STEPS.filter((x) => only.includes(x.key)) : STEPS;
+  const stepper = useStepper(list.length, mode);
+  const cur = list[stepper.step].key;
   return (
-    <Stage stepper={stepper} captions={STEPS.map((x) => x.caption)} title={title} height={height}>
+    <Stage stepper={stepper} captions={list.map((x) => x.caption)} title={title} height={height}>
       <div className="sx-wrap" key={cur}>
         {cur === 'kw' && (
           <div className="sx-kw">
@@ -86,6 +95,16 @@ export default function SheetExamples({ title, height = 420, mode }: { title?: s
               <figure className="sx-sh"><div className="sx-icons"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="currentColor" /><path d="M16 16l4 4" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" fill="currentColor" /></svg></div><figcaption><b>Ikon filled</b><span>tegas, mudah dikenali</span></figcaption></figure>
               <figure className="sx-sh"><div className="sx-icons"><span className="sx-line thin" /><span className="sx-line thick" /></div><figcaption><b>Garis</b><span>tipis = halus, tebal = berani</span></figcaption></figure>
             </div>
+          </div>
+        )}
+        {cur === 'imagery' && (
+          <div className="sx-row four">
+            {IMAGERY.map((m) => (
+              <figure key={m.n} className="sx-sh">
+                <div className="sx-img" style={{ background: m.bg }}>{m.icon && <svg viewBox="0 0 24 24" width="40" height="40"><path d="M4 11h16a8 8 0 0 1-16 0zM3 11h18M9 4c0 2 2 2 2 4M14 4c0 2 2 2 2 4" fill="none" stroke="#1F2937" strokeWidth="1.8" strokeLinecap="round" /></svg>}</div>
+                <figcaption><b>{m.n}</b><span>{m.d}</span></figcaption>
+              </figure>
+            ))}
           </div>
         )}
         {cur === 'layout' && (
@@ -124,6 +143,7 @@ export default function SheetExamples({ title, height = 420, mode }: { title?: s
       </div>
       <style>{`
         .sx-row.four { grid-template-columns: repeat(4, 1fr); width: 100%; max-width: 600px; }
+        .sx-img { height: 130px; border-radius: 10px; display: grid; place-items: center; }
         .sx-row.two { grid-template-columns: 1fr 1fr; }
         .sx-phone { height: 150px; border-radius: 12px; border: 3px solid #2a2d36; background: #F5F1EA; padding: 8px; box-sizing: border-box; display: grid; gap: 5px; }
         .sx-phone i { background: #D9CDBD; border-radius: 4px; }

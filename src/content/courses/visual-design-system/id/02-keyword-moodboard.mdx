@@ -1,0 +1,49 @@
+---
+title: Keyword & moodboard
+order: 2
+summary: Tiga keyword menjadi alat ukur. Moodboard mengumpulkan rasa dari referensi.
+# Label pendek untuk stepper bawah (judul langkah di panel tetap lengkap).
+stepLabels:
+  "Brand keyword": "Keyword"
+  "Moodboard": "Moodboard"
+  "Moodboard sheet": "Moodboard sheet"
+---
+import Notes from '@/components/ui/Notes.astro';
+import ConceptArt from '@/components/art/ConceptArt.astro';
+import Callout from '@/components/ui/Callout.astro';
+import KeywordStyle from '@/components/motion/KeywordStyle';
+import StyleTileTabs from '@/components/motion/StyleTileTabs';
+
+## Brand keyword
+
+<Notes>Contoh kantin: cepat, ramah, murah. Coba ganti keyword bersama peserta di demo.</Notes>
+
+Pilih **tiga kata sifat** yang menggambarkan bagaimana app harus terasa. Contoh untuk app kantin: *cepat, ramah, murah*. Tiga kata ini menjadi alat ukur: setiap warna, font, dan bentuk harus mendukung minimal satu kata. Keyword pertama paling menentukan warna utama.
+
+<KeywordStyle client:visible />
+
+<Callout type="info">Pemetaan keyword ke warna dan font di demo ini hanya contoh arah, bukan aturan baku.</Callout>
+
+## Moodboard
+
+**Moodboard** adalah kolase gambar yang menyampaikan sebuah rasa hampir seketika. Moodboard membantu tim menyepakati arah visual sebelum membuat layar.
+
+- **Mulai dari keyword**, bukan dari "desain yang keren".
+- **Ambil dari luar app sejenis**: kemasan, papan menu, interior, poster, foto jalanan.
+- **Batasi 6–9 referensi** dan **tandai apa yang diambil**: warna, bentuk, atau suasana.
+
+<ConceptArt name="vds-moodboard" title="Moodboard app kantin" />
+
+## Moodboard sheet
+
+<Notes>Klik tab Moodboard, Style tile, Comp. Moodboard sheet di workshop adalah versi style tile: bahan sudah dipilih, belum ada layar.</Notes>
+
+Dari moodboard, kamu memilih **bahan**: font, warna, bentuk, dan gaya. Kumpulan bahan ini disebut **style tile**. Di workshop, style tile kamu adalah **moodboard sheet**. Layar lengkap (comp) dibuat AI dari sheet itu.
+
+| | Analogi rumah | Menjawab | Siapa yang membuat |
+| --- | --- | --- | --- |
+| Moodboard | Foto rumah orang lain | "Rasanya seperti apa?" | Kamu |
+| Style tile | Contoh cat, keramik, kayu | "Bahannya apa?" | Kamu |
+| Comp | Rumah jadi | "Layarnya seperti apa?" | AI, lalu kamu periksa |
+
+<StyleTileTabs client:visible title="App kantin: dari moodboard ke layar" />

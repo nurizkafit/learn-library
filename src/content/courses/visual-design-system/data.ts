@@ -70,14 +70,14 @@ export const workshopPhases = [
   { label: 'Keyword', minutes: 2, detail: 'Tulis 3 brand keyword untuk app kantin.' },
   { label: 'Moodboard', minutes: 3, detail: 'Tempel 6–9 referensi yang sesuai keyword.' },
   { label: 'Font dan warna', minutes: 3, detail: 'Pilih font, brand color, neutral color, accent color.' },
-  { label: 'Style, shape, layout, scale', minutes: 2, detail: 'Pilih satu di setiap baris contoh.' },
+  { label: 'Style, shape, imagery, layout, scale', minutes: 2, detail: 'Centang satu pilihan di setiap kotak.' },
   { label: 'Export PDF', minutes: 1, detail: 'Export frame sheet kamu ke PDF.' },
   { label: 'Prompt ke AI', minutes: 3, detail: 'Upload PDF dan tempel prompt. Simpan DESIGN.md dan DESIGN.html.' },
   { label: 'Cek hasil', minutes: 1, detail: 'Buka DESIGN.html, cek dengan checklist.' },
 ];
 
 /* ---------- Bagian 7: workshop moodboard sheet → DESIGN.md ---------- */
-export const designPrompt = `Kamu adalah design system engineer. PDF terlampir adalah moodboard sheet untuk app pesan makanan kantin kampus. Isinya: 3 brand keyword, moodboard, font pilihan, brand color, neutral color, accent color, visual style, shape, layout, dan scale.
+export const designPrompt = `Kamu adalah design system engineer. PDF terlampir adalah moodboard sheet untuk app pesan makanan kantin kampus. Isinya: 3 brand keyword, moodboard, font pilihan, brand color, neutral color, accent color, visual style, shape, imagery style, layout, dan scale.
 
 Buat dua file dari sheet itu.
 
@@ -91,7 +91,7 @@ Buat dua file dari sheet itu.
 - rounded mengikuti shape dari sheet (none, sm, md, lg, full).
 - components memakai referensi token, misalnya {colors.primary}: button-primary, button-primary-hover, button-secondary, input, card, chip, badge, list-item, navigation-bar.
 - Bagian markdown, dengan urutan ini: Overview, Colors, Typography, Layout, Elevation & Depth, Shapes, Components, Do's and Don'ts.
-  Di Overview, jelaskan hubungan 3 keyword dengan visual style. Di Layout, jelaskan pola layout dari sheet. Tulis alasan singkat untuk setiap keputusan.
+  Di Overview, jelaskan hubungan 3 keyword dengan visual style dan imagery style. Di Layout, jelaskan pola layout dari sheet. Tulis alasan singkat untuk setiap keputusan.
 
 2. DESIGN.html: satu file HTML mandiri berisi UI kit dari DESIGN.md.
 - Semua CSS di dalam file. Font boleh dari Google Fonts. Tanpa library lain.

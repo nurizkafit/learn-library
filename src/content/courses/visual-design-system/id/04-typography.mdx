@@ -1,0 +1,38 @@
+---
+title: Typography & type scale
+order: 4
+summary: Pilih dua font yang cocok dengan keyword, lalu satu rasio type scale.
+stepLabels:
+  "Memilih font": "Memilih font"
+  "Type scale": "Type scale"
+---
+import Notes from '@/components/ui/Notes.astro';
+import ConceptArt from '@/components/art/ConceptArt.astro';
+import Hint from '@/components/ui/Hint.astro';
+import TypeScale from '@/components/motion/TypeScale';
+
+## Memilih font
+
+<Notes>Cukup dua font: heading dan body. Lisensi OFL aman untuk produk.</Notes>
+
+Sebagian besar isi app adalah teks. Pilih **dua font**: satu untuk heading, satu untuk body. Satu font dengan beberapa weight juga sering cukup.
+
+1. **Cocok dengan keyword.** Grotesk terasa modern dan tegas. Rounded terasa ramah. Serif terasa klasik atau premium.
+2. **Terbaca di ukuran kecil.** Bedakan huruf mirip: l, I, 1, O, 0.
+3. **Lisensi jelas.** Font dengan SIL Open Font License (OFL) boleh dipakai untuk produk komersial.
+
+<ConceptArt name="vds-font-criteria" title="Kriteria memilih font" />
+
+## Type scale
+
+**Type scale** adalah daftar ukuran teks yang saling berhubungan: ukuran body dikalikan sebuah **rasio** untuk setiap level. Kamu cukup memilih rasionya. AI menghitung semua ukuran.
+
+| Rasio | Kesan |
+| --- | --- |
+| 1.125 | Rapat dan tenang |
+| 1.25 | Seimbang |
+| 1.333 | Berani, kontras jelas |
+
+<Hint>Geser rasio di bawah. Perhatikan perubahan kartu menu kantin.</Hint>
+
+<TypeScale client:visible />

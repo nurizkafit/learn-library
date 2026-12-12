@@ -1,0 +1,47 @@
+---
+title: Taste & direction
+order: 1
+summary: Kamu menentukan rasa dan arah visual. AI mengerjakan detail design system.
+# Label pendek untuk stepper bawah (judul langkah di panel tetap lengkap).
+stepLabels:
+  "Kamu menentukan rasa, AI mengerjakan detail": "Kamu vs AI"
+  "Lima prinsip yang paling sering dipakai": "Lima prinsip"
+---
+import Notes from '@/components/ui/Notes.astro';
+import ConceptArt from '@/components/art/ConceptArt.astro';
+import PrinciplesTabs from '@/components/motion/PrinciplesTabs';
+
+<Notes>Total sekitar 35 menit: materi 18', workshop 15', penutup 2'. Pesan utama: tentukan taste dan direction dulu. Detail design system dikerjakan AI.</Notes>
+
+Di sesi IA kamu sudah punya flow dan sketsa. Sesi ini mengubah sketsa itu menjadi tampilan yang punya karakter. Kita tidak menyusun design system dari nol. Kita menentukan **taste dan direction**: rasa dan arah visual app.
+
+<ConceptArt name="vds-direction" title="Urutan menentukan arah visual" />
+
+## Kamu menentukan rasa, AI mengerjakan detail
+
+<Notes>Tekankan: AI cepat membuat token dan komponen, tetapi tidak tahu rasa yang kamu mau. Tanpa arah, hasil AI generik.</Notes>
+
+AI bisa membuat token, komponen, dan dokumentasi dalam beberapa menit. AI tidak tahu rasa yang kamu mau. Tanpa arah yang jelas, hasilnya generik dan mirip app lain.
+
+- **Kamu**: keyword, moodboard, visual style, shape, imagery, font, type scale, warna, layout dan spacing.
+- **AI**: primitive dan semantic token, skala tipografi lengkap, state komponen, cek contrast, DESIGN.md, dan UI kit.
+
+Semua keputusanmu ditulis di satu **moodboard sheet**. Sheet itu menjadi input untuk AI di workshop.
+
+<ConceptArt name="vds-taste" title="Pembagian kerja" />
+
+## Lima prinsip yang paling sering dipakai
+
+<Notes>Klik per prinsip: kiri sebelum, kanan sesudah. Cukup 1–2 menit.</Notes>
+
+Taste yang baik tetap berdiri di atas dasar yang sama. Lima prinsip ini membuat layar mudah dibaca, apa pun gayanya.
+
+| Prinsip | Pertanyaan | Di menu kantin |
+| --- | --- | --- |
+| **Hierarchy** | Apa yang dibaca pertama? | Nama menu lebih besar |
+| **Contrast** | Apa yang paling penting untuk ditekan? | Satu warna aksen untuk tombol Pesan |
+| **Alignment** | Apakah ada garis yang diikuti? | Semua elemen rata kiri |
+| **Proximity** | Apa yang termasuk satu kelompok? | Info satu menu rapat, antar menu renggang |
+| **Consistency** | Apakah elemen yang sama terlihat sama? | Tombol dan format harga seragam |
+
+<PrinciplesTabs client:visible title="Lima prinsip: sebelum dan sesudah" />
